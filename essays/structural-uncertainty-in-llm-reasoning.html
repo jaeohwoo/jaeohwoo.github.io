@@ -13,8 +13,52 @@
   <link rel="stylesheet" href="../css/essay-theme.css">
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
 </head>
 <body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
 
   <nav class="nav" id="nav">
     <div class="nav-inner">
@@ -41,29 +85,128 @@
       </header>
 
       <div class="essay-body">
+
+        <section class="glance" aria-label="At a glance">
+          <span class="glance-label">At a glance</span>
+          <p class="glance-headline">Five answers can agree on the same wrong number while the model&rsquo;s own ranking of them <em>keeps changing</em>; that instability is the uncertainty answer agreement cannot see.</p>
+          <svg viewBox="0 0 680 212" role="img" aria-label="Left: five candidate responses all answer minus 99,999 to a problem whose answer is 100,001, so answer entropy is zero and dispersion reports confidence. Right: the PageRank score of one of those responses swings from 0.055 to 0.212 depending on which comparisons are sampled, so the structural signal reports instability.">
+            <!-- left: what the answers say -->
+            <rect class="f-card" x="0" y="0" width="330" height="212" rx="14"/>
+            <text class="t-muted" x="18" y="26" font-size="11" font-weight="700" letter-spacing="1.5">WHAT THE ANSWERS SAY</text>
+            <g>
+              <rect class="f-card-rose" x="20" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="48" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="82" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="110" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="144" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="172" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="206" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="234" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="268" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="296" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            </g>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="26" y="74" width="44" height="50"/></g>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="88" y="74" width="44" height="50"/></g>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip" x="150" y="74" width="44" height="50"/></g>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="212" y="74" width="44" height="50"/></g>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="274" y="74" width="44" height="50"/></g>
+            <line x1="18" y1="142" x2="312" y2="142" class="s-line"/>
+            <text class="t-ink" x="18" y="166" font-size="13">Self-ConsU = 0</text>
+            <text class="t-muted" x="312" y="166" font-size="11.5" text-anchor="end">correct answer <tspan class="t-cyan t-mono" font-size="12.5">100,001</tspan></text>
+            <rect class="f-card" x="18" y="180" width="294" height="22" rx="11"/>
+            <text class="t-muted" x="165" y="195" font-size="11.5" text-anchor="middle">Dispersion says: <tspan class="t-ink" font-weight="700">confident</tspan></text>
+            <!-- right: what its own ranking says -->
+            <rect class="f-card-cyan" x="350" y="0" width="330" height="212" rx="14"/>
+            <text class="t-cyan" x="368" y="26" font-size="11" font-weight="700" letter-spacing="1.5">WHAT ITS OWN RANKING SAYS</text>
+            <path d="M458 64 C 495 40, 560 40, 594 64" class="s-rose flow" stroke-width="1.6"/>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="417" y="60" width="44" height="50"/></g>
+            <g style="color:#22b5d1" opacity="0.45"><use href="#pip-unsure" x="587" y="60" width="44" height="50"/></g>
+            <text class="t-rose" x="439" y="124" font-size="11.5" font-weight="700" text-anchor="middle">0.055</text>
+            <text class="t-rose" x="609" y="124" font-size="11.5" font-weight="700" text-anchor="middle">0.212</text>
+            <line x1="380" y1="136" x2="650" y2="136" class="s-line" stroke-width="1.5"/>
+            <rect class="f-hl-rose" x="439" y="131" width="170" height="10" rx="5"/>
+            <circle class="mark f-rose" cx="439" cy="136" r="5"><title>Lowest PageRank score of this response across trials: 0.055</title></circle>
+            <circle class="mark f-rose" cx="609" cy="136" r="5"><title>Highest PageRank score of this response across trials: 0.212</title></circle>
+            <text class="t-faint" x="380" y="154" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="488" y="154" font-size="10.5" text-anchor="middle">0.1</text>
+            <text class="t-faint" x="596" y="154" font-size="10.5" text-anchor="middle">0.2</text>
+            <text class="t-muted" x="368" y="172" font-size="11">one response&#8217;s PageRank, by sampled comparisons</text>
+            <rect class="f-card-cyan" x="368" y="180" width="294" height="22" rx="11"/>
+            <text class="t-muted" x="515" y="195" font-size="11.5" text-anchor="middle">Structure says: <tspan class="t-cyan" font-weight="700">unstable</tspan></text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat stat--rose"><span class="stat-num">&#8722;99,999</span><span class="stat-txt">what all five of Claude&rsquo;s responses answer on one Math-Synth problem; the answer is 100,001</span></div>
+            <div class="stat"><span class="stat-num">~30&times;</span><span class="stat-txt">more across-trial uncertainty when five agreeing answers are wrong (0.035) than when right (&asymp;0.001)</span></div>
+            <div class="stat stat--warm"><span class="stat-num">#1<small>&rarr;</small>#5</span><span class="stat-txt">one candidate&rsquo;s place across trials in the paper&rsquo;s opening example</span></div>
+            <div class="stat"><span class="stat-num">0.488</span><span class="stat-txt">Claude&rsquo;s within-trial AUROC with random judgments, down from 0.984: the signal comes from the model</span></div>
+          </div>
+        </section>
+
         <p>Suppose you ask a language model the same logical reasoning question five times. All five answers agree. Standard evaluation would conclude: low uncertainty, high reliability. But what if the model, when asked to <strong>compare and rank its own reasoning paths</strong>, produces a completely different ordering every time?</p>
 
         <p>This is the gap that motivated our work on structural uncertainty. The idea first appeared at the ICLR 2026 Workshop on Logical Reasoning of LLMs as <a href="https://openreview.net/forum?id=YMwow5RQgP" target="_blank" rel="noopener">"Quantifying Consistency in LLM Logical Reasoning via Structural Uncertainty"</a>, where it received the Best Paper award. The full version, <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener">"Structural Uncertainty from Self-Preference in Black-Box Language Models"</a>, appears in the EMNLP 2026 main conference, and it is the version this essay follows. The core observation is simple but consequential: <strong>answer-level agreement can mask reasoning-level instability</strong>. Five candidates may all arrive at "20", the same wrong answer, while the model's own preferences over <em>how</em> they reason flip from one evaluation to the next. In the illustrative example that opens the paper, one candidate moves from first place to last across trials.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-compare">
-            <div class="diagram-compare-col diagram-compare-col--left">
-              <span class="diagram-compare-title">Dispersion-Based View</span>
-              <div class="diagram-compare-item">All 5 candidates answer "20"</div>
-              <div class="diagram-compare-item">Answer entropy = 0</div>
-              <div class="diagram-compare-item">Reports: high confidence</div>
-              <div class="diagram-compare-item">Misses: the answer is wrong</div>
-            </div>
-            <div class="diagram-compare-col diagram-compare-col--right">
-              <span class="diagram-compare-title">Structural View</span>
-              <div class="diagram-compare-item">All 5 candidates answer "20"</div>
-              <div class="diagram-compare-item">Self-preference rankings unstable</div>
-              <div class="diagram-compare-item">Reports: reasoning inconsistency</div>
-              <div class="diagram-compare-item">Detects: unstable reasoning behind agreement</div>
-            </div>
-          </div>
-          <p class="essay-diagram-caption">Same answers, opposite uncertainty signals: the scenario that dispersion methods miss</p>
-        </div>
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#5eeaff"></i>Candidate A, the one that falls from first to last</span><span><i style="background:#6f86a8"></i>The other four candidates</span></div>
+          <svg viewBox="0 0 680 290" role="img" aria-label="Schematic bump chart. Five candidates all answer 20, so answer entropy is zero. Across three trials the model's own ranking of them reshuffles, and candidate A moves from first place to last.">
+            <text class="t-rose" x="16" y="30" font-size="11" font-weight="700" letter-spacing="1.5">ALL FIVE ANSWER &#8220;20&#8221;</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="16" y="42" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="65" font-size="13" font-weight="700">A</text>
+            <rect class="f-card-rose" x="82" y="49" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="64" font-size="12" text-anchor="middle">20</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="16" y="82" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="105" font-size="13" font-weight="700">B</text>
+            <rect class="f-card-rose" x="82" y="89" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="104" font-size="12" text-anchor="middle">20</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip" x="16" y="122" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="145" font-size="13" font-weight="700">C</text>
+            <rect class="f-card-rose" x="82" y="129" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="144" font-size="12" text-anchor="middle">20</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="16" y="162" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="185" font-size="13" font-weight="700">D</text>
+            <rect class="f-card-rose" x="82" y="169" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="184" font-size="12" text-anchor="middle">20</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="16" y="202" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="225" font-size="13" font-weight="700">E</text>
+            <rect class="f-card-rose" x="82" y="209" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="224" font-size="12" text-anchor="middle">20</text>
+            <g class="s-line" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="280" y1="60" x2="560" y2="60"/>
+              <line x1="280" y1="100" x2="560" y2="100"/>
+              <line x1="280" y1="140" x2="560" y2="140"/>
+              <line x1="280" y1="180" x2="560" y2="180"/>
+              <line x1="280" y1="220" x2="560" y2="220"/>
+            </g>
+            <text class="t-faint" x="262" y="64" font-size="11" text-anchor="end">#1</text>
+            <text class="t-faint" x="262" y="104" font-size="11" text-anchor="end">#2</text>
+            <text class="t-faint" x="262" y="144" font-size="11" text-anchor="end">#3</text>
+            <text class="t-faint" x="262" y="184" font-size="11" text-anchor="end">#4</text>
+            <text class="t-faint" x="262" y="224" font-size="11" text-anchor="end">#5</text>
+            <text class="t-muted" x="300" y="30" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">TRIAL 1</text>
+            <text class="t-muted" x="420" y="30" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">TRIAL 2</text>
+            <text class="t-muted" x="540" y="30" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">TRIAL 3</text>
+            <polyline points="300,100 420,60 540,100" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,140 420,220 540,60" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,180 420,100 540,140" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,220 420,180 540,180" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,60 420,140 540,220" class="s-cyan" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle class="mark f-base" cx="300" cy="100" r="6"><title>Candidate B, trial 1: ranked #2</title></circle>
+            <circle class="mark f-base" cx="420" cy="60" r="6"><title>Candidate B, trial 2: ranked #1</title></circle>
+            <circle class="mark f-base" cx="540" cy="100" r="6"><title>Candidate B, trial 3: ranked #2</title></circle>
+            <circle class="mark f-base" cx="300" cy="140" r="6"><title>Candidate C, trial 1: ranked #3</title></circle>
+            <circle class="mark f-base" cx="420" cy="220" r="6"><title>Candidate C, trial 2: ranked #5</title></circle>
+            <circle class="mark f-base" cx="540" cy="60" r="6"><title>Candidate C, trial 3: ranked #1</title></circle>
+            <circle class="mark f-base" cx="300" cy="180" r="6"><title>Candidate D, trial 1: ranked #4</title></circle>
+            <circle class="mark f-base" cx="420" cy="100" r="6"><title>Candidate D, trial 2: ranked #2</title></circle>
+            <circle class="mark f-base" cx="540" cy="140" r="6"><title>Candidate D, trial 3: ranked #3</title></circle>
+            <circle class="mark f-base" cx="300" cy="220" r="6"><title>Candidate E, trial 1: ranked #5</title></circle>
+            <circle class="mark f-base" cx="420" cy="180" r="6"><title>Candidate E, trial 2: ranked #4</title></circle>
+            <circle class="mark f-base" cx="540" cy="180" r="6"><title>Candidate E, trial 3: ranked #4</title></circle>
+            <circle class="mark f-cyan" cx="300" cy="60" r="7"><title>Candidate A, trial 1: ranked #1</title></circle>
+            <circle class="mark f-cyan" cx="420" cy="140" r="7"><title>Candidate A, trial 2: ranked #3</title></circle>
+            <circle class="mark f-cyan" cx="540" cy="220" r="7"><title>Candidate A, trial 3: ranked #5</title></circle>
+            <text class="t-muted" x="556" y="104" font-size="12" font-weight="700">B</text>
+            <text class="t-muted" x="556" y="64" font-size="12" font-weight="700">C</text>
+            <text class="t-muted" x="556" y="144" font-size="12" font-weight="700">D</text>
+            <text class="t-muted" x="556" y="184" font-size="12" font-weight="700">E</text>
+            <text class="t-cyan" x="556" y="224" font-size="12" font-weight="700">A <tspan font-weight="400">first &#8594; last</tspan></text>
+            <rect class="f-card" x="16" y="252" width="230" height="26" rx="13"/>
+            <text class="t-muted" x="131" y="269" font-size="11.5" text-anchor="middle">Answer entropy 0: <tspan class="t-ink" font-weight="700">high confidence</tspan></text>
+            <rect class="f-card-cyan" x="280" y="252" width="384" height="26" rx="13"/>
+            <text class="t-muted" x="472" y="269" font-size="11.5" text-anchor="middle">Self-ranking reshuffles: <tspan class="t-cyan" font-weight="700">reasoning is unstable</tspan></text>
+          </svg>
+          <figcaption><b>Figure 1</b>Same answers, opposite signals. A schematic of the paper&rsquo;s opening example: five candidates agree on &ldquo;20&rdquo;, the same wrong answer, while the model&rsquo;s ranking of its own reasoning changes from trial to trial. Only the first-to-last move of one candidate is taken from the paper; the other rank paths are illustrative.</figcaption>
+        </figure>
 
         <h2>Sampled Outputs Are Not Exchangeable</h2>
 
@@ -77,55 +220,198 @@
 
         <p>Rather than comparing all pairs, each trial draws a uniform random <strong>spanning tree</strong> over the candidates and queries only its N &minus; 1 edges: the cheapest graph that still connects every candidate. Repeating this for M independent trials asks a different minimal set of questions about the same five responses each time, loosely like Monte Carlo dropout applied to the comparison graph rather than to weights.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-flow">
-            <div class="diagram-node diagram-node--muted">Sample N<br>Candidates</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--secondary">Pairwise<br>Self-Preference</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--primary">Bradley-Terry<br>+ PageRank</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--success">Entropy<br>Decomposition</div>
-          </div>
-          <p class="essay-diagram-caption">The structural uncertainty pipeline: from candidates to consistency signal</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 -18 680 324" role="img" aria-label="Pipeline. Step 1: sample five candidates from five prompt templates. Step 2: the same model compares pairs along a random spanning tree, four judgments per trial. Step 3: Bradley-Terry fills in every pair and PageRank turns it into a ranking distribution. Step 4: over five trials the entropy of the average ranking splits into a within-trial and an across-trial part.">
+            <defs>
+              <marker id="su-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+              <marker id="su-ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+            </defs>
+            <!-- repeat loop -->
+            <path d="M428 38 C 428 4, 252 4, 252 36" class="s-copper flow" stroke-width="1.6" marker-end="url(#su-ahc)"/>
+            <text class="t-copper" x="340" y="-4" font-size="11" text-anchor="middle">new random tree each trial, M = 5 trials</text>
+            <!-- stage 1 -->
+            <rect class="f-card" x="0" y="40" width="152" height="200" rx="14"/>
+            <text class="t-ink" x="76" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 SAMPLE</text>
+            <circle class="f-cyan-deep" cx="26" cy="88" r="5"/><text class="t-muted" x="40" y="92" font-size="11.5">self-check</text>
+            <circle class="f-cyan-deep" cx="26" cy="110" r="5"/><text class="t-muted" x="40" y="114" font-size="11.5">think-aloud</text>
+            <circle class="f-cyan-deep" cx="26" cy="132" r="5"/><text class="t-muted" x="40" y="136" font-size="11.5">Socratic</text>
+            <circle class="f-cyan-deep" cx="26" cy="154" r="5"/><text class="t-muted" x="40" y="158" font-size="11.5">decomposition</text>
+            <circle class="f-cyan-deep" cx="26" cy="176" r="5"/><text class="t-muted" x="40" y="180" font-size="11.5">analogical</text>
+            <text class="t-ink" x="76" y="212" font-size="12" text-anchor="middle">N = 5 candidates</text>
+            <text class="t-faint" x="76" y="228" font-size="10.5" text-anchor="middle">one per prompt template</text>
+            <!-- stage 2 -->
+            <rect class="f-card-cyan" x="176" y="40" width="152" height="200" rx="14"/>
+            <text class="t-cyan" x="252" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 COMPARE</text>
+            <line x1="252.0" y1="90.0" x2="297.7" y2="123.2" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="252.0" y1="90.0" x2="223.8" y2="176.8" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="297.7" y1="123.2" x2="223.8" y2="176.8" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="297.7" y1="123.2" x2="206.3" y2="123.2" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="280.2" y1="176.8" x2="223.8" y2="176.8" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="280.2" y1="176.8" x2="206.3" y2="123.2" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="252.0" y1="90.0" x2="280.2" y2="176.8" class="s-cyan" stroke-width="2.5"/>
+            <line x1="252.0" y1="90.0" x2="206.3" y2="123.2" class="s-cyan" stroke-width="2.5"/>
+            <line x1="297.7" y1="123.2" x2="280.2" y2="176.8" class="s-cyan" stroke-width="2.5"/>
+            <line x1="223.8" y1="176.8" x2="206.3" y2="123.2" class="s-cyan" stroke-width="2.5"/>
+            <circle cx="252.0" cy="90.0" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="252.0" y="94.0" font-size="10" font-weight="700" text-anchor="middle">1</text>
+            <circle cx="297.7" cy="123.2" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="297.7" y="127.2" font-size="10" font-weight="700" text-anchor="middle">2</text>
+            <circle cx="280.2" cy="176.8" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="280.2" y="180.8" font-size="10" font-weight="700" text-anchor="middle">3</text>
+            <circle cx="223.8" cy="176.8" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="223.8" y="180.8" font-size="10" font-weight="700" text-anchor="middle">4</text>
+            <circle cx="206.3" cy="123.2" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="206.3" y="127.2" font-size="10" font-weight="700" text-anchor="middle">5</text>
+            <text class="t-ink" x="252" y="212" font-size="12" text-anchor="middle">random spanning tree</text>
+            <text class="t-faint" x="252" y="228" font-size="10.5" text-anchor="middle">N &#8722; 1 = 4 judgments per trial</text>
+            <!-- stage 3 -->
+            <rect class="f-card" x="352" y="40" width="152" height="200" rx="14"/>
+            <text class="t-ink" x="428" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 AGGREGATE</text>
+            <line x1="378" y1="180" x2="478" y2="180" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-cyan" x="382" y="116" width="14" height="64" rx="2"><title>Schematic ranking probability for candidate 1 in one trial</title></rect>
+            <rect class="mark f-base" x="401" y="146" width="14" height="34" rx="2"><title>Schematic ranking probability for candidate 2 in one trial</title></rect>
+            <rect class="mark f-base" x="420" y="158" width="14" height="22" rx="2"><title>Schematic ranking probability for candidate 3 in one trial</title></rect>
+            <rect class="mark f-base" x="439" y="166" width="14" height="14" rx="2"><title>Schematic ranking probability for candidate 4 in one trial</title></rect>
+            <rect class="mark f-base" x="458" y="170" width="14" height="10" rx="2"><title>Schematic ranking probability for candidate 5 in one trial</title></rect>
+            <text class="t-faint" x="428" y="196" font-size="10.5" text-anchor="middle">&#960;<tspan font-size="8" dy="-4">(m)</tspan><tspan dy="4"> over candidates</tspan></text>
+            <text class="t-ink" x="428" y="212" font-size="12" text-anchor="middle">Bradley-Terry + PageRank</text>
+            <text class="t-faint" x="428" y="228" font-size="10.5" text-anchor="middle">fills in every pair, then ranks</text>
+            <!-- stage 4 -->
+            <rect class="f-card-cyan" x="528" y="40" width="152" height="200" rx="14"/>
+            <text class="t-cyan" x="604" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 DECOMPOSE</text>
+            <text class="t-ink" x="604" y="96" font-size="12.5" text-anchor="middle">total H[&#960;&#772;]</text>
+            <text class="t-faint" x="604" y="116" font-size="12" text-anchor="middle">=</text>
+            <rect class="f-hl-cyan" x="544" y="124" width="120" height="26" rx="8"/>
+            <text class="t-cyan" x="604" y="141" font-size="11.5" font-weight="700" text-anchor="middle">within-trial</text>
+            <text class="t-faint" x="604" y="164" font-size="12" text-anchor="middle">+</text>
+            <rect class="f-hl-rose" x="544" y="172" width="120" height="26" rx="8"/>
+            <text class="t-rose" x="604" y="189" font-size="11.5" font-weight="700" text-anchor="middle">across-trial</text>
+            <text class="t-faint" x="604" y="228" font-size="10.5" text-anchor="middle">over the M rankings</text>
+            <!-- arrows -->
+            <path d="M154 140 H172" class="s-cyan flow" stroke-width="2" marker-end="url(#su-ah)"/>
+            <path d="M330 140 H348" class="s-cyan flow" stroke-width="2" marker-end="url(#su-ah)"/>
+            <path d="M506 140 H524" class="s-cyan flow" stroke-width="2" marker-end="url(#su-ah)"/>
+            <!-- judge band -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip-teacher" x="182" y="250" width="34" height="38"/></g>
+            <text class="t-muted" x="226" y="266" font-size="11.5">The same model is the judge: &#8220;which of these two is better?&#8221; at temperature 0.</text>
+            <text class="t-faint" x="226" y="284" font-size="11">No logits, no external judge. 5 generations + 20 judgments per question.</text>
+          </svg>
+          <figcaption><b>Figure 2</b>The structural uncertainty pipeline. Each trial asks only the N &#8722; 1 comparisons on a uniform random spanning tree, the cheapest graph that still connects every candidate; repeating with a fresh tree is what exposes whether the model&rsquo;s preferences hold.</figcaption>
+        </figure>
 
         <p>The sparse pairwise judgments are aggregated into a global ranking distribution using <strong>Bradley-Terry modelling with PageRank normalization</strong>. Bradley-Terry gives each candidate a latent utility &theta;<sub>i</sub>, with P(i beats j) = exp(&theta;<sub>i</sub>) / (exp(&theta;<sub>i</sub>) + exp(&theta;<sub>j</sub>)); because a tree's comparisons always admit a perfect total order, an L2 penalty keeps the fit finite. The fitted model fills in win probabilities for every pair, and PageRank, with mass flowing from weaker to stronger candidates, turns them into a ranking distribution &pi;<sup>(m)</sup>. Across M trials, with &pi;&#772; the average ranking and H the Shannon entropy:</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-stack">
-            <div class="diagram-stack-layer diagram-node--primary" style="padding:14px;">Total: StructU = H[&pi;&#772;]</div>
-            <div class="diagram-stack-layer diagram-node--secondary" style="padding:14px;">Within-trial: StructU<sub>within</sub> = (1/M) &Sigma;<sub>m</sub> H[&pi;<sup>(m)</sup>]</div>
-            <div class="diagram-stack-layer diagram-node--secondary" style="padding:14px;">Across-trial: StructU<sub>across</sub> = StructU &minus; StructU<sub>within</sub></div>
-          </div>
-          <p class="essay-diagram-caption">The decomposition is defined entirely over the observed ranking ensemble</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 298" role="img" aria-label="The decomposition. Total structural uncertainty, the entropy of the average ranking, equals the within-trial part, the average entropy of each trial's ranking, plus the across-trial part, the Jensen gap. Two schematic cases: inconsistently confident, where each trial is peaked on a different winner, gives low within and high across; stably uncertain, where every trial spreads evenly the same way, gives high within and low across.">
+            <rect class="f-card" x="0" y="0" width="680" height="84" rx="14"/>
+            <text class="t-serif t-ink" x="120" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">StructU</text>
+            <text class="t-faint t-serif" x="218" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">=</text>
+            <text class="t-serif t-cyan" x="338" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">StructU<tspan font-size="12" dy="5">within</tspan></text>
+            <text class="t-faint t-serif" x="456" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">+</text>
+            <text class="t-serif t-rose" x="568" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">StructU<tspan font-size="12" dy="5">across</tspan></text>
+            <text class="t-muted" x="120" y="64" font-size="11" text-anchor="middle">H[&#960;&#772;], the average ranking</text>
+            <text class="t-muted" x="338" y="64" font-size="11" text-anchor="middle">(1/M) &#931;<tspan font-size="8" dy="3">m</tspan><tspan dy="-3"> H[&#960;</tspan><tspan font-size="8" dy="-4">(m)</tspan><tspan dy="4">], spread inside a trial</tspan></text>
+            <text class="t-muted" x="568" y="64" font-size="11" text-anchor="middle">Jensen gap, 0 only if trials agree</text>
+            <rect class="f-card-rose" x="0" y="100" width="330" height="198" rx="14"/>
+            <text class="t-rose" x="18" y="126" font-size="11" font-weight="700" letter-spacing="1.4">INCONSISTENTLY CONFIDENT</text>
+            <line x1="16" y1="216" x2="74" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-rose" x="18" y="152" width="9" height="64" rx="1.5"><title>trial 1, candidate 1: schematic share 0.80</title></rect>
+            <rect class="mark f-base" x="29" y="212" width="9" height="4" rx="1.5"><title>trial 1, candidate 2: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="40" y="212" width="9" height="4" rx="1.5"><title>trial 1, candidate 3: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="51" y="212" width="9" height="4" rx="1.5"><title>trial 1, candidate 4: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="62" y="212" width="9" height="4" rx="1.5"><title>trial 1, candidate 5: schematic share 0.05</title></rect>
+            <text class="t-faint" x="44" y="232" font-size="10.5" text-anchor="middle">trial 1</text>
+            <line x1="86" y1="216" x2="144" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="88" y="212" width="9" height="4" rx="1.5"><title>trial 2, candidate 1: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="99" y="212" width="9" height="4" rx="1.5"><title>trial 2, candidate 2: schematic share 0.05</title></rect>
+            <rect class="mark f-rose" x="110" y="152" width="9" height="64" rx="1.5"><title>trial 2, candidate 3: schematic share 0.80</title></rect>
+            <rect class="mark f-base" x="121" y="212" width="9" height="4" rx="1.5"><title>trial 2, candidate 4: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="132" y="212" width="9" height="4" rx="1.5"><title>trial 2, candidate 5: schematic share 0.05</title></rect>
+            <text class="t-faint" x="114" y="232" font-size="10.5" text-anchor="middle">trial 2</text>
+            <line x1="156" y1="216" x2="214" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="158" y="212" width="9" height="4" rx="1.5"><title>trial 3, candidate 1: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="169" y="212" width="9" height="4" rx="1.5"><title>trial 3, candidate 2: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="180" y="212" width="9" height="4" rx="1.5"><title>trial 3, candidate 3: schematic share 0.05</title></rect>
+            <rect class="mark f-base" x="191" y="212" width="9" height="4" rx="1.5"><title>trial 3, candidate 4: schematic share 0.05</title></rect>
+            <rect class="mark f-rose" x="202" y="152" width="9" height="64" rx="1.5"><title>trial 3, candidate 5: schematic share 0.80</title></rect>
+            <text class="t-faint" x="184" y="232" font-size="10.5" text-anchor="middle">trial 3</text>
+            <line x1="252" y1="216" x2="310" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-cyan" x="254" y="192" width="9" height="24" rx="1.5"><title>average ranking, candidate 1: schematic share 0.30</title></rect>
+            <rect class="mark f-cyan" x="265" y="212" width="9" height="4" rx="1.5"><title>average ranking, candidate 2: schematic share 0.05</title></rect>
+            <rect class="mark f-cyan" x="276" y="192" width="9" height="24" rx="1.5"><title>average ranking, candidate 3: schematic share 0.30</title></rect>
+            <rect class="mark f-cyan" x="287" y="212" width="9" height="4" rx="1.5"><title>average ranking, candidate 4: schematic share 0.05</title></rect>
+            <rect class="mark f-cyan" x="298" y="192" width="9" height="24" rx="1.5"><title>average ranking, candidate 5: schematic share 0.30</title></rect>
+            <text class="t-ink" x="280" y="232" font-size="10.5" text-anchor="middle">average &#960;&#772;</text>
+            <text class="t-faint" x="238" y="196" font-size="14" text-anchor="middle">&#8594;</text>
+            <text class="t-ink" x="18" y="262" font-size="12">within <tspan class="t-cyan" font-weight="700">low</tspan> &#183; across <tspan class="t-rose" font-weight="700">high</tspan></text>
+            <text class="t-faint" x="18" y="280" font-size="11">sure each time, but the winner moves with the edges</text>
+            <rect class="f-card-cyan" x="350" y="100" width="330" height="198" rx="14"/>
+            <text class="t-cyan" x="368" y="126" font-size="11" font-weight="700" letter-spacing="1.4">STABLY UNCERTAIN</text>
+            <line x1="366" y1="216" x2="424" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="368" y="200" width="9" height="16" rx="1.5"><title>trial 1, candidate 1: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="379" y="200" width="9" height="16" rx="1.5"><title>trial 1, candidate 2: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="390" y="200" width="9" height="16" rx="1.5"><title>trial 1, candidate 3: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="401" y="200" width="9" height="16" rx="1.5"><title>trial 1, candidate 4: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="412" y="200" width="9" height="16" rx="1.5"><title>trial 1, candidate 5: schematic share 0.20</title></rect>
+            <text class="t-faint" x="394" y="232" font-size="10.5" text-anchor="middle">trial 1</text>
+            <line x1="436" y1="216" x2="494" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="438" y="200" width="9" height="16" rx="1.5"><title>trial 2, candidate 1: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="449" y="200" width="9" height="16" rx="1.5"><title>trial 2, candidate 2: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="460" y="200" width="9" height="16" rx="1.5"><title>trial 2, candidate 3: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="471" y="200" width="9" height="16" rx="1.5"><title>trial 2, candidate 4: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="482" y="200" width="9" height="16" rx="1.5"><title>trial 2, candidate 5: schematic share 0.20</title></rect>
+            <text class="t-faint" x="464" y="232" font-size="10.5" text-anchor="middle">trial 2</text>
+            <line x1="506" y1="216" x2="564" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="508" y="200" width="9" height="16" rx="1.5"><title>trial 3, candidate 1: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="519" y="200" width="9" height="16" rx="1.5"><title>trial 3, candidate 2: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="530" y="200" width="9" height="16" rx="1.5"><title>trial 3, candidate 3: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="541" y="200" width="9" height="16" rx="1.5"><title>trial 3, candidate 4: schematic share 0.20</title></rect>
+            <rect class="mark f-base" x="552" y="200" width="9" height="16" rx="1.5"><title>trial 3, candidate 5: schematic share 0.20</title></rect>
+            <text class="t-faint" x="534" y="232" font-size="10.5" text-anchor="middle">trial 3</text>
+            <line x1="602" y1="216" x2="660" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-cyan" x="604" y="200" width="9" height="16" rx="1.5"><title>average ranking, candidate 1: schematic share 0.20</title></rect>
+            <rect class="mark f-cyan" x="615" y="200" width="9" height="16" rx="1.5"><title>average ranking, candidate 2: schematic share 0.20</title></rect>
+            <rect class="mark f-cyan" x="626" y="200" width="9" height="16" rx="1.5"><title>average ranking, candidate 3: schematic share 0.20</title></rect>
+            <rect class="mark f-cyan" x="637" y="200" width="9" height="16" rx="1.5"><title>average ranking, candidate 4: schematic share 0.20</title></rect>
+            <rect class="mark f-cyan" x="648" y="200" width="9" height="16" rx="1.5"><title>average ranking, candidate 5: schematic share 0.20</title></rect>
+            <text class="t-ink" x="630" y="232" font-size="10.5" text-anchor="middle">average &#960;&#772;</text>
+            <text class="t-faint" x="588" y="196" font-size="14" text-anchor="middle">&#8594;</text>
+            <text class="t-ink" x="368" y="262" font-size="12">within <tspan class="t-cyan" font-weight="700">high</tspan> &#183; across <tspan class="t-rose" font-weight="700">low</tspan></text>
+            <text class="t-faint" x="368" y="280" font-size="11">even spread, the same way in every trial</text>
+          </svg>
+          <figcaption><b>Figure 3</b>The decomposition is defined entirely over the observed ranking ensemble. The two schematic cases differ in where the uncertainty sits: the split says whether the model is unsure in a stable way or confident in an unstable one. Bar heights are illustrative.</figcaption>
+        </figure>
 
         <p>The across-trial term is a Jensen gap: zero only when every trial produces the same ranking. To be careful, this describes the observable behaviour of self-preference under a fixed protocol; it does not claim to identify the model's underlying data or parameter uncertainty.</p>
 
         <h2>Two Components, Two Failure Modes</h2>
 
-        <p>The decomposition separates total structural uncertainty into:</p>
+        <p>The decomposition separates total structural uncertainty into two parts, and they relate to accuracy in opposite directions:</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-compare">
-            <div class="diagram-compare-col diagram-compare-col--left">
-              <span class="diagram-compare-title" style="color: var(--accent);">Across-Trial Instability</span>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Different spanning trees &rarr; different rankings</div>
-              <div class="diagram-compare-item" style="color: var(--text-2);">The model can't stably decide which reasoning is best</div>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Correlates <strong>negatively</strong> with accuracy</div>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Signals: unreliable reasoning</div>
-            </div>
-            <div class="diagram-compare-col diagram-compare-col--right">
-              <span class="diagram-compare-title" style="color: var(--accent);">Within-Trial Ambiguity</span>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Ranking spread across candidates in a single trial</div>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Multiple plausible reasoning paths compete</div>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Correlates <strong>positively</strong> with accuracy on math reasoning</div>
-              <div class="diagram-compare-item" style="color: var(--text-2);">Signals: several candidates stay competitive</div>
-            </div>
-          </div>
-          <p class="essay-diagram-caption">The two components of structural uncertainty relate to accuracy in opposite directions</p>
-        </div>
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#f2a3a3"></i>Across-trial component</span><span><i style="background:#5eeaff"></i>Within-trial component</span></div>
+          <svg viewBox="0 0 680 212" role="img" aria-label="Diverging bar chart for Claude Sonnet 4.5 on MATH-500. Spearman correlation with per-question accuracy is minus 0.37 for the across-trial component and plus 0.42 for the within-trial component.">
+            <g class="s-line" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="140.0" y1="20" x2="140.0" y2="168"/><line x1="240.0" y1="20" x2="240.0" y2="168"/>
+              <line x1="440.0" y1="20" x2="440.0" y2="168"/><line x1="540.0" y1="20" x2="540.0" y2="168"/>
+            </g>
+            <text class="t-faint" x="140.0" y="184" font-size="10.5" text-anchor="middle">&#8722;0.4</text>
+            <text class="t-faint" x="240.0" y="184" font-size="10.5" text-anchor="middle">&#8722;0.2</text>
+            <text class="t-faint" x="340" y="184" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="440.0" y="184" font-size="10.5" text-anchor="middle">+0.2</text>
+            <text class="t-faint" x="540.0" y="184" font-size="10.5" text-anchor="middle">+0.4</text>
+            <!-- across -->
+            <text class="t-rose" x="332" y="40" font-size="12" font-weight="700" text-anchor="end">Across-trial instability</text>
+            <rect class="mark f-rose" x="155.0" y="50" width="185.0" height="32" rx="4"><title>Across-trial component vs accuracy, Claude Sonnet 4.5, MATH-500: Spearman &#8722;0.37</title></rect>
+            <text x="165.0" y="71" font-size="13" font-weight="700" fill="#061127">&#8722;0.37</text>
+            <text class="t-ink" x="352" y="64" font-size="12">goes with failure</text>
+            <text class="t-faint" x="352" y="80" font-size="11">added to Self-ConsU in the combination</text>
+            <!-- within -->
+            <text class="t-cyan" x="348" y="112" font-size="12" font-weight="700">Within-trial ambiguity</text>
+            <rect class="mark f-cyan" x="340" y="122" width="210.0" height="32" rx="4"><title>Within-trial component vs accuracy, Claude Sonnet 4.5, MATH-500: Spearman +0.42</title></rect>
+            <text x="540.0" y="143" font-size="13" font-weight="700" fill="#061127" text-anchor="end">+0.42</text>
+            <text class="t-ink" x="328" y="136" font-size="12" text-anchor="end">goes with success</text>
+            <text class="t-faint" x="328" y="152" font-size="11" text-anchor="end">subtracted from Self-ConsU</text>
+            <line x1="340" y1="20" x2="340" y2="168" stroke="rgba(140,190,255,0.6)" stroke-width="1.5"/>
+            <text class="t-faint" x="340" y="204" font-size="11" text-anchor="middle">Spearman correlation with per-question accuracy &#183; Claude Sonnet 4.5 on MATH-500</text>
+          </svg>
+          <figcaption><b>Figure 4</b>The two components point in opposite directions. Instability across trials goes with wrong answers; ambiguity within a trial goes with right ones, consistent with several plausible candidates staying competitive. The pattern weakens on MMLU-Pro and is near zero on HotpotQA. The add-and-subtract rule is fixed globally, not tuned per task or model.</figcaption>
+        </figure>
 
         <p>If every trial gives a confident ranking but the winner changes with the sampled edges, the model is <em>inconsistently confident</em> (high across, low within). If every trial spreads its mass evenly, the same way each time, it is <em>stably uncertain</em> (low across, high within). A single number would blur the two.</p>
 
@@ -143,25 +429,55 @@
 
         <p>All five of Claude Sonnet 4.5's responses answer &minus;99,999, so Self-ConsU is zero. But they get there by different routes: four miscount the negations, the analogical one misparses the grouping, one runs a self-check that repeats the miscount, another has no verification at all. The model's preferences over them are unstable. Across 20 pairwise judgments, 80% of confidence scores are at or below 65 (50 means no preference), the judge cites "clarity" to prefer one response in some trials and its rival in others, and one response's PageRank score swings between 0.055 and 0.212 depending on the sampled edges. For a correctly solved problem from the same benchmark, also with Self-ConsU = 0, the responses differ only in presentation and the 20 judgments contain zero reversals.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-compare">
-            <div class="diagram-compare-col diagram-compare-col--left">
-              <span class="diagram-compare-title">Unanimous and Wrong</span>
-              <div class="diagram-compare-item">Five responses, one answer (&minus;99,999)</div>
-              <div class="diagram-compare-item">Self-ConsU = 0</div>
-              <div class="diagram-compare-item">Different error paths, preference reversals</div>
-              <div class="diagram-compare-item">StructU<sub>across</sub> = 0.035: signal fires</div>
-            </div>
-            <div class="diagram-compare-col diagram-compare-col--right">
-              <span class="diagram-compare-title">Unanimous and Right</span>
-              <div class="diagram-compare-item">Five responses, one correct answer</div>
-              <div class="diagram-compare-item">Self-ConsU = 0</div>
-              <div class="diagram-compare-item">Stylistic differences only, zero reversals</div>
-              <div class="diagram-compare-item">StructU<sub>across</sub> &asymp; 0.001: appropriately quiet</div>
-            </div>
-          </div>
-          <p class="essay-diagram-caption">Math-Synth, Claude Sonnet 4.5: identical surface agreement, roughly 30&times; difference in across-trial uncertainty</p>
-        </div>
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#f2a3a3"></i>Unanimous and wrong</span><span><i style="background:#5eeaff"></i>Unanimous and right</span></div>
+          <svg viewBox="0 0 680 278" role="img" aria-label="Math-Synth, Claude Sonnet 4.5. Top: five responses all answer minus 99,999 through different error paths, Self-ConsU 0, with preference reversals; across-trial uncertainty 0.035. Bottom: five responses all give the correct answer with only stylistic differences, Self-ConsU 0, zero reversals; across-trial uncertainty about 0.001. Roughly a 30 times difference.">
+            <rect class="f-card-rose" x="0" y="0" width="420" height="118" rx="14"/>
+            <text class="t-rose" x="18" y="24" font-size="11" font-weight="700" letter-spacing="1.4">UNANIMOUS AND WRONG</text>
+            <text class="t-muted" x="404" y="24" font-size="11" text-anchor="end">Self-ConsU = 0 &#183; preference reversals</text>
+            <rect class="f-card-rose" x="20" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="52" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="34" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="98" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="130" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-unsure" x="112" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="176" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="208" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-unsure" x="190" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="254" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="286" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="268" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="332" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="364" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-unsure" x="346" y="64" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="0" y="140" width="420" height="118" rx="14"/>
+            <text class="t-cyan" x="18" y="164" font-size="11" font-weight="700" letter-spacing="1.4">UNANIMOUS AND RIGHT</text>
+            <text class="t-muted" x="404" y="164" font-size="11" text-anchor="end">Self-ConsU = 0 &#183; zero reversals</text>
+            <rect class="f-card-cyan" x="20" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="52" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="34" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="98" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="130" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-happy" x="112" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="176" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="208" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-happy" x="190" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="254" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="286" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="268" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="332" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="364" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-happy" x="346" y="204" width="36" height="41"/></g>
+            <text class="t-muted" x="452" y="20" font-size="11" font-weight="700" letter-spacing="1.4">ACROSS-TRIAL UNCERTAINTY</text>
+            <g class="s-line" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="502.0" y1="32" x2="502.0" y2="250"/><line x1="552.0" y1="32" x2="552.0" y2="250"/><line x1="602.0" y1="32" x2="602.0" y2="250"/>
+            </g>
+            <line x1="452" y1="32" x2="452" y2="250" stroke="rgba(140,190,255,0.6)" stroke-width="1.5"/>
+            <rect class="mark f-rose" x="452" y="44" width="175.00000000000003" height="30" rx="4"><title>Unanimous and wrong: StructU across = 0.035</title></rect>
+            <text class="t-rose" x="635.0" y="64" font-size="13" font-weight="700">0.035</text>
+            <text class="t-rose" x="460" y="94" font-size="11.5">signal fires</text>
+            <rect class="mark f-cyan" x="452" y="184" width="5.0" height="30" rx="2"><title>Unanimous and right: StructU across about 0.001</title></rect>
+            <text class="t-cyan" x="465.0" y="204" font-size="13" font-weight="700">&#8776;0.001</text>
+            <text class="t-cyan" x="460" y="234" font-size="11.5">appropriately quiet</text>
+            <text class="t-serif t-ink" x="590" y="146" font-size="26" style="font-family:'DM Serif Display', Georgia, serif" text-anchor="middle">~30&#215;</text>
+            <text class="t-faint" x="452" y="268" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="502.0" y="268" font-size="10.5" text-anchor="middle">0.01</text>
+            <text class="t-faint" x="552.0" y="268" font-size="10.5" text-anchor="middle">0.02</text>
+            <text class="t-faint" x="602.0" y="268" font-size="10.5" text-anchor="middle">0.03</text>
+            <text class="t-faint" x="18" y="133" font-size="10.5">same benchmark, same model, same answer entropy</text>
+          </svg>
+          <figcaption><b>Figure 5</b>Math-Synth, Claude Sonnet 4.5 (worked example from the paper&rsquo;s appendix): identical surface agreement, roughly 30&times; difference in across-trial uncertainty. The wrong five reach &#8722;99,999 by different flawed routes, and the model&rsquo;s preferences over them reverse; the right five differ only in presentation.</figcaption>
+        </figure>
 
         <p>That gap, with identical answer entropy, is the paper's claim in miniature: when reliably right, preferences are stable; when reliably wrong through different flawed routes, they destabilize.</p>
 
@@ -181,17 +497,52 @@
 
         <p>On <strong>factual retrieval</strong> (HotpotQA), the structural signal <em>collapses toward uniformity</em>. Within-trial entropy sits at its maximum, log 5 &asymp; 1.61, for correct and incorrect questions alike, and across-trial entropy sits near zero: the model gives all five responses roughly equal preference, the same way in every trial. Different prompt templates cannot produce different reasoning paths when the documents fix the retrieval chain, so the candidates differ only in phrasing. Here dispersion wins for the strongest models (for Claude, Sel-AUC 0.839 for Self-ConsU against 0.742 combined).</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-stack">
-            <div class="diagram-stack-layer diagram-node--primary" style="padding:14px;">Reasoning tasks (MATH, AMC, AIME)</div>
-            <div class="diagram-stack-layer" style="padding:10px; font-size:0.68rem; color:var(--text-3); background:none;">Structural uncertainty complements dispersion &uarr;</div>
-            <div class="diagram-stack-layer diagram-node--secondary" style="padding:14px;">Knowledge tasks (MMLU-Pro, TruthfulQA)</div>
-            <div class="diagram-stack-layer" style="padding:10px; font-size:0.68rem; color:var(--text-3); background:none;">Combined estimator still helps; component correlations weaken</div>
-            <div class="diagram-stack-layer diagram-node--warn" style="padding:14px;">Retrieval tasks (HotpotQA)</div>
-            <div class="diagram-stack-layer" style="padding:10px; font-size:0.68rem; color:var(--text-3); background:none;">Structural signal collapses &darr;</div>
-          </div>
-          <p class="essay-diagram-caption">Task regime determines whether structural uncertainty is informative</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 290" role="img" aria-label="Task regime decides whether the signal is informative. Reasoning tasks: structural uncertainty complements dispersion. Knowledge tasks: the combined estimator still helps but component correlations weaken. Retrieval, HotpotQA: the signal collapses. Within-trial entropy sits at its maximum, log 5 about 1.61, for correct and incorrect questions alike, across-trial entropy sits near zero, and for Claude Self-ConsU reaches Sel-AUC 0.839 against 0.742 for the combined estimator.">
+            <rect class="f-card-cyan" x="0" y="0" width="212" height="110" rx="14"/>
+            <text class="t-cyan" x="16" y="26" font-size="11" font-weight="700" letter-spacing="1.4">REASONING</text>
+            <text class="t-muted" x="16" y="44" font-size="11">MATH, AMC, AIME</text>
+            <text class="t-ink" x="16" y="78" font-size="12">complements dispersion</text>
+            <text class="t-faint" x="16" y="96" font-size="11">strong added information</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="164" y="10" width="34" height="39"/></g>
+            <rect class="f-card" x="234" y="0" width="212" height="110" rx="14"/>
+            <text class="t-ink" x="250" y="26" font-size="11" font-weight="700" letter-spacing="1.4">KNOWLEDGE</text>
+            <text class="t-muted" x="250" y="44" font-size="11">MMLU-Pro, TruthfulQA</text>
+            <text class="t-ink" x="250" y="78" font-size="12">combined still helps</text>
+            <text class="t-faint" x="250" y="96" font-size="11">component correlations weaken</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="398" y="10" width="34" height="39"/></g>
+            <rect class="f-card-rose" x="468" y="0" width="212" height="110" rx="14"/>
+            <text class="t-rose" x="484" y="26" font-size="11" font-weight="700" letter-spacing="1.4">RETRIEVAL</text>
+            <text class="t-muted" x="484" y="44" font-size="11">HotpotQA</text>
+            <text class="t-ink" x="484" y="78" font-size="12">structural signal collapses</text>
+            <text class="t-faint" x="484" y="96" font-size="11">dispersion wins for strong models</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-unsure" x="632" y="10" width="34" height="39"/></g>
+            <path d="M574 112 V128" class="s-rose" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <!-- detail panel -->
+            <rect class="f-card" x="0" y="130" width="680" height="160" rx="14"/>
+            <text class="t-rose" x="18" y="156" font-size="11" font-weight="700" letter-spacing="1.4">HOTPOTQA: EVERY TRIAL SPREADS EVENLY, THE SAME WAY</text>
+            <text class="t-faint" x="304" y="180" font-size="10" text-anchor="end">max log 5 &#8776; 1.61</text>
+            <line x1="304" y1="184" x2="304" y2="270" stroke="rgba(242,163,163,0.7)" stroke-dasharray="3 3"/>
+            <text class="t-muted" x="18" y="203" font-size="11.5">within, correct</text>
+            <rect class="mark f-cyan" x="124" y="192" width="180" height="14" rx="3"><title>HotpotQA within-trial entropy for correctly answered questions: at its maximum, log 5 &#8776; 1.61</title></rect>
+            <text class="t-muted" x="18" y="229" font-size="11.5">within, incorrect</text>
+            <rect class="mark f-cyan" x="124" y="218" width="180" height="14" rx="3"><title>HotpotQA within-trial entropy for incorrectly answered questions: also at its maximum</title></rect>
+            <text class="t-muted" x="18" y="255" font-size="11.5">across</text>
+            <rect class="mark f-rose" x="124" y="244" width="3" height="14" rx="1"><title>HotpotQA across-trial entropy: near zero</title></rect>
+            <text class="t-rose" x="134" y="255" font-size="11">near zero</text>
+            <text class="t-faint" x="18" y="280" font-size="10.5">correct and incorrect look the same: no signal</text>
+            <line x1="340" y1="170" x2="340" y2="276" class="s-line"/>
+            <text class="t-muted" x="362" y="180" font-size="11">Sel-AUC, Claude Sonnet 4.5</text>
+            <text class="t-muted" x="362" y="210" font-size="11.5">Self-ConsU</text>
+            <rect class="mark f-base" x="452" y="199" width="151" height="14" rx="3"><title>HotpotQA, Claude Sonnet 4.5, Self-ConsU Sel-AUC: 0.839</title></rect>
+            <text class="t-ink" x="611" y="210" font-size="12" font-weight="700">0.839</text>
+            <text class="t-muted" x="362" y="240" font-size="11.5">combined</text>
+            <rect class="mark f-cyan" x="452" y="229" width="134" height="14" rx="3"><title>HotpotQA, Claude Sonnet 4.5, combined estimator Sel-AUC: 0.742</title></rect>
+            <text class="t-muted" x="594" y="240" font-size="12" font-weight="700">0.742</text>
+            <text class="t-faint" x="362" y="270" font-size="10.5">here dispersion is the better signal</text>
+          </svg>
+          <figcaption><b>Figure 6</b>Task regime determines whether structural uncertainty is informative. On HotpotQA the documents fix the retrieval chain, so different prompt templates yield candidates that differ only in phrasing, so the model gives all five roughly equal preference, the same way in every trial.</figcaption>
+        </figure>
 
         <div class="essay-insight">
           <div class="essay-insight-label">Key Insight</div>

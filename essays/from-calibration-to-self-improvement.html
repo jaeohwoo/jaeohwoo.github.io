@@ -13,8 +13,52 @@
   <link rel="stylesheet" href="../css/essay-theme.css">
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
 </head>
 <body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
 
   <nav class="nav" id="nav">
     <div class="nav-inner">
@@ -40,6 +84,69 @@
       </header>
 
       <div class="essay-body">
+
+        <section class="glance" aria-label="At a glance">
+          <span class="glance-label">At a glance</span>
+          <p class="glance-headline">A model that can pick the better of its own candidates might teach itself, but only once we know <em>what decision its judgment supports, and at what cost</em>.</p>
+          <svg viewBox="0 0 680 252" role="img" aria-label="A research journey drawn as a path with five stations: mathematics and entropy at KAIST, Yale and UT Austin; risk decisions at Moody's Analytics; active learning at Samsung SDS; three questions for language models, evaluate, ask or defer, and improve; and the reading capacity, audit, decision. Pip walks toward the last station, and the path ends at the question: what decision does this score support, and at what cost?">
+            <!-- the starting intuition -->
+            <rect class="f-card-copper" x="10" y="6" width="262" height="30" rx="15"/>
+            <text class="t-copper" x="141" y="25.5" font-size="11.5" text-anchor="middle">&ldquo;can it pick the better of its own candidates?&rdquo;</text>
+            <path d="M66 38 V64" class="s-copper" stroke-width="1.4" stroke-dasharray="2 4"/>
+            <!-- walked path (stations 1 to 4) -->
+            <path d="M20 84 H66 C 110 84, 154 100, 198 84 C 242 68, 286 68, 330 84 C 374 100, 418 100, 462 84" class="s-cyan" stroke-width="2.4" opacity="0.55"/>
+            <!-- path still ahead (station 4 to 5) -->
+            <path d="M462 84 H600" class="s-cyan flow" stroke-width="2.4"/>
+            <!-- stations -->
+            <circle cx="66" cy="84" r="18" fill="#0d1b33"/><circle cx="66" cy="84" r="18" class="f-card"/>
+            <text class="t-muted t-serif" x="66" y="90.5" font-size="18" text-anchor="middle" font-style="italic">H</text>
+            <circle cx="198" cy="84" r="18" fill="#0d1b33"/><circle cx="198" cy="84" r="18" class="f-card"/>
+            <path d="M187 90 C 192 90, 193 76, 198 76 C 203 76, 205 88, 210 90" class="s-line" stroke="#9fb2d0" stroke-width="1.8"/>
+            <line x1="186" y1="91" x2="211" y2="91" stroke="#9fb2d0" stroke-width="1.2"/>
+            <circle cx="330" cy="84" r="18" fill="#0d1b33"/><circle cx="330" cy="84" r="18" class="f-card"/>
+            <text class="t-muted" x="330" y="90" font-size="18" font-weight="700" text-anchor="middle">?</text>
+            <circle cx="462" cy="84" r="18" fill="#0d1b33"/><circle cx="462" cy="84" r="18" class="f-card-cyan"/>
+            <text class="t-cyan t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="462" y="90.5" font-size="18" text-anchor="middle">3</text>
+            <circle cx="600" cy="84" r="18" class="f-card-cyan pulse-ring"/>
+            <circle cx="600" cy="84" r="18" fill="#0d1b33"/><circle cx="600" cy="84" r="18" class="f-card-cyan"/>
+            <path d="M590 84 H598 M598 84 L609 77 M598 84 L609 91" class="s-cyan" stroke-width="2" stroke-linecap="round"/>
+            <!-- Pip on the way -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="508" y="37" width="46" height="52"/></g>
+            <!-- labels -->
+            <g font-size="10.5" text-anchor="middle">
+              <text class="t-ink" x="66" y="124" font-size="11" font-weight="700" letter-spacing="0.8">MATHEMATICS</text>
+              <text class="t-muted" x="66" y="141">entropy, information</text>
+              <text class="t-faint" x="66" y="156">KAIST &#183; Yale &#183; UT Austin</text>
+
+              <text class="t-ink" x="198" y="124" font-size="11" font-weight="700" letter-spacing="0.8">RISK DECISIONS</text>
+              <text class="t-muted" x="198" y="141">act with risk controlled</text>
+              <text class="t-faint" x="198" y="156">Moody&#8217;s Analytics</text>
+
+              <text class="t-ink" x="330" y="124" font-size="11" font-weight="700" letter-spacing="0.8">ACTIVE LEARNING</text>
+              <text class="t-muted" x="330" y="141">locate its own uncertainty</text>
+              <text class="t-faint" x="330" y="156">Samsung SDS</text>
+
+              <text class="t-cyan" x="462" y="124" font-size="11" font-weight="700" letter-spacing="0.8">THREE QUESTIONS</text>
+              <text class="t-muted" x="462" y="141">evaluate &#183; ask &#183; improve</text>
+              <text class="t-faint" x="462" y="156">for language models</text>
+
+              <text class="t-cyan" x="600" y="124" font-size="11" font-weight="700" letter-spacing="0.6">CAPACITY &#8594; AUDIT</text>
+              <text class="t-cyan" x="600" y="139" font-size="11" font-weight="700" letter-spacing="0.6">&#8594; DECISION</text>
+              <text class="t-muted" x="600" y="156">how to read a score</text>
+            </g>
+            <!-- the question under all of it -->
+            <path d="M600 166 V186" class="s-cyan" stroke-width="1.4" stroke-dasharray="2 4"/>
+            <rect class="f-card-cyan" x="70" y="190" width="560" height="56" rx="14"/>
+            <text class="t-faint" x="350" y="210" font-size="9.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">THE QUESTION I NOW PUT TO ANY SCORE</text>
+            <text class="t-cyan t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="350" y="233" font-size="17" text-anchor="middle">what decision does this score support, and at what cost?</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat"><span class="stat-num" style="font-size:1.45rem">Evaluate</span><span class="stat-txt">Can the model judge its own outputs reliably?</span></div>
+            <div class="stat stat--warm"><span class="stat-num" style="font-size:1.45rem">Ask or defer</span><span class="stat-txt">When it cannot, does it ask for help instead of acting on a weak judgment?</span></div>
+            <div class="stat"><span class="stat-num" style="font-size:1.45rem">Improve</span><span class="stat-txt">Can it get better from the help it receives?</span></div>
+          </div>
+        </section>
+
         <p>This line of work started from a hopeful intuition: <strong>if a model can pick the better of its own candidates, could it improve itself?</strong> A model that can tell a better answer from a worse one already holds something like a learning signal. Its preferences could decide which outputs to keep, which to train on and which to discard, without a person labelling every example.</p>
 
         <p>That intuition only works if the selection can be trusted, so it leads straight to a second question, the one most of my recent papers come back to: <strong>when should a model's own judgment be trusted?</strong> Trying to answer it split the work into three parts. Can the model <em>evaluate</em> its own outputs reliably? When it cannot, can it <em>ask for help or defer</em> instead of acting on a weak judgment? And can it <em>improve</em> from the help it receives? Self-improvement is not the last item on that list so much as the reason for the list: the first two parts are checks on whether a model's judgment is good enough to learn from.</p>
@@ -68,18 +175,77 @@
 
         <h2>Three Questions for Language Models</h2>
 
-        <p>Large language models changed the form of the problem. They do not just output a probability; they produce judgments in language: a stated confidence, a preference between two of their own solutions, a verdict on whether a step of reasoning holds. Those judgments are cheap to obtain and easy to over-trust. If they are to serve as a learning signal, each one needs checking first, and over time the work organised itself around three questions.</p>
+        <p>Large language models changed the form of the problem. They do not just output a probability; they produce judgments in language: a stated confidence, a preference between two of their own solutions, a verdict on whether a step of reasoning holds. Those judgments are cheap to obtain and easy to over-trust. If they are to serve as a learning signal, each one needs checking first, and over time the work organised itself around three questions (Figure 1).</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-flow">
-            <div class="diagram-node diagram-node--primary">Evaluate<br>its own judgments</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--secondary">Ask or defer<br>when needed</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--success">Improve<br>from feedback</div>
-          </div>
-          <p class="essay-diagram-caption">Three questions that organise the later work, read as steps toward self-improvement. In this framing each builds on the one before it.</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 352" role="img" aria-label="Three questions as three cards. Evaluate: can it judge its own outputs reliably, with the probabilistic VC, structural uncertainty and proxy-based uncertainty papers; solving and self-evaluation correlate at only 0.079 on Math-360. Ask or defer: with From Debate to Decision, Knowing When to Ask and the budgeted act-or-defer follow-up; 81.9% of unanimous but wrong cases would go to a person. Improve: with Reflect, Rewrite, Repeat; GSM8K rises from 83.1% to 88.6% with a teacher. An arrow loops from Improve back to Evaluate: learning from the model's own judgment, still open.">
+            <defs>
+              <marker id="q-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+            </defs>
+            <!-- card 1: evaluate -->
+            <rect class="f-card-cyan" x="0" y="0" width="200" height="264" rx="14"/>
+            <text class="t-cyan" x="16" y="26" font-size="11" font-weight="700" letter-spacing="1.2">1 &#183; EVALUATE</text>
+            <text class="t-ink" x="16" y="50" font-size="13.5">Can it judge its own</text>
+            <text class="t-ink" x="16" y="67" font-size="13.5">outputs reliably?</text>
+            <line x1="16" y1="82" x2="184" y2="82" class="s-line"/>
+            <a href="https://openreview.net/forum?id=CdxeuFBAUD" target="_blank" rel="noopener"><text class="t-ink" x="16" y="103" font-size="11.5" text-decoration="underline">Probabilistic VC Framework</text></a>
+            <text class="t-faint" x="16" y="117" font-size="10">NeurIPS 2025 workshop</text>
+            <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener"><text class="t-ink" x="16" y="138" font-size="11.5" text-decoration="underline">Structural Uncertainty</text></a>
+            <text class="t-faint" x="16" y="152" font-size="10">EMNLP 2026 &#183; workshop Best Paper</text>
+            <a href="https://arxiv.org/abs/2405.06424" target="_blank" rel="noopener"><text class="t-ink" x="16" y="173" font-size="11.5" text-decoration="underline">Proxy-Based Uncertainty</text></a>
+            <text class="t-faint" x="16" y="187" font-size="10">ICML 2024 &#183; reward model</text>
+            <rect class="f-hl-cyan" x="8" y="202" width="184" height="54" rx="9"/>
+            <text class="t-cyan t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="18" y="234" font-size="20">r = 0.079</text>
+            <text class="t-muted" x="106" y="223" font-size="10">solving vs.</text>
+            <text class="t-muted" x="106" y="236" font-size="10">self-evaluation</text>
+            <text class="t-faint" x="106" y="249" font-size="9.5">Math-360</text>
+
+            <!-- card 2: ask or defer -->
+            <rect class="f-card-copper" x="240" y="0" width="200" height="264" rx="14"/>
+            <text class="t-copper" x="256" y="26" font-size="11" font-weight="700" letter-spacing="1.2">2 &#183; ASK OR DEFER</text>
+            <text class="t-ink" x="256" y="50" font-size="13.5">When it cannot, does it</text>
+            <text class="t-ink" x="256" y="67" font-size="13.5">ask instead of acting?</text>
+            <line x1="256" y1="82" x2="424" y2="82" stroke="rgba(234,162,108,0.35)"/>
+            <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener"><text class="t-ink" x="256" y="103" font-size="11.5" text-decoration="underline">From Debate to Decision</text></a>
+            <text class="t-faint" x="256" y="117" font-size="10">EMNLP 2026 &#183; act or escalate</text>
+            <a href="https://arxiv.org/abs/2606.11349" target="_blank" rel="noopener"><text class="t-ink" x="256" y="138" font-size="11.5" text-decoration="underline">Knowing When to Ask</text></a>
+            <text class="t-faint" x="256" y="152" font-size="10">ACM CAIS 2026 workshop</text>
+            <a href="https://openreview.net/forum?id=5g04fnFmLz" target="_blank" rel="noopener"><text class="t-ink" x="256" y="173" font-size="11.5" text-decoration="underline">Budgeted Act-or-Defer</text></a>
+            <text class="t-faint" x="256" y="187" font-size="10">ICML 2026 FAGEN workshop</text>
+            <rect x="248" y="202" width="184" height="54" rx="9" fill="rgba(234,162,108,0.14)"/>
+            <text class="t-copper t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="258" y="234" font-size="20">81.9%</text>
+            <text class="t-muted" x="312" y="223" font-size="9.5">of unanimous but wrong</text>
+            <text class="t-muted" x="312" y="236" font-size="9.5">cases go to a person</text>
+            <text class="t-faint" x="312" y="249" font-size="9.5">MMLU-Pro, &#945; = 0.05</text>
+
+            <!-- card 3: improve -->
+            <rect class="f-card-cyan" x="480" y="0" width="200" height="264" rx="14"/>
+            <text class="t-cyan" x="496" y="26" font-size="11" font-weight="700" letter-spacing="1.2">3 &#183; IMPROVE</text>
+            <text class="t-ink" x="496" y="50" font-size="13.5">Can it get better from</text>
+            <text class="t-ink" x="496" y="67" font-size="13.5">the help it receives?</text>
+            <line x1="496" y1="82" x2="664" y2="82" class="s-line"/>
+            <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener"><text class="t-ink" x="496" y="103" font-size="11.5" text-decoration="underline">Reflect, Rewrite, Repeat</text></a>
+            <text class="t-faint" x="496" y="117" font-size="10">EACL 2026 Findings</text>
+            <text class="t-muted" x="496" y="142" font-size="10.5">A teacher grades and rewrites;</text>
+            <text class="t-muted" x="496" y="157" font-size="10.5">the small model trains on it.</text>
+            <text class="t-muted" x="496" y="172" font-size="10.5">The gain is from feedback,</text>
+            <text class="t-muted" x="496" y="187" font-size="10.5">not unaided self-reflection.</text>
+            <g class="bob" style="color:#eaa26c"><use href="#pip-teacher" x="638" y="6" width="30" height="34"/></g>
+            <rect class="f-hl-cyan" x="488" y="202" width="184" height="54" rx="9"/>
+            <text class="t-cyan t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="498" y="227" font-size="19">83.1% &#8594; 88.6%</text>
+            <text class="t-muted" x="498" y="245" font-size="10">GSM8K, Qwen 2.5 7B, R1 teacher</text>
+
+            <!-- forward arrows -->
+            <path d="M203 41 H235" class="s-cyan flow" stroke-width="2" marker-end="url(#q-ah)"/>
+            <path d="M443 41 H475" class="s-cyan flow" stroke-width="2" marker-end="url(#q-ah)"/>
+            <!-- loop back: improve feeds evaluate -->
+            <path d="M580 268 C 580 318, 100 318, 100 270" class="s-cyan flow" stroke-width="1.8" marker-end="url(#q-ah)"/>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-unsure" x="322" y="272" width="36" height="40"/></g>
+            <text class="t-cyan" x="340" y="330" font-size="11.5" text-anchor="middle">the goal: learn from its own judgment, so Improve feeds the next Evaluate</text>
+            <text class="t-faint" x="340" y="346" font-size="10.5" text-anchor="middle">not yet shown: R3 still depends on a teacher</text>
+          </svg>
+          <figcaption><b>Figure 1</b>Three questions that organise the later work, read as steps toward self-improvement, with the papers behind each one (names are links). The first two are checks on whether a model&rsquo;s judgment is good enough to learn from; the dashed loop back to Evaluate is the open part.</figcaption>
+        </figure>
 
         <h2>Question 1: Can a model evaluate its own judgments?</h2>
 
@@ -117,24 +283,145 @@
 
         <p>With that in hand, my reading of the scores changed in three ways.</p>
 
-        <p><strong>From certificate to audit.</strong> A per-category calibration score tells you <em>where</em> a model's self-evaluation fails. It is a diagnostic of the model under a given prompt and confidence protocol, not a certificate that the model will behave well on new inputs. What an audit offers instead is resolution that an aggregate number lacks. In the follow-up, JiuZhang3.0-7B is the best of the compared models by ECE (0.199) and Brier score (0.049), yet its positive-margin C-PVC score is only 0.019, while Qwen2.5-32B-Instruct, with worse ECE (0.260), scores about 11 times higher (0.209). The mechanism is cancellation: about 44% of JiuZhang's predictions sit near certainty while disagreeing with the reference 41.7% of the time, and averaging them with its many near-chance predictions makes the model look well calibrated.</p>
+        <p><strong>From certificate to audit.</strong> A per-category calibration score tells you <em>where</em> a model's self-evaluation fails. It is a diagnostic of the model under a given prompt and confidence protocol, not a certificate that the model will behave well on new inputs. What an audit offers instead is resolution that an aggregate number lacks. In the follow-up, JiuZhang3.0-7B is the best of the compared models by ECE (0.199) and Brier score (0.049), yet its positive-margin C-PVC score is only 0.019, while Qwen2.5-32B-Instruct, with worse ECE (0.260), scores about 11 times higher (0.209). The mechanism is cancellation: about 44% of JiuZhang's predictions sit near certainty while disagreeing with the reference 41.7% of the time, and averaging them with its many near-chance predictions makes the model look well calibrated (Figure 2).</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#6f86a8"></i>JiuZhang3.0-7B (best by ECE)</span><span><i style="background:#5eeaff"></i>Qwen2.5-32B-Instruct</span></div>
+          <svg viewBox="0 0 680 270" role="img" aria-label="Three paired bar charts. ECE, lower is better: JiuZhang3.0-7B 0.199, Qwen2.5-32B-Instruct 0.260. Positive-margin C-PVC, higher is better: JiuZhang 0.019, Qwen 0.209, about 11 times higher. Selective accuracy at 50% coverage, higher is better: JiuZhang 0.554, Qwen 0.638.">
+            <!-- panel 1: ECE (scale 0 to 0.30 over 140px) -->
+            <g>
+              <rect class="f-card" x="0" y="0" width="200" height="226" rx="14"/>
+              <text class="t-ink" x="100" y="24" font-size="12" font-weight="700" text-anchor="middle">ECE</text>
+              <text class="t-faint" x="100" y="40" font-size="10.5" text-anchor="middle">lower is better</text>
+              <line x1="24" y1="196" x2="176" y2="196" stroke="rgba(140,190,255,0.45)"/>
+              <path class="mark f-base" d="M45 196 V107.1 a4 4 0 0 1 4 -4 H91 a4 4 0 0 1 4 4 V196 z"><title>JiuZhang3.0-7B ECE: 0.199</title></path>
+              <path class="mark f-cyan" d="M105 196 V78.7 a4 4 0 0 1 4 -4 H151 a4 4 0 0 1 4 4 V196 z" opacity="0.85"><title>Qwen2.5-32B-Instruct ECE: 0.260</title></path>
+              <text class="t-ink" x="70" y="96" font-size="12" font-weight="700" text-anchor="middle">0.199</text>
+              <text class="t-muted" x="130" y="67" font-size="11.5" text-anchor="middle">0.260</text>
+              <text class="t-muted" x="70" y="213" font-size="10.5" text-anchor="middle">JiuZhang</text>
+              <text class="t-muted" x="130" y="213" font-size="10.5" text-anchor="middle">Qwen 32B</text>
+            </g>
+            <!-- panel 2: positive-margin C-PVC (scale 0 to 0.25 over 140px) -->
+            <g transform="translate(240 0)">
+              <rect class="f-card-cyan" x="0" y="0" width="200" height="226" rx="14"/>
+              <text class="t-ink" x="100" y="24" font-size="12" font-weight="700" text-anchor="middle">Positive-margin C-PVC</text>
+              <text class="t-faint" x="100" y="40" font-size="10.5" text-anchor="middle">higher is better</text>
+              <line x1="24" y1="196" x2="176" y2="196" stroke="rgba(140,190,255,0.45)"/>
+              <path class="mark f-base" d="M45 196 V189.4 a4 4 0 0 1 4 -4 H91 a4 4 0 0 1 4 4 V196 z"><title>JiuZhang3.0-7B positive-margin C-PVC: 0.019</title></path>
+              <path class="mark f-cyan" d="M105 196 V83.0 a4 4 0 0 1 4 -4 H151 a4 4 0 0 1 4 4 V196 z"><title>Qwen2.5-32B-Instruct positive-margin C-PVC: 0.209</title></path>
+              <text class="t-rose" x="70" y="175" font-size="12" font-weight="700" text-anchor="middle">0.019</text>
+              <text class="t-ink" x="130" y="71" font-size="12" font-weight="700" text-anchor="middle">0.209</text>
+              <text class="t-cyan t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="100" y="124" font-size="18" text-anchor="end">&#8776;11&#215;</text>
+              <text class="t-muted" x="70" y="213" font-size="10.5" text-anchor="middle">JiuZhang</text>
+              <text class="t-muted" x="130" y="213" font-size="10.5" text-anchor="middle">Qwen 32B</text>
+            </g>
+            <!-- panel 3: selective accuracy at 50% coverage (scale 0 to 1 over 140px) -->
+            <g transform="translate(480 0)">
+              <rect class="f-card" x="0" y="0" width="200" height="226" rx="14"/>
+              <text class="t-ink" x="100" y="24" font-size="12" font-weight="700" text-anchor="middle">Selective accuracy</text>
+              <text class="t-faint" x="100" y="40" font-size="10.5" text-anchor="middle">at 50% coverage, higher is better</text>
+              <line x1="24" y1="196" x2="176" y2="196" stroke="rgba(140,190,255,0.45)"/>
+              <path class="mark f-base" d="M45 196 V122.4 a4 4 0 0 1 4 -4 H91 a4 4 0 0 1 4 4 V196 z"><title>JiuZhang3.0-7B selective accuracy at 50% coverage: 0.554</title></path>
+              <path class="mark f-cyan" d="M105 196 V110.7 a4 4 0 0 1 4 -4 H151 a4 4 0 0 1 4 4 V196 z"><title>Qwen2.5-32B-Instruct selective accuracy at 50% coverage: 0.638</title></path>
+              <text class="t-muted" x="70" y="112" font-size="11.5" text-anchor="middle">0.554</text>
+              <text class="t-ink" x="130" y="100" font-size="12" font-weight="700" text-anchor="middle">0.638</text>
+              <text class="t-muted" x="70" y="213" font-size="10.5" text-anchor="middle">JiuZhang</text>
+              <text class="t-muted" x="130" y="213" font-size="10.5" text-anchor="middle">Qwen 32B</text>
+            </g>
+            <!-- takeaways -->
+            <text class="t-rose" x="100" y="250" font-size="11.5" text-anchor="middle">ECE picks JiuZhang</text>
+            <text class="t-cyan" x="340" y="250" font-size="11.5" text-anchor="middle">the audit picks Qwen</text>
+            <text class="t-cyan" x="580" y="250" font-size="11.5" text-anchor="middle">so does gating on confidence</text>
+            <path d="M162 246 H270" class="s-line" stroke-width="1.2" stroke-dasharray="2 4"/>
+            <path d="M410 246 H500" class="s-line" stroke-width="1.2" stroke-dasharray="2 4"/>
+          </svg>
+          <figcaption><b>Figure 2</b>Calibrated on average is not the same as reliable where it counts. JiuZhang3.0-7B has the best ECE of the compared models, yet the positive-margin audit scores it near zero, and choosing it by ECE costs selective accuracy when the system gates on its confidence. Each panel has its own scale; the selective-accuracy result is from the NeurIPS 2026 discussion described above.</figcaption>
+        </figure>
 
         <p><strong>From ground truth to reference.</strong> The labels in this kind of study come from LLM judges, and judges disagree with each other: in the follow-up, all three judges agree on only 53 to 75% of items. I now treat judge labels as a reference point that should be reported and questioned, not as ground truth. Treating them that way turned into tests we could run. Flipping 10 to 30% of the labels at random leaves the near-zero positive-margin scores near zero (JiuZhang stays between 0.019 and 0.023 at 30%), restricting to unanimous items preserves the ranking structure, and under 7 alternative categorizations the rankings keep a Spearman correlation between 0.75 and 0.92.</p>
 
         <p><strong>From auditing to acting.</strong> Finding the categories where a model fails is one task. Acting on them, for example by setting a different trust threshold for each category, is another: it means choosing a decision rule from data. The follow-up manuscript deliberately stops before that step. It is built to diagnose failures that matter for confidence-gated decisions, not to certify that any particular gate is safe, and what it shows is why such a gate needs more than an aggregate score: choosing by ECE or Brier would favor the model that rarely reaches the positive-margin region. My current view, which I hold as a working hypothesis rather than a published result, is that acting on a per-category audit has its own finite-sample price, because each category that gets its own rule needs enough data before that rule can be trusted. The public result closest to this is the conformal paper above, where the guarantee attaches to a single act-or-escalate rule calibrated on held-out questions, and the price is paid in escalation: at &alpha; = 0.05 the system acts on only 6.2% of MMLU-Pro Law questions and escalates the rest.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-flow">
-            <div class="diagram-node diagram-node--muted">Capacity<br>how much can it self-evaluate?</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--secondary">Audit<br>where does it fail?</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--primary">Decision<br>what action does the score support?</div>
-          </div>
-          <p class="essay-diagram-caption">The same per-category scores, read three ways as the work developed.</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 336" role="img" aria-label="The same per-category scores read three ways. Capacity asks how much the model can self-evaluate, from the probabilistic VC paper. Audit asks where it fails, category by category, from Calibration-Constrained Diagnostics. Decision asks what action the score supports, act or defer, from the gating analysis in the NeurIPS 2026 discussion and From Debate to Decision. Below, the question shifts from: is this model calibrated, to: what decision does this score support, and at what cost?">
+            <defs>
+              <marker id="r-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+            </defs>
+            <!-- capacity -->
+            <rect class="f-card" x="0" y="0" width="200" height="252" rx="14"/>
+            <text class="t-muted" x="16" y="26" font-size="11" font-weight="700" letter-spacing="1.2">1 &#183; CAPACITY</text>
+            <text class="t-faint" x="16" y="46" font-size="10">asks</text>
+            <text class="t-ink" x="16" y="65" font-size="13.5">How much can it</text>
+            <text class="t-ink" x="16" y="82" font-size="13.5">self-evaluate?</text>
+            <!-- glyph: one count -->
+            <rect x="16" y="102" width="168" height="14" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(140,190,255,0.28)"/>
+            <rect x="16" y="102" width="104" height="14" rx="7" class="f-base"/>
+            <text class="t-faint" x="16" y="134" font-size="10">one count of reliable categories</text>
+            <line x1="16" y1="150" x2="184" y2="150" class="s-line"/>
+            <text class="t-faint" x="16" y="170" font-size="9.5" font-weight="700" letter-spacing="1.4">PAPER</text>
+            <a href="https://openreview.net/forum?id=CdxeuFBAUD" target="_blank" rel="noopener"><text class="t-ink" x="16" y="189" font-size="11.5" text-decoration="underline">Probabilistic VC Framework</text></a>
+            <text class="t-faint" x="16" y="204" font-size="10">NeurIPS 2025 LAW workshop</text>
 
-        <p>Looking back, this was less a change of direction than a return, in sharper form, to the questions of risk management: not only whether an estimate is accurate, but which decision it licenses, under which assumptions and at what tolerance. Capacity, audit and decision is that sequence applied to a model's judgment of itself.</p>
+            <!-- audit -->
+            <rect class="f-card" x="240" y="0" width="200" height="252" rx="14"/>
+            <text class="t-ink" x="256" y="26" font-size="11" font-weight="700" letter-spacing="1.2">2 &#183; AUDIT</text>
+            <text class="t-faint" x="256" y="46" font-size="10">asks</text>
+            <text class="t-ink" x="256" y="65" font-size="13.5">Where does it fail,</text>
+            <text class="t-ink" x="256" y="82" font-size="13.5">category by category?</text>
+            <!-- glyph: per-category cells, some failing -->
+            <g>
+              <rect x="256" y="98" width="17" height="22" rx="4" class="f-hl-cyan"/>
+              <rect x="277" y="98" width="17" height="22" rx="4" class="f-hl-cyan"/>
+              <rect x="298" y="98" width="17" height="22" rx="4" fill="rgba(242,163,163,0.55)"/>
+              <rect x="319" y="98" width="17" height="22" rx="4" class="f-hl-cyan"/>
+              <rect x="340" y="98" width="17" height="22" rx="4" class="f-hl-cyan"/>
+              <rect x="361" y="98" width="17" height="22" rx="4" fill="rgba(242,163,163,0.55)"/>
+              <rect x="382" y="98" width="17" height="22" rx="4" fill="rgba(242,163,163,0.55)"/>
+              <rect x="403" y="98" width="17" height="22" rx="4" class="f-hl-cyan"/>
+            </g>
+            <text class="t-faint" x="256" y="134" font-size="10">a diagnostic, not a certificate</text>
+            <line x1="256" y1="150" x2="424" y2="150" class="s-line"/>
+            <text class="t-faint" x="256" y="170" font-size="9.5" font-weight="700" letter-spacing="1.4">PAPER</text>
+            <a href="https://arxiv.org/abs/2611.02253" target="_blank" rel="noopener"><text class="t-ink" x="256" y="189" font-size="11.5" text-decoration="underline">Calibration-Constrained</text><text class="t-ink" x="256" y="204" font-size="11.5" text-decoration="underline">Diagnostics</text></a>
+            <text class="t-faint" x="256" y="219" font-size="10">arXiv 2611.02253, Nov 2026</text>
+
+            <!-- decision -->
+            <rect class="f-card-cyan" x="480" y="0" width="200" height="252" rx="14"/>
+            <text class="t-cyan" x="496" y="26" font-size="11" font-weight="700" letter-spacing="1.2">3 &#183; DECISION</text>
+            <text class="t-faint" x="496" y="46" font-size="10">asks</text>
+            <text class="t-ink" x="496" y="65" font-size="13.5">What action does the</text>
+            <text class="t-ink" x="496" y="82" font-size="13.5">score support?</text>
+            <!-- glyph: act or defer -->
+            <path d="M498 110 H530 M530 110 L556 100 M530 110 L556 120" class="s-cyan" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="498" cy="110" r="4" class="f-cyan"/>
+            <rect x="560" y="91" width="44" height="17" rx="8.5" class="f-card-cyan"/>
+            <text class="t-cyan" x="582" y="103.5" font-size="10" font-weight="700" text-anchor="middle">act</text>
+            <rect x="560" y="112" width="58" height="17" rx="8.5" class="f-card-copper"/>
+            <text class="t-copper" x="589" y="124.5" font-size="10" font-weight="700" text-anchor="middle">defer</text>
+            <text class="t-faint" x="496" y="144" font-size="10">a rule: act, or escalate</text>
+            <line x1="496" y1="150" x2="664" y2="150" class="s-line"/>
+            <text class="t-faint" x="496" y="170" font-size="9.5" font-weight="700" letter-spacing="1.4">EVIDENCE</text>
+            <a href="https://openreview.net/forum?id=WBcNgbMffb" target="_blank" rel="noopener"><text class="t-ink" x="496" y="189" font-size="11.5" text-decoration="underline">Gating analysis</text></a>
+            <text class="t-faint" x="496" y="204" font-size="10">NeurIPS 2026 public discussion</text>
+            <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener"><text class="t-ink" x="496" y="225" font-size="11.5" text-decoration="underline">From Debate to Decision</text></a>
+            <text class="t-faint" x="496" y="240" font-size="10">EMNLP 2026 &#183; act or escalate</text>
+
+            <!-- arrows -->
+            <path d="M203 72 H235" class="s-cyan flow" stroke-width="2" marker-end="url(#r-ah)"/>
+            <path d="M443 72 H475" class="s-cyan flow" stroke-width="2" marker-end="url(#r-ah)"/>
+
+            <!-- the question shift -->
+            <rect class="f-card" x="0" y="272" width="680" height="62" rx="14"/>
+            <text class="t-faint" x="22" y="295" font-size="9.5" font-weight="700" letter-spacing="1.4">I STOPPED ASKING</text>
+            <text class="t-muted" x="22" y="317" font-size="13.5" text-decoration="line-through">is this model calibrated?</text>
+            <path d="M206 312 H236" class="s-cyan" stroke-width="2" marker-end="url(#r-ah)"/>
+            <text class="t-faint" x="250" y="295" font-size="9.5" font-weight="700" letter-spacing="1.4">AND STARTED ASKING</text>
+            <text class="t-cyan t-serif" style="font-family:'DM Serif Display',Georgia,serif" x="250" y="318" font-size="16.5">what decision does this score support, and at what cost?</text>
+          </svg>
+          <figcaption><b>Figure 3</b>The same per-category scores, read three ways as the work developed. Each step keeps the one before it and adds a question: capacity counts, an audit locates the failures, and a decision rule says what the score is allowed to do.</figcaption>
+        </figure>
+
+        <p>Looking back, this was less a change of direction than a return, in sharper form, to the questions of risk management: not only whether an estimate is accurate, but which decision it licenses, under which assumptions and at what tolerance. Capacity, audit and decision is that sequence applied to a model's judgment of itself (Figure 3).</p>
 
         <p>Put simply, I stopped asking "is this model calibrated?" and started asking "<strong>what decision does this score support, and at what cost?</strong>" The other projects had been pointing that way already. The conformal guarantee is attached to a decision rule, act or escalate, not to the agents' confidence. In the clarification study, a rating-only ablation that scored actions without ever acting on the score landed 0.9% below the baseline; in that comparison the gain appeared only when the score was allowed to decide. And in R3 the gain depends on how feedback is turned into training data, as the structured-reflection ablation shows. For self-improvement, the same question has a specific form: the decision is whether to learn from the model's own selection, and the cost is whatever errors that selection carries into training.</p>
 
@@ -157,18 +444,43 @@
 
         <h2>Publication and Revision History</h2>
 
-        <p><strong>2021.</strong> <a href="https://arxiv.org/abs/2105.14559" target="_blank" rel="noopener">Balanced Entropy Learning</a>, arXiv 2105.14559; published at ICLR 2023.<br>
-        <strong>2022.</strong> <a href="https://arxiv.org/abs/2201.09815" target="_blank" rel="noopener">Analytic Mutual Information in Bayesian Neural Networks</a>, IEEE ISIT 2022.<br>
-        <strong>2024.</strong> <a href="https://arxiv.org/abs/2405.06424" target="_blank" rel="noopener">Improving Instruction Following in Language Models through Proxy-Based Uncertainty Estimation</a>, ICML 2024.<br>
-        <strong>Dec 2025.</strong> <a href="https://openreview.net/forum?id=CdxeuFBAUD" target="_blank" rel="noopener">Can LLMs Reliably Evaluate Themselves? A Probabilistic VC Framework</a>, NeurIPS 2025 LAW workshop (non-archival).<br>
-        <strong>Jan 2026.</strong> <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener">Reflect, Rewrite, Repeat (R3)</a>, EACL 2026 Findings.<br>
-        <strong>Mar 2026.</strong> <a href="https://arxiv.org/abs/2604.07667" target="_blank" rel="noopener">From Debate to Decision</a>, arXiv 2604.07667; then the <a href="https://openreview.net/forum?id=wk9pd2VaUB" target="_blank" rel="noopener">ICML 2026 AgenticUQ workshop</a> (May 2026); then <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener">EMNLP 2026 main</a> (Oct 2026, SAC Highlight Award).<br>
-        <strong>Apr 2026.</strong> <a href="https://openreview.net/forum?id=YMwow5RQgP" target="_blank" rel="noopener">Quantifying Consistency in LLM Logical Reasoning via Structural Uncertainty</a>, ICLR 2026 Workshop on Logical Reasoning of LLMs (Best Paper); extended at <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener">EMNLP 2026 main</a> (Oct 2026).<br>
-        <strong>May 2026.</strong> <a href="https://arxiv.org/abs/2606.11349" target="_blank" rel="noopener">Knowing When to Ask</a>, ACM CAIS 2026 Workshop on AI Agents for Discovery in the Wild; arXiv 2606.11349.<br>
-        <strong>Jun 2026.</strong> <a href="https://openreview.net/forum?id=5g04fnFmLz" target="_blank" rel="noopener">Budgeted Act-or-Defer Multi-Agent LLM Deliberation</a>, ICML 2026 FAGEN workshop; a follow-up to From Debate to Decision.<br>
-        <strong>May&ndash;Sep 2026.</strong> The extended paper is reviewed at the NeurIPS 2026 Evaluations and Datasets Track; all three reviewers end at borderline accept after the rebuttal, and the senior area chair moves it from accept to reject (<a href="https://openreview.net/forum?id=WBcNgbMffb" target="_blank" rel="noopener">public discussion</a>).<br>
-        <strong>Nov 2026.</strong> <a href="https://arxiv.org/abs/2611.02253" target="_blank" rel="noopener">Calibration-Constrained Diagnostics for Evaluating LLM Self-Evaluation</a>, arXiv 2611.02253; v1 is the December 2025 workshop paper, v2 the extended and substantially revised version.<br>
-        <strong>Nov 2026.</strong> This essay, first posted November 2026 and revised November 2026.</p>
+        <style>
+          .pubtl { list-style: none; margin: 0; padding: 0; position: relative; }
+          .pubtl::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(var(--fig-faint), var(--fig-cyan)); opacity: 0.5; border-radius: 2px; }
+          .pubtl-item { position: relative; display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 9px 0 9px 28px; font-size: 0.86rem; line-height: 1.55; color: var(--fig-muted); }
+          .pubtl-item + .pubtl-item { border-top: 1px solid rgba(140,190,255,0.10); }
+          .pubtl-item::before { content: ''; position: absolute; left: 0; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: #0a1830; border: 2px solid var(--fig-cyan); }
+          .pubtl-item--honor::before { border-color: var(--fig-copper); background: var(--fig-copper); box-shadow: 0 0 10px rgba(234,162,108,0.6); }
+          .pubtl-item--review::before { border-color: var(--fig-copper); }
+          .pubtl-item--muted::before { border-color: var(--fig-faint); }
+          .pubtl-date { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fig-cyan); padding-top: 2px; }
+          .pubtl-item--honor .pubtl-date, .pubtl-item--review .pubtl-date { color: var(--fig-copper); }
+          .pubtl-item--muted .pubtl-date { color: var(--fig-faint); }
+          .pubtl-key { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 10px; font-size: 0.72rem; color: var(--fig-muted); }
+          .pubtl-key span { display: inline-flex; align-items: center; gap: 6px; }
+          .pubtl-key i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 2px solid var(--fig-cyan); }
+          .pubtl-key i.honor { border-color: var(--fig-copper); background: var(--fig-copper); }
+          .pubtl-key i.review { border-color: var(--fig-copper); }
+          @media (max-width: 640px) { .pubtl-item { grid-template-columns: 1fr; gap: 2px; } }
+        </style>
+        <figure class="fig">
+          <div class="pubtl-key"><span><i></i>paper or version</span><span><i class="honor"></i>award</span><span><i class="review"></i>review record</span></div>
+          <ol class="pubtl">
+            <li class="pubtl-item"><span class="pubtl-date">2021</span><span class="pubtl-text"><a href="https://arxiv.org/abs/2105.14559" target="_blank" rel="noopener">Balanced Entropy Learning</a>, arXiv 2105.14559; published at ICLR 2023.</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">2022</span><span class="pubtl-text"><a href="https://arxiv.org/abs/2201.09815" target="_blank" rel="noopener">Analytic Mutual Information in Bayesian Neural Networks</a>, IEEE ISIT 2022.</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">2024</span><span class="pubtl-text"><a href="https://arxiv.org/abs/2405.06424" target="_blank" rel="noopener">Improving Instruction Following in Language Models through Proxy-Based Uncertainty Estimation</a>, ICML 2024.</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">Dec 2025</span><span class="pubtl-text"><a href="https://openreview.net/forum?id=CdxeuFBAUD" target="_blank" rel="noopener">Can LLMs Reliably Evaluate Themselves? A Probabilistic VC Framework</a>, NeurIPS 2025 LAW workshop (non-archival).</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">Jan 2026</span><span class="pubtl-text"><a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener">Reflect, Rewrite, Repeat (R3)</a>, EACL 2026 Findings.</span></li>
+            <li class="pubtl-item pubtl-item--honor"><span class="pubtl-date">Mar 2026</span><span class="pubtl-text"><a href="https://arxiv.org/abs/2604.07667" target="_blank" rel="noopener">From Debate to Decision</a>, arXiv 2604.07667; then the <a href="https://openreview.net/forum?id=wk9pd2VaUB" target="_blank" rel="noopener">ICML 2026 AgenticUQ workshop</a> (May 2026); then <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener">EMNLP 2026 main</a> (Oct 2026, SAC Highlight Award).</span></li>
+            <li class="pubtl-item pubtl-item--honor"><span class="pubtl-date">Apr 2026</span><span class="pubtl-text"><a href="https://openreview.net/forum?id=YMwow5RQgP" target="_blank" rel="noopener">Quantifying Consistency in LLM Logical Reasoning via Structural Uncertainty</a>, ICLR 2026 Workshop on Logical Reasoning of LLMs (Best Paper); extended at <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener">EMNLP 2026 main</a> (Oct 2026).</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">May 2026</span><span class="pubtl-text"><a href="https://arxiv.org/abs/2606.11349" target="_blank" rel="noopener">Knowing When to Ask</a>, ACM CAIS 2026 Workshop on AI Agents for Discovery in the Wild; arXiv 2606.11349.</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">Jun 2026</span><span class="pubtl-text"><a href="https://openreview.net/forum?id=5g04fnFmLz" target="_blank" rel="noopener">Budgeted Act-or-Defer Multi-Agent LLM Deliberation</a>, ICML 2026 FAGEN workshop; a follow-up to From Debate to Decision.</span></li>
+            <li class="pubtl-item pubtl-item--review"><span class="pubtl-date">May&ndash;Sep 2026</span><span class="pubtl-text">The extended paper is reviewed at the NeurIPS 2026 Evaluations and Datasets Track; all three reviewers end at borderline accept after the rebuttal, and the senior area chair moves it from accept to reject (<a href="https://openreview.net/forum?id=WBcNgbMffb" target="_blank" rel="noopener">public discussion</a>).</span></li>
+            <li class="pubtl-item"><span class="pubtl-date">Nov 2026</span><span class="pubtl-text"><a href="https://arxiv.org/abs/2611.02253" target="_blank" rel="noopener">Calibration-Constrained Diagnostics for Evaluating LLM Self-Evaluation</a>, arXiv 2611.02253; v1 is the December 2025 workshop paper, v2 the extended and substantially revised version.</span></li>
+            <li class="pubtl-item pubtl-item--muted"><span class="pubtl-date">Nov 2026</span><span class="pubtl-text">This essay, first posted November 2026 and revised November 2026.</span></li>
+          </ol>
+          <figcaption><b>Figure 4</b>Publication and revision history, oldest first. Titles link to the papers and to the public review discussion.</figcaption>
+        </figure>
       </div>
 
       <footer class="essay-footer">

@@ -13,8 +13,52 @@
   <link rel="stylesheet" href="../css/essay-theme.css">
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
 </head>
 <body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
 
   <nav class="nav" id="nav">
     <div class="nav-inner">
@@ -41,6 +85,70 @@
       </header>
 
       <div class="essay-body">
+
+        <section class="glance" aria-label="At a glance">
+          <span class="glance-label">At a glance</span>
+          <p class="glance-headline">Picking the better of your own answers and knowing how sure to be are separate skills, and an average calibration score can <em>rank a model first</em> while it fails category by category.</p>
+          <svg viewBox="0 0 680 226" role="img" aria-label="Left: a model picks solution A over solution B and states 85 percent confidence, and its pick is scored against a panel of three LLM judges. Right, from the extended version: ranked by ECE, JiuZhang3.0-7B (0.199) beats Qwen2.5-32B-Instruct (0.260); ranked by positive-margin C-PVC-VUS the order flips, 0.209 for Qwen2.5-32B-Instruct versus 0.019 for JiuZhang3.0-7B.">
+            <!-- left: the test -->
+            <text class="t-faint" x="0" y="14" font-size="10.5" font-weight="700" letter-spacing="1.4">THE TEST</text>
+            <rect class="f-card-cyan" x="0" y="30" width="118" height="44" rx="10"/>
+            <text class="t-ink" x="12" y="49" font-size="12" font-weight="600">Solution A</text>
+            <text class="t-cyan" x="12" y="65" font-size="11">picked &#10003;</text>
+            <rect class="f-card" x="0" y="84" width="118" height="44" rx="10"/>
+            <text class="t-muted" x="12" y="103" font-size="12" font-weight="600">Solution B</text>
+            <text class="t-faint" x="12" y="119" font-size="11">not picked</text>
+            <path d="M134 60 C 128 54, 126 52, 122 52" class="s-cyan" stroke-width="1.6"/>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="132" y="34" width="60" height="68"/></g>
+            <path d="M138 150 A24 24 0 0 1 186 150" class="s-line" stroke-width="6" stroke-linecap="round"/>
+            <path d="M138 150 A24 24 0 0 1 183.4 139.1" class="s-cyan" stroke-width="6" stroke-linecap="round"/>
+            <line x1="162" y1="150" x2="181" y2="140.5" class="s-cyan" stroke-width="2"/>
+            <circle cx="162" cy="150" r="3" class="f-cyan"/>
+            <text class="t-cyan" x="162" y="172" font-size="12" font-weight="700" text-anchor="middle">85% sure</text>
+            <text class="t-faint" x="162" y="186" font-size="10.5" text-anchor="middle">stated confidence</text>
+            <text class="t-faint" x="203" y="76" font-size="11" text-anchor="middle">vs</text>
+            <g class="bob bob-2" style="color:#eaa26c">
+              <use href="#pip-teacher" x="214" y="30" width="34" height="38"/>
+              <use href="#pip-teacher" x="256" y="30" width="34" height="38"/>
+              <use href="#pip-teacher" x="235" y="70" width="34" height="38"/>
+            </g>
+            <text class="t-copper" x="252" y="130" font-size="11" font-weight="700" text-anchor="middle">judge reference</text>
+            <text class="t-faint" x="252" y="145" font-size="10.5" text-anchor="middle">3 LLM judges</text>
+            <text class="t-muted" x="0" y="214" font-size="11">Agree with the judges? Does 85% mean 85%?</text>
+            <line x1="318" y1="8" x2="318" y2="220" class="s-line"/>
+            <!-- right: the reversal -->
+            <text class="t-faint" x="340" y="14" font-size="10.5" font-weight="700" letter-spacing="1.4">SAME TWO MODELS, TWO RANKINGS</text>
+            <text class="t-ink" x="480" y="40" font-size="12" font-weight="700" text-anchor="middle">ECE</text>
+            <text class="t-faint" x="480" y="54" font-size="10.5" text-anchor="middle">lower is better</text>
+            <text class="t-ink" x="590" y="40" font-size="12" font-weight="700" text-anchor="middle">PM C-PVC-VUS</text>
+            <text class="t-faint" x="590" y="54" font-size="10.5" text-anchor="middle">higher is better</text>
+            <path d="M480 96 L590 160" class="s-rose" stroke-width="2.5"/>
+            <path d="M480 160 L590 96" class="s-cyan" stroke-width="2.5"/>
+            <g class="mark"><circle cx="480" cy="96" r="10" class="f-rose"><title>JiuZhang3.0-7B: ranked first of the two by ECE (0.199)</title></circle></g>
+            <text x="480" y="100" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">1</text>
+            <g class="mark"><circle cx="480" cy="160" r="10" class="f-cyan"><title>Qwen2.5-32B-Instruct: ranked second of the two by ECE (0.260)</title></circle></g>
+            <text x="480" y="164" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">2</text>
+            <g class="mark"><circle cx="590" cy="96" r="10" class="f-cyan"><title>Qwen2.5-32B-Instruct: positive-margin C-PVC-VUS 0.209</title></circle></g>
+            <text x="590" y="100" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">1</text>
+            <g class="mark"><circle cx="590" cy="160" r="10" class="f-rose"><title>JiuZhang3.0-7B: positive-margin C-PVC-VUS 0.019</title></circle></g>
+            <text x="590" y="164" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">2</text>
+            <text class="t-ink" x="462" y="93" font-size="12" font-weight="600" text-anchor="end">JiuZhang3.0-7B</text>
+            <text class="t-muted" x="462" y="108" font-size="11" text-anchor="end">ECE 0.199</text>
+            <text class="t-ink" x="462" y="157" font-size="12" font-weight="600" text-anchor="end">Qwen2.5-32B-Instruct</text>
+            <text class="t-muted" x="462" y="172" font-size="11" text-anchor="end">ECE 0.260</text>
+            <text class="t-cyan" x="608" y="100" font-size="13" font-weight="700">0.209</text>
+            <text class="t-cyan" x="608" y="114" font-size="10.5">about 11&#215;</text>
+            <text class="t-rose" x="608" y="164" font-size="13" font-weight="700">0.019</text>
+            <text class="t-faint" x="340" y="214" font-size="10.5">Extended version, arXiv 2611.02253 &#183; PM = positive-margin</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat"><span class="stat-num">~11<small>&times;</small></span><span class="stat-txt">higher positive-margin score for Qwen2.5-32B-Instruct than for the ECE leader (extended version)</span></div>
+            <div class="stat stat--rose"><span class="stat-num">0.005</span><span class="stat-txt">mean confidence gap between right and wrong self-selections, over 17,420 predictions (extended version)</span></div>
+            <div class="stat stat--rose"><span class="stat-num">21<small>/52</small></span><span class="stat-txt">model-dataset pairs where models are more confident when wrong (extended version)</span></div>
+            <div class="stat stat--warm"><span class="stat-num">0<small>/11</small></span><span class="stat-txt">7-8B models best on both discrimination and calibration (workshop version)</span></div>
+          </div>
+        </section>
+
         <div class="essay-insight">
           <div class="essay-insight-label">Revision note</div>
           <p>Updated in November 2026. We clarified that the labels in this study come from an LLM judge reference, not from objective ground truth; we separated the per-category diagnostics we measured from the theoretical capacity and sample-complexity result, which is a statement about a hypothesis class under assumptions; and we softened the discrimination/calibration statement to an observation from our experiments. All numbers in the main text were rechecked against the NeurIPS 2025 workshop version. The extended version is now public as <a href="https://arxiv.org/abs/2611.02253" target="_blank" rel="noopener">arXiv 2611.02253</a> (v1 is the workshop paper, v2 the extended one); its results are summarized, and attributed to it, in the section <a href="#extended">What the Extended Version Adds</a>.</p>
@@ -62,18 +170,64 @@
 
         <p>Here is the experimental setup. Give a model a problem. Let it generate two distinct solutions. Then ask the same model: <em>which solution is better, and how confident are you?</em> Separately, an ensemble of three larger models (Claude 3.7 Sonnet, Amazon Nova Premier and DeepSeek-R1), which see the reference answer, judges which solution is better. We use that verdict as the label. It is a judge reference, not objective ground truth: when we say a model "picked correctly", we mean it agreed with the judges. This gives us two measurable quantities for each problem category:</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-flow">
-            <div class="diagram-node diagram-node--muted">Model generates<br>2 solutions</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--secondary">Model picks one<br>+ reports confidence</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--primary">Compare to<br>judge reference</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--success">Per-category SEA &amp;<br>Calibration Error</div>
-          </div>
-          <p class="essay-diagram-caption">The self-evaluation protocol: a model's choice between its own two solutions is scored against an LLM judge reference (not human gold labels)</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 28 680 220" role="img" aria-label="The self-evaluation protocol in four steps: the model writes two solutions, picks one and states a confidence, three LLM judges who see the reference answer give the label, and agreement and calibration error are computed per category.">
+            <defs>
+              <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+            </defs>
+            <text class="t-copper" x="427" y="40" font-size="10.5" text-anchor="middle">a reference, not ground truth</text>
+            <!-- 1 generate -->
+            <rect class="f-card" x="0" y="52" width="150" height="128" rx="14"/>
+            <text class="t-ink" x="75" y="76" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 GENERATE</text>
+            <rect class="f-card" x="28" y="90" width="40" height="40" rx="7"/>
+            <text class="t-ink t-mono" x="48" y="115" font-size="14" text-anchor="middle">A</text>
+            <rect class="f-card" x="82" y="90" width="40" height="40" rx="7"/>
+            <text class="t-ink t-mono" x="102" y="115" font-size="14" text-anchor="middle">B</text>
+            <text class="t-muted" x="75" y="152" font-size="11" text-anchor="middle">the model writes</text>
+            <text class="t-muted" x="75" y="167" font-size="11" text-anchor="middle">two solutions</text>
+            <!-- 2 self-select -->
+            <rect class="f-card-cyan" x="176" y="52" width="150" height="128" rx="14"/>
+            <text class="t-cyan" x="251" y="76" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 SELF-SELECT</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="196" y="86" width="38" height="43"/></g>
+            <path d="M262 122 A20 20 0 0 1 302 122" class="s-line" stroke-width="5" stroke-linecap="round"/>
+            <path d="M262 122 A20 20 0 0 1 301 115.8" class="s-cyan" stroke-width="5" stroke-linecap="round"/>
+            <line x1="282" y1="122" x2="298" y2="116.8" class="s-cyan" stroke-width="1.8"/>
+            <text class="t-cyan" x="282" y="138" font-size="11" font-weight="700" text-anchor="middle">90%</text>
+            <text class="t-muted" x="251" y="155" font-size="11" text-anchor="middle">picks A or B and</text>
+            <text class="t-muted" x="251" y="170" font-size="11" text-anchor="middle">states a confidence</text>
+            <!-- 3 judge reference -->
+            <rect class="f-card-copper" x="352" y="52" width="150" height="128" rx="14"/>
+            <text class="t-copper" x="427" y="76" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 JUDGE LABEL</text>
+            <g class="bob bob-2" style="color:#eaa26c">
+              <use href="#pip-teacher" x="370" y="88" width="34" height="38"/>
+              <use href="#pip-teacher" x="410" y="88" width="34" height="38"/>
+              <use href="#pip-teacher" x="450" y="88" width="34" height="38"/>
+            </g>
+            <text class="t-muted" x="427" y="152" font-size="11" text-anchor="middle">3 LLM judges who see</text>
+            <text class="t-muted" x="427" y="167" font-size="11" text-anchor="middle">the reference answer</text>
+            <!-- 4 per category -->
+            <rect class="f-card-cyan" x="528" y="52" width="150" height="128" rx="14"/>
+            <text class="t-cyan" x="603" y="76" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 PER CATEGORY</text>
+            <text class="t-muted" x="546" y="96" font-size="10">agreement (SEA) 0.70</text>
+            <rect x="546" y="100" width="114" height="7" rx="3.5" fill="rgba(255,255,255,0.08)"/>
+            <rect x="546" y="100" width="79.8" height="7" rx="3.5" class="f-base"/>
+            <text class="t-muted" x="546" y="122" font-size="10">confidence 0.90</text>
+            <rect x="546" y="126" width="114" height="7" rx="3.5" fill="rgba(255,255,255,0.08)"/>
+            <rect x="546" y="126" width="102.6" height="7" rx="3.5" fill="#eef4ff" opacity="0.85"/>
+            <rect x="625.8" y="137" width="22.8" height="4" rx="2" class="f-rose"/>
+            <text class="t-rose" x="620" y="142" font-size="10" text-anchor="end">gap 0.20</text>
+            <text class="t-muted" x="603" y="160" font-size="11" text-anchor="middle">SEA and</text>
+            <text class="t-muted" x="603" y="174" font-size="11" text-anchor="middle">calibration error</text>
+            <!-- arrows -->
+            <path d="M152 116 H172" class="s-cyan flow" stroke-width="2" marker-end="url(#ahp)"/>
+            <path d="M328 116 H348" class="s-cyan flow" stroke-width="2" marker-end="url(#ahp)"/>
+            <path d="M504 116 H524" class="s-cyan flow" stroke-width="2" marker-end="url(#ahp)"/>
+            <!-- footer -->
+            <text class="t-faint" x="427" y="200" font-size="10.5" text-anchor="middle">Claude 3.7 Sonnet &#183; Amazon Nova Premier &#183; DeepSeek-R1</text>
+            <text class="t-muted" x="340" y="236" font-size="11.5" text-anchor="middle">Example from the text: agrees with the judges 70% of the time, reports 90%, calibration error 0.20</text>
+          </svg>
+          <figcaption><b>Figure 1</b>The self-evaluation protocol (workshop version). The model&rsquo;s choice between its own two solutions is scored against an LLM judge reference, not human gold labels. Agreement with the judges (SEA) and the gap between stated confidence and SEA (calibration error) are computed separately for each problem category.</figcaption>
+        </figure>
 
         <p><strong>Self-Evaluation Accuracy (SEA)</strong> is how often, within a category, the model picks the solution the judges prefer. <strong>Calibration Error</strong> is the gap between the model's average reported confidence in that category and its SEA. A model that agrees with the reference 70% of the time but reports 90% confidence is poorly calibrated, even if its agreement rate is decent. Both quantities are defined with respect to the judge reference; if the judges are wrong on a question, so is the label.</p>
 
@@ -93,31 +247,144 @@
 
         <p>We introduce two extensions for this setting:</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-compare">
-            <div class="diagram-compare-col diagram-compare-col--right" style="border-color: rgba(37,99,235,0.15); background: var(--accent-soft);">
-              <span class="diagram-compare-title" style="color: var(--accent);">PVC: Probabilistic VC Dimension</span>
-              <div class="diagram-compare-item">Theory: extends VC to probabilistic predictors</div>
-              <div class="diagram-compare-item">Definition: on how many inputs can the class realize every labeling, each label correct with probability &ge; &gamma;?</div>
-              <div class="diagram-compare-item">In our experiments: the number of categories whose SEA (against the judge reference) is at least &gamma;</div>
-              <div class="diagram-compare-item">Higher = more categories where the model's choices clear &gamma;</div>
-            </div>
-            <div class="diagram-compare-col diagram-compare-col--right" style="border-color: rgba(21,128,61,0.15); background: #f0fdf4;">
-              <span class="diagram-compare-title" style="color: #15803d;">C-PVC: Calibration-Aware PVC</span>
-              <div class="diagram-compare-item">Theory: adds a calibration requirement on top of PVC</div>
-              <div class="diagram-compare-item">Definition: on every input, reported confidence within &tau; of the actual probability of being correct</div>
-              <div class="diagram-compare-item">In our experiments: categories that also have calibration error at most &tau;</div>
-              <div class="diagram-compare-item">Higher = more categories that clear &gamma; with honest confidence</div>
-            </div>
-          </div>
-          <p class="essay-diagram-caption">Each measure has a theoretical definition over a hypothesis class and an empirical, per-category counterpart; the two should not be read as the same thing</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 392" role="img" aria-label="Top, an illustration with eight made-up categories: six clear the accuracy threshold gamma, and four of those also clear the calibration tolerance tau, so the PVC count is 6, the C-PVC count is 4 and the gap is 2. Bottom, a two by two table separating the theoretical definitions of PVC and C-PVC over a hypothesis class from their per-category counterparts in the experiments.">
+            <text class="t-faint" x="0" y="14" font-size="10.5" font-weight="700" letter-spacing="1.4">ILLUSTRATION &#183; EIGHT CATEGORIES, ONE MODEL (NOT DATA)</text>
+            <text class="t-muted" x="0" y="78" font-size="11.5">SEA &#8805; &#947;</text>
+            <text class="t-muted" x="0" y="106" font-size="11.5">error &#8804; &#964;</text>
+            <g>
+              <rect class="f-card-cyan" x="96" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="129" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C1</text>
+              <text class="t-cyan" x="129" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+              <text class="t-cyan" x="129" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+            </g>
+            <g>
+              <rect class="f-card-cyan" x="170" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="203" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C2</text>
+              <text class="t-cyan" x="203" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+              <text class="t-cyan" x="203" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+            </g>
+            <g>
+              <rect class="f-card-rose" x="244" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="277" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C3</text>
+              <text class="t-cyan" x="277" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+              <text class="t-rose" x="277" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10007;</text>
+            </g>
+            <g>
+              <rect class="f-card-cyan" x="318" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="351" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C4</text>
+              <text class="t-cyan" x="351" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+              <text class="t-cyan" x="351" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+            </g>
+            <g>
+              <rect class="f-card-cyan" x="392" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="425" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C5</text>
+              <text class="t-cyan" x="425" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+              <text class="t-cyan" x="425" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+            </g>
+            <g>
+              <rect class="f-card-rose" x="466" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="499" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C6</text>
+              <text class="t-cyan" x="499" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+              <text class="t-rose" x="499" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10007;</text>
+            </g>
+            <g opacity="0.55">
+              <rect class="f-card" x="540" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="573" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C7</text>
+              <text class="t-rose" x="573" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10007;</text>
+              <text class="t-cyan" x="573" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10003;</text>
+            </g>
+            <g opacity="0.55">
+              <rect class="f-card" x="614" y="26" width="66" height="92" rx="10"/>
+              <text class="t-ink" x="647" y="46" font-size="11.5" font-weight="700" text-anchor="middle">C8</text>
+              <text class="t-rose" x="647" y="78" font-size="15" font-weight="700" text-anchor="middle">&#10007;</text>
+              <text class="t-rose" x="647" y="106" font-size="15" font-weight="700" text-anchor="middle">&#10007;</text>
+            </g>
+            <path d="M96 124 V130 H532 V124" class="s-line" stroke-width="1.4"/>
+            <text class="t-ink" x="314" y="148" font-size="12" font-weight="700" text-anchor="middle">PVC count = 6</text>
+            <text class="t-cyan" x="96" y="174" font-size="12" font-weight="700">C-PVC count = 4</text>
+            <text class="t-faint" x="200" y="174" font-size="11">(cyan cards)</text>
+            <text class="t-rose" x="330" y="174" font-size="12" font-weight="700">gap = 2</text>
+            <text class="t-faint" x="384" y="174" font-size="11">(rose cards drop out on calibration)</text>
+            <line x1="0" y1="190" x2="680" y2="190" class="s-line"/>
+            <text class="t-ink" x="110" y="212" font-size="12.5" font-weight="700">PVC</text>
+            <text class="t-cyan" x="406" y="212" font-size="12.5" font-weight="700">C-PVC</text>
+            <text class="t-copper" x="0" y="252" font-size="10.5" font-weight="700" letter-spacing="1.2">THEORY</text>
+            <text class="t-faint" x="0" y="267" font-size="10">a hypothesis class</text>
+            <text class="t-copper" x="0" y="332" font-size="10.5" font-weight="700" letter-spacing="1.2">IN OUR</text>
+            <text class="t-copper" x="0" y="346" font-size="10.5" font-weight="700" letter-spacing="1.2">EXPERIMENTS</text>
+            <text class="t-faint" x="0" y="361" font-size="10">per category</text>
+            <rect class="f-card" x="96" y="222" width="288" height="78" rx="12"/>
+            <text class="t-ink" x="110" y="246" font-size="11">Largest set of inputs on which the class</text>
+            <text class="t-ink" x="110" y="262" font-size="11">realizes every labeling, each label correct</text>
+            <text class="t-ink" x="110" y="278" font-size="11">with probability at least &#947;</text>
+            <rect class="f-card-cyan" x="392" y="222" width="288" height="78" rx="12"/>
+            <text class="t-ink" x="406" y="246" font-size="11">Same, plus on every input the stated</text>
+            <text class="t-ink" x="406" y="262" font-size="11">confidence is within &#964; of the actual</text>
+            <text class="t-ink" x="406" y="278" font-size="11">probability of being correct</text>
+            <rect class="f-card" x="96" y="308" width="288" height="78" rx="12"/>
+            <text class="t-ink" x="110" y="332" font-size="11">Number of categories whose SEA against</text>
+            <text class="t-ink" x="110" y="348" font-size="11">the judge reference is at least &#947;</text>
+            <text class="t-faint" x="110" y="364" font-size="10.5">a diagnostic, capped by the category count</text>
+            <rect class="f-card-cyan" x="392" y="308" width="288" height="78" rx="12"/>
+            <text class="t-ink" x="406" y="332" font-size="11">Categories that also have calibration</text>
+            <text class="t-ink" x="406" y="348" font-size="11">error at most &#964;</text>
+            <text class="t-faint" x="406" y="364" font-size="10.5">never above PVC, so the gap is never negative</text>
+          </svg>
+          <figcaption><b>Figure 2</b>Top: an illustration with made-up pass and fail marks, not data from either paper. A category counts toward PVC when its SEA clears &gamma;, and toward C-PVC only if its calibration error also stays within &tau;. Bottom: each measure has a theoretical definition over a hypothesis class and an empirical, per-category counterpart; the two should not be read as the same thing.</figcaption>
+        </figure>
 
         <p>A small example from the paper makes the definition concrete: if PVC at &gamma; = 0.8 equals 3, there is a set of three inputs on which the class can produce any labeling, each label correct with at least 80% probability, and no set of four inputs where it can do so. Empirically, a category counts toward PVC when the model's SEA there is at least &gamma;, and toward C-PVC when, in addition, its calibration error there is at most &tau;. These empirical counts are per-category diagnostics computed from a finite sample and a judge reference. They cannot exceed the number of categories in the benchmark, and they are not a certified estimate of the model's capacity in the theoretical sense.</p>
 
         <p>The two measures nest in a simple way. Classical VC dimension is PVC with &gamma; = 1; relaxing &gamma; can only increase PVC; and C-PVC can never exceed PVC, shrinking further as the tolerance &tau; tightens. The difference between them, the PVC to C-PVC gap, is the quantity I care about most: it measures how many categories drop out once you insist that the confidence numbers be honest. Note that the ordering guarantees the gap is never negative, so a positive gap on its own is not evidence of anything beyond the definition.</p>
 
         <p>One design choice deserves emphasis. The calibration condition is checked per input, which in our experiments means per category. Our ECE is a weighted average of the category calibration errors, so a large error in one category can be diluted by small errors elsewhere; C-PVC instead tests each category against &tau; separately. Both work with category averages, though, so within a category overconfidence on some questions can still offset underconfidence on others. A per-category check is an audit at the resolution of the chosen categories, nothing finer.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#6f86a8"></i>Agreement with the judges (SEA)</span><span><i style="background:#eef4ff;border-radius:50%"></i>Stated confidence</span><span><i style="background:#f2a3a3"></i>Calibration error above &tau;</span></div>
+          <svg viewBox="0 0 680 236" role="img" aria-label="Illustration with made-up values: four categories with calibration errors 0.02, 0.02, 0.02 and 0.30. Their average, 0.09, passes a tolerance of 0.10, but the per-category check flags category C4, which agrees with the judges 55 percent of the time while claiming 85 percent.">
+            <text class="t-faint" x="0" y="16" font-size="10.5" font-weight="700" letter-spacing="1.4">ILLUSTRATION &#183; FOUR CATEGORIES, EQUAL WEIGHTS, &#964; = 0.10</text>
+            <text class="t-faint" x="458" y="40" font-size="10.5" text-anchor="middle">error</text>
+            <g stroke-width="1">
+              <line x1="60" y1="44" x2="60" y2="200" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="240" y1="44" x2="240" y2="200" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="420" y1="44" x2="420" y2="200" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="60" y1="200" x2="420" y2="200" stroke="rgba(140,190,255,0.45)"/>
+            </g>
+            <text class="t-muted" x="48" y="65" font-size="12" font-weight="600" text-anchor="end">C1</text>
+            <path class="mark f-base" d="M60 52 H351.2 a4 4 0 0 1 4 4 V66 a4 4 0 0 1 -4 4 H60 z"><title>C1 (illustration): agreement with the judges 0.82</title></path>
+            <circle class="mark" cx="362.4" cy="61" r="6" fill="#eef4ff" stroke="#0a1830" stroke-width="1.5"><title>C1 (illustration): stated confidence 0.84</title></circle>
+            <text class="t-muted" x="458" y="65" font-size="12" text-anchor="middle">0.02</text>
+            <text class="t-muted" x="48" y="103" font-size="12" font-weight="600" text-anchor="end">C2</text>
+            <path class="mark f-base" d="M60 90 H329.6 a4 4 0 0 1 4 4 V104 a4 4 0 0 1 -4 4 H60 z"><title>C2 (illustration): agreement with the judges 0.76</title></path>
+            <circle class="mark" cx="326.4" cy="99" r="6" fill="#eef4ff" stroke="#0a1830" stroke-width="1.5"><title>C2 (illustration): stated confidence 0.74</title></circle>
+            <text class="t-muted" x="458" y="103" font-size="12" text-anchor="middle">0.02</text>
+            <text class="t-muted" x="48" y="141" font-size="12" font-weight="600" text-anchor="end">C3</text>
+            <path class="mark f-base" d="M60 128 H311.6 a4 4 0 0 1 4 4 V142 a4 4 0 0 1 -4 4 H60 z"><title>C3 (illustration): agreement with the judges 0.71</title></path>
+            <circle class="mark" cx="322.8" cy="137" r="6" fill="#eef4ff" stroke="#0a1830" stroke-width="1.5"><title>C3 (illustration): stated confidence 0.73</title></circle>
+            <text class="t-muted" x="458" y="141" font-size="12" text-anchor="middle">0.02</text>
+            <text class="t-muted" x="48" y="179" font-size="12" font-weight="600" text-anchor="end">C4</text>
+            <path class="mark f-base" d="M60 166 H254.0 a4 4 0 0 1 4 4 V180 a4 4 0 0 1 -4 4 H60 z"><title>C4 (illustration): agreement with the judges 0.55</title></path>
+            <line x1="258.0" y1="175" x2="366.0" y2="175" class="s-rose" stroke-width="3"/>
+            <circle class="mark" cx="366.0" cy="175" r="6" fill="#eef4ff" stroke="#0a1830" stroke-width="1.5"><title>C4 (illustration): stated confidence 0.85</title></circle>
+            <text class="t-rose" x="458" y="179" font-size="12" font-weight="700" text-anchor="middle">0.30</text>
+            <text class="t-faint" x="60" y="216" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="240" y="216" font-size="10.5" text-anchor="middle">0.5</text>
+            <text class="t-faint" x="420" y="216" font-size="10.5" text-anchor="middle">1</text>
+            <text class="t-faint" x="240" y="232" font-size="10.5" text-anchor="middle">rate (0 to 1)</text>
+            <!-- verdicts -->
+            <rect class="f-card" x="498" y="34" width="182" height="78" rx="12"/>
+            <text class="t-faint" x="514" y="54" font-size="10.5" font-weight="700" letter-spacing="1.2">AVERAGE OF FOUR</text>
+            <text class="t-ink t-serif" x="514" y="86" font-size="26">0.09</text>
+            <text class="t-muted" x="514" y="103" font-size="11">&#8804; &#964;, so it looks calibrated</text>
+            <rect class="f-card-rose" x="498" y="124" width="182" height="78" rx="12"/>
+            <text class="t-rose" x="514" y="144" font-size="10.5" font-weight="700" letter-spacing="1.2">PER-CATEGORY CHECK</text>
+            <text class="t-rose t-serif" x="514" y="176" font-size="26">C4: 0.30</text>
+            <text class="t-muted" x="514" y="193" font-size="11">&gt; &#964;, flagged &#10007;</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="636" y="148" width="38" height="43"/></g>
+          </svg>
+          <figcaption><b>Figure 3</b>How an average hides a failing category. Illustration with made-up values, not data from either paper. One category (C4) agrees with the judges 55% of the time but claims 85%; three good categories dilute its 0.30 error to an average of 0.09, which passes &tau; = 0.10. A per-category check, as in C-PVC, flags C4 directly. Within a category, over- and underconfidence on individual questions can still offset.</figcaption>
+        </figure>
 
         <h2>Capacity and Sample Complexity in Plain Words</h2>
 
@@ -143,17 +410,50 @@
 
         <p>The table supports something narrower than a clean trade-off. <strong>s1.1-7B</strong> and <strong>Qwen2.5-7B-Instruct</strong> have the highest PVC-VUS (5.83 and 5.61), and their gaps (1.56 and 1.52) are moderate, not the largest; their calibration error (0.285 each) is better than most models'. s1.1-7B also has the highest C-PVC-VUS (4.27). The largest gaps belong to <strong>Ministral-8B-Instruct-2410</strong> (1.88, with the highest calibration error, 0.402) and <strong>OpenThinker2-7B</strong> (1.87), neither of which leads on PVC-VUS. At the other end, <strong>JiuZhang3.0-7B</strong> shows the best calibration (lowest ECE, 0.209, and the smallest gap, 0.95) with a lower PVC-VUS (4.79). So the pattern is that the clearly best-calibrated model gave up discrimination, not that every gain in discrimination came with worse calibration.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-stack">
-            <div class="diagram-stack-layer diagram-node--warn" style="padding:14px;">Highest PVC-VUS, moderate gap (s1.1-7B, Qwen2.5-7B-Instruct)</div>
-            <div class="diagram-stack-layer" style="padding:8px; font-size:0.68rem; color:var(--text-3); background:none;">"I often agree with the reference, and my confidence is middling in honesty"</div>
-            <div class="diagram-stack-layer diagram-node--danger" style="padding:14px;">Largest gaps (Ministral-8B-Instruct-2410, OpenThinker2-7B)</div>
-            <div class="diagram-stack-layer" style="padding:8px; font-size:0.68rem; color:var(--text-3); background:none;">"My confidence tracks my choices least well"</div>
-            <div class="diagram-stack-layer diagram-node--success" style="padding:14px;">Smallest gap, lower PVC-VUS (JiuZhang3.0-7B)</div>
-            <div class="diagram-stack-layer" style="padding:8px; font-size:0.68rem; color:var(--text-3); background:none;">"My confidence is honest, but I agree with the reference less often"</div>
-          </div>
-          <p class="essay-diagram-caption">Where the eleven 7-8B models sit in our experiments (averages over the three benchmarks, all scored against the judge reference)</p>
-        </div>
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#5eeaff;border-radius:50%"></i>Best calibrated</span><span><i style="background:#eef4ff;border-radius:50%"></i>Highest PVC-VUS</span><span><i style="background:#f2a3a3;border-radius:50%"></i>Largest gaps</span></div>
+          <svg viewBox="0 0 680 214" role="img" aria-label="Dot plot of the PVC to C-PVC gap, workshop version: JiuZhang3.0-7B 0.95, Qwen2.5-7B-Instruct 1.52, s1.1-7B 1.56, OpenThinker2-7B 1.87, Ministral-8B-Instruct-2410 1.88.">
+            <text class="t-faint" x="0" y="18" font-size="10.5" font-weight="700" letter-spacing="1.4">PVC TO C-PVC GAP &#183; CATEGORIES LOST WHEN CONFIDENCE MUST BE HONEST</text>
+            <line x1="40" y1="110" x2="640" y2="110" stroke="rgba(140,190,255,0.45)" stroke-width="1.2"/>
+            <line x1="40" y1="106" x2="40" y2="114" class="s-line"/>
+            <text class="t-faint" x="40" y="128" font-size="10.5" text-anchor="middle">0.8</text>
+            <line x1="140" y1="106" x2="140" y2="114" class="s-line"/>
+            <text class="t-faint" x="140" y="128" font-size="10.5" text-anchor="middle">1.0</text>
+            <line x1="240" y1="106" x2="240" y2="114" class="s-line"/>
+            <text class="t-faint" x="240" y="128" font-size="10.5" text-anchor="middle">1.2</text>
+            <line x1="340" y1="106" x2="340" y2="114" class="s-line"/>
+            <text class="t-faint" x="340" y="128" font-size="10.5" text-anchor="middle">1.4</text>
+            <line x1="440" y1="106" x2="440" y2="114" class="s-line"/>
+            <text class="t-faint" x="440" y="128" font-size="10.5" text-anchor="middle">1.6</text>
+            <line x1="540" y1="106" x2="540" y2="114" class="s-line"/>
+            <text class="t-faint" x="540" y="128" font-size="10.5" text-anchor="middle">1.8</text>
+            <line x1="640" y1="106" x2="640" y2="114" class="s-line"/>
+            <text class="t-faint" x="640" y="128" font-size="10.5" text-anchor="middle">2.0</text>
+            <line x1="115" y1="102" x2="115" y2="86" class="s-line" stroke-width="1.2"/>
+            <text class="t-ink" x="115" y="62" font-size="12" font-weight="600" text-anchor="middle">JiuZhang3.0-7B</text>
+            <text class="t-cyan" x="115" y="78" font-size="11" text-anchor="middle">gap 0.95 &#183; ECE 0.209</text>
+            <line x1="420" y1="102" x2="420" y2="86" class="s-line" stroke-width="1.2"/>
+            <text class="t-ink" x="420" y="62" font-size="12" font-weight="600" text-anchor="middle">s1.1-7B</text>
+            <text class="t-muted" x="420" y="78" font-size="11" text-anchor="middle">gap 1.56 &#183; PVC-VUS 5.83</text>
+            <path d="M580 97 L580 92 L590 86" class="s-line" stroke-width="1.2"/>
+            <text class="t-ink" x="590" y="62" font-size="12" font-weight="600" text-anchor="middle">Ministral-8B-Instruct-2410</text>
+            <text class="t-rose" x="590" y="78" font-size="11" text-anchor="middle">gap 1.88 &#183; ECE 0.402</text>
+            <path d="M400 118 L400 134 L390 140" class="s-line" stroke-width="1.2"/>
+            <text class="t-ink" x="390" y="156" font-size="12" font-weight="600" text-anchor="middle">Qwen2.5-7B-Instruct</text>
+            <text class="t-muted" x="390" y="172" font-size="11" text-anchor="middle">gap 1.52 &#183; PVC-VUS 5.61</text>
+            <path d="M575 123 L575 134 L585 140" class="s-line" stroke-width="1.2"/>
+            <text class="t-ink" x="585" y="156" font-size="12" font-weight="600" text-anchor="middle">OpenThinker2-7B</text>
+            <text class="t-rose" x="585" y="172" font-size="11" text-anchor="middle">gap 1.87</text>
+            <circle class="mark f-cyan" cx="115" cy="110" r="7" stroke="#0a1830" stroke-width="1.5"><title>JiuZhang3.0-7B: PVC to C-PVC gap 0.95 (workshop version)</title></circle>
+            <circle class="mark" cx="420" cy="110" r="7" fill="#eef4ff" stroke="#0a1830" stroke-width="1.5"><title>s1.1-7B: PVC to C-PVC gap 1.56 (workshop version)</title></circle>
+            <circle class="mark f-rose" cx="580" cy="104" r="6" stroke="#0a1830" stroke-width="1.5"><title>Ministral-8B-Instruct-2410: PVC to C-PVC gap 1.88 (workshop version)</title></circle>
+            <circle class="mark" cx="400" cy="110" r="7" fill="#eef4ff" stroke="#0a1830" stroke-width="1.5"><title>Qwen2.5-7B-Instruct: PVC to C-PVC gap 1.52 (workshop version)</title></circle>
+            <circle class="mark f-rose" cx="575" cy="116" r="6" stroke="#0a1830" stroke-width="1.5"><title>OpenThinker2-7B: PVC to C-PVC gap 1.87 (workshop version)</title></circle>
+            <text class="t-cyan" x="40" y="204" font-size="11">&#8592; smaller gap: confidence tracks choices</text>
+            <text class="t-rose" x="640" y="204" font-size="11" text-anchor="end">larger gap: more categories drop out &#8594;</text>
+          </svg>
+          <figcaption><b>Figure 4</b>Where five of the eleven 7-8B models named in the text sit on the PVC to C-PVC gap (VUS units, averages over the three benchmarks, workshop version, all scored against the judge reference). The best-calibrated model, JiuZhang3.0-7B, has the smallest gap but a lower PVC-VUS (4.79); the two most discriminative models sit in the middle; the largest gaps belong to models that do not lead on PVC-VUS. The two rose dots (1.87 and 1.88) are nudged apart vertically so both stay visible.</figcaption>
+        </figure>
 
         <p>Why not just report ECE and AUROC and be done? Because each answers a narrower question. A global average can look good while one category is badly off, since the well-calibrated categories pull the average down; a per-category check against &tau; flags that category directly. And a ranking metric such as AUROC only asks whether confidence orders right and wrong choices correctly, so two predictors with the same ranking can differ sharply in whether their confidence values are believable. A predictor that is nearly certain about everything, including its wrong choices, can rank well and still produce silent failures in an agent loop. Our per-category view targets that case, at the resolution of the categories we chose.</p>
 
@@ -198,7 +498,121 @@
 
         <p><strong>It shows why aggregate calibration can mislead.</strong> Across 13 models (7B to 32B, plus Claude 3.5 Haiku) and four benchmarks, JiuZhang3.0-7B is best by ECE (0.199) and Brier score (0.049) yet has a positive-margin C-PVC-VUS of only 0.019, while Qwen2.5-32B-Instruct has worse ECE (0.260) but about 11 times higher positive-margin C-PVC-VUS (0.209). Aggregate metrics can rank a model first while it fails the category-level requirement, because high-confidence errors and near-chance predictions cancel in an average.</p>
 
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#6f86a8"></i>JiuZhang3.0-7B</span><span><i style="background:#5eeaff"></i>Qwen2.5-32B-Instruct</span></div>
+          <svg viewBox="0 0 680 244" role="img" aria-label="Left, a schematic of the accuracy-by-calibration surface with the positive-margin region shaded where the accuracy threshold is high and the calibration tolerance is tight. Right, extended version: ECE is 0.199 for JiuZhang3.0-7B and 0.260 for Qwen2.5-32B-Instruct, while positive-margin C-PVC-VUS is 0.019 for JiuZhang3.0-7B and 0.209 for Qwen2.5-32B-Instruct.">
+            <defs>
+              <linearGradient id="surf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5eeaff" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#5eeaff" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <!-- left: schematic surface -->
+            <text class="t-faint" x="0" y="16" font-size="10.5" font-weight="700" letter-spacing="1.4">SCHEMATIC SURFACE (NOT DATA)</text>
+            <rect x="56" y="34" width="230" height="170" fill="url(#surf)"/>
+            <path d="M56 120 C 110 110, 170 80, 210 34" class="s-line" stroke-width="1.2"/>
+            <path d="M56 168 C 130 156, 210 110, 286 50" class="s-line" stroke-width="1.2"/>
+            <path d="M110 204 C 170 190, 240 150, 286 112" class="s-line" stroke-width="1.2"/>
+            <text class="t-muted" x="66" y="56" font-size="10.5">more categories pass</text>
+            <rect x="186" y="150" width="100" height="54" class="f-hl-cyan" stroke="#5eeaff" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <text class="t-cyan" x="236" y="174" font-size="10.5" font-weight="700" text-anchor="middle">positive-margin</text>
+            <text class="t-cyan" x="236" y="188" font-size="10.5" font-weight="700" text-anchor="middle">region</text>
+            <line x1="56" y1="34" x2="56" y2="204" stroke="rgba(140,190,255,0.45)"/>
+            <line x1="56" y1="204" x2="286" y2="204" stroke="rgba(140,190,255,0.45)"/>
+            <text class="t-muted" x="171" y="224" font-size="10.5" text-anchor="middle">accuracy threshold &#947;, higher &#8594;</text>
+            <text class="t-muted" x="44" y="119" font-size="10.5" text-anchor="middle" transform="rotate(-90 44 119)">tolerance &#964;, looser &#8594;</text>
+            <line x1="312" y1="8" x2="312" y2="236" class="s-line"/>
+            <!-- right: the two scores -->
+            <text class="t-faint" x="330" y="16" font-size="10.5" font-weight="700" letter-spacing="1.4">EXTENDED VERSION &#183; 2 OF 13 MODELS</text>
+            <text class="t-ink" x="330" y="42" font-size="11.5" font-weight="700">ECE <tspan class="t-faint" font-weight="400">(lower is better)</tspan></text>
+            <line x1="340" y1="50" x2="340" y2="100" stroke="rgba(140,190,255,0.45)"/>
+            <path class="mark f-base" d="M340 54 H535 a4 4 0 0 1 4 4 V68 a4 4 0 0 1 -4 4 H340 z"><title>JiuZhang3.0-7B ECE: 0.199 (best of the 13 models)</title></path>
+            <path class="mark f-cyan" d="M340 78 H596 a4 4 0 0 1 4 4 V92 a4 4 0 0 1 -4 4 H340 z"><title>Qwen2.5-32B-Instruct ECE: 0.260</title></path>
+            <text class="t-ink" x="547" y="67" font-size="11.5" font-weight="700">0.199 <tspan class="t-faint" font-weight="400">best ECE</tspan></text>
+            <text class="t-ink" x="608" y="91" font-size="11.5" font-weight="700">0.260</text>
+            <text class="t-ink" x="330" y="132" font-size="11.5" font-weight="700">PM C-PVC-VUS <tspan class="t-faint" font-weight="400">(higher is better)</tspan></text>
+            <line x1="340" y1="140" x2="340" y2="190" stroke="rgba(140,190,255,0.45)"/>
+            <path class="mark f-base" d="M340 144 H355 a4 4 0 0 1 4 4 V158 a4 4 0 0 1 -4 4 H340 z"><title>JiuZhang3.0-7B positive-margin C-PVC-VUS: 0.019</title></path>
+            <path class="mark f-cyan" d="M340 168 H545 a4 4 0 0 1 4 4 V182 a4 4 0 0 1 -4 4 H340 z"><title>Qwen2.5-32B-Instruct positive-margin C-PVC-VUS: 0.209</title></path>
+            <text class="t-rose" x="367" y="157" font-size="11.5" font-weight="700">0.019</text>
+            <text class="t-cyan" x="557" y="181" font-size="11.5" font-weight="700">0.209 <tspan class="t-faint" font-weight="400">about 11&#215;</tspan></text>
+            <text class="t-muted" x="330" y="216" font-size="11.5">Same two models, opposite order.</text>
+            <text class="t-faint" x="330" y="234" font-size="10.5">PM = positive-margin</text>
+          </svg>
+          <figcaption><b>Figure 5</b>The ranking reversal (extended version, arXiv 2611.02253 v2; 13 models, four benchmarks). Left: a schematic of the accuracy-by-calibration surface, not plotted data; the positive-margin restriction keeps the part where high self-selection accuracy and tight calibration coexist. Right: JiuZhang3.0-7B is best by ECE (0.199) and Brier score (0.049) yet has a positive-margin C-PVC-VUS of only 0.019, against 0.209 for Qwen2.5-32B-Instruct. ECE and C-PVC-VUS use different scales; each pair of bars shares one axis.</figcaption>
+        </figure>
+
         <p><strong>It measures how little confidence separates right from wrong.</strong> Over 17,420 predictions, the mean confidence gap between correct and incorrect self-selections is 0.005, and 21 of 52 model-dataset pairs show a negative gap: in those pairs the models are, on average, more confident when they are wrong.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#f2a3a3"></i>Negative gap: more confident when wrong</span><span><i style="background:#6f86a8"></i>Positive gap</span></div>
+          <svg viewBox="0 0 680 176" role="img" aria-label="Extended version: of 52 model-dataset pairs, 21 show a negative confidence gap, meaning the models are on average more confident when wrong. Over 17,420 predictions the mean confidence gap between correct and incorrect self-selections is 0.005 on a 0 to 1 scale.">
+            <text class="t-faint" x="0" y="16" font-size="10.5" font-weight="700" letter-spacing="1.4">EXTENDED VERSION &#183; 52 MODEL-DATASET PAIRS</text>
+            <rect class="mark f-rose" x="0" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="27" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="54" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="81" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="108" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="135" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="162" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="189" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="216" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="243" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="270" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="297" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="324" y="30" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="0" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="27" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="54" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="81" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="108" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="135" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="162" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-rose" x="189" y="57" width="22" height="22" rx="5"><title>negative gap: more confident when wrong</title></rect>
+            <rect class="mark f-base" x="216" y="57" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="243" y="57" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="270" y="57" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="297" y="57" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="324" y="57" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="0" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="27" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="54" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="81" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="108" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="135" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="162" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="189" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="216" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="243" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="270" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="297" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="324" y="84" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="0" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="27" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="54" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="81" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="108" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="135" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="162" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="189" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="216" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="243" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="270" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="297" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <rect class="mark f-base" x="324" y="111" width="22" height="22" rx="5" opacity="0.7"><title>positive gap</title></rect>
+            <text class="t-faint" x="0" y="160" font-size="10.5">13 models &#215; 4 benchmarks, in arbitrary order</text>
+            <text class="t-rose t-serif" x="400" y="62" font-size="34">21 of 52</text>
+            <text class="t-muted" x="400" y="84" font-size="11.5">pairs where models are more confident,</text>
+            <text class="t-muted" x="400" y="100" font-size="11.5">on average, when they are wrong</text>
+            <text class="t-faint" x="400" y="126" font-size="10.5">mean confidence gap, correct minus incorrect</text>
+            <rect x="400" y="134" width="260" height="10" rx="5" fill="rgba(255,255,255,0.08)"/>
+            <rect class="mark f-cyan" x="400" y="132" width="2" height="14"><title>Mean confidence gap: 0.005 over 17,420 predictions</title></rect>
+            <text class="t-faint" x="392" y="143" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="666" y="143" font-size="10.5">1</text>
+            <text class="t-cyan" x="400" y="164" font-size="11.5" font-weight="700">0.005 <tspan class="t-muted" font-weight="400">over 17,420 predictions</tspan></text>
+          </svg>
+          <figcaption><b>Figure 6</b>How little confidence separates right from wrong (extended version, arXiv 2611.02253 v2). Left: the 52 model-dataset pairs, with the 21 negative-gap pairs in rose. Right: the mean confidence gap between correct and incorrect self-selections, drawn to scale on the 0 to 1 confidence range; at 0.005 it is a sliver.</figcaption>
+        </figure>
 
         <p><strong>It tests whether the rankings are artifacts.</strong> They stay stable under 7 alternative categorizations (Spearman correlation of at least 0.75), under 10 to 30% synthetic flips of the judge labels, and in a re-analysis that keeps only items where all judges agree.</p>
 

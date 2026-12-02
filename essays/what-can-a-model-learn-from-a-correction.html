@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Can a Model Learn from a Correction? | Jae Oh Woo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/essay.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/essay-theme.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
+</head>
+<body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../" class="nav-name">Jae Oh Woo</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../#essays">&larr; Essays</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="essay-page">
+    <div class="essay-container">
+      <header class="essay-header">
+        <time class="essay-meta">December 2026</time>
+        <h1 class="essay-page-title">What Can a Model Learn from a Correction?</h1>
+        <p class="essay-subtitle">A stronger model can fix one answer. The interesting question is what the smaller model carries to the next problem, and what it takes to turn a conversation into training data.</p>
+        <p class="essay-basis">Based on <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener">Reflect, Rewrite, Repeat (EACL 2026 Findings)</a>, with code on <a href="https://github.com/aws-samples/sample-for-reflect-rewrite-repeat" target="_blank" rel="noopener">GitHub</a>.</p>
+        <div class="essay-author">
+          <img src="https://avatars.githubusercontent.com/u/1177142?v=4" alt="Jae Oh Woo" class="essay-author-img">
+          <div class="essay-author-info">
+            <span class="essay-author-name"><a href="../">Jae Oh Woo</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="essay-body">
+
+        <section class="glance" aria-label="At a glance">
+          <span class="glance-label">At a glance</span>
+          <p class="glance-headline">A correction teaches most when it points to <em>where</em> the reasoning broke, and the student is trained on the difference between its own attempt and the fix.</p>
+          <svg viewBox="0 0 680 190" role="img" aria-label="A student model gets an arithmetic problem wrong, a teacher model marks the two broken steps, and the student later solves the next problem on its own.">
+            <!-- student attempt -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="22" y="78" width="70" height="79"/></g>
+            <rect class="f-card-rose" x="10" y="14" width="170" height="54" rx="12"/>
+            <text class="t-muted" x="24" y="35" font-size="11">my answer</text>
+            <text class="t-rose t-mono" x="24" y="56" font-size="17">&#8722;6622 &#10007;</text>
+            <text class="t-faint" x="104" y="174" font-size="11" text-anchor="middle">student, 7B</text>
+            <!-- arrow -->
+            <path class="s-line flow" d="M190 110 H258" stroke-width="2"/>
+            <path d="M258 104 l9 6 l-9 6" class="s-line" stroke-width="2"/>
+            <!-- teacher -->
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="282" y="78" width="70" height="79"/></g>
+            <rect class="f-card-copper" x="250" y="6" width="210" height="64" rx="12"/>
+            <text class="t-copper" x="264" y="27" font-size="11" font-weight="700">STEP 2</text>
+            <text class="t-ink" x="312" y="27" font-size="12">sign dropped: &#8722;142 &#215; 47</text>
+            <text class="t-copper" x="264" y="50" font-size="11" font-weight="700">STEP 3</text>
+            <text class="t-ink" x="312" y="50" font-size="12">142 &#215; 47 = 6,674</text>
+            <text class="t-faint" x="317" y="174" font-size="11" text-anchor="middle">teacher</text>
+            <!-- arrow to training -->
+            <path class="s-line flow" d="M470 110 H520" stroke-width="2"/>
+            <path d="M520 104 l9 6 l-9 6" class="s-line" stroke-width="2"/>
+            <!-- next problem -->
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-happy" x="560" y="78" width="70" height="79"/></g>
+            <rect class="f-card-cyan" x="532" y="14" width="140" height="54" rx="12"/>
+            <text class="t-muted" x="546" y="35" font-size="11">next problem</text>
+            <text class="t-cyan t-mono" x="546" y="56" font-size="17">solved &#10003;</text>
+            <text class="t-faint" x="595" y="174" font-size="11" text-anchor="middle">same student, after R&#179;</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat"><span class="stat-num">700</span><span class="stat-txt">basic arithmetic problems in the whole training set</span></div>
+            <div class="stat"><span class="stat-num">83.1<small>&rarr;</small>88.6</span><span class="stat-txt">GSM8K word problems, Qwen 2.5 7B with a DeepSeek-R1 teacher</span></div>
+            <div class="stat stat--warm"><span class="stat-num">35.3<small>&rarr;</small>53.3</span><span class="stat-txt">Last Letter Concatenation, without vs. with structured reflection</span></div>
+            <div class="stat stat--rose"><span class="stat-num">20.0<small>&rarr;</small>16.7</span><span class="stat-txt">AIME&rsquo;25 with the Nova Premier teacher: not every benchmark moves up</span></div>
+          </div>
+        </section>
+
+        <p>A recent report in <em>The Information</em> described a familiar exchange inside an AI lab. A smaller model attempts a problem. A stronger model reads the answer, points out the mistakes, and suggests a correction. What caught my attention was the step after that. The feedback can fix this particular answer. What would it take for the smaller model to get the next problem right on its own?</p>
+        <!-- TODO: add the link to The Information article and confirm the wording above matches it -->
+
+        <p>The report describes what the stronger model says. It does not say how that feedback changes the smaller model&rsquo;s weights, and that second step is the one my coauthors and I studied in <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener">Reflect, Rewrite, Repeat</a> (R&#179;). The report shows the tutoring conversation. R&#179; is about turning that conversation into training data.</p>
+
+        <h2>One Arithmetic Mistake</h2>
+
+        <p>Here is the example from the paper. The question is <code>&#8722;(&#8722;(50 + 92) &#215; 47 &#8722; 30) + 4 &#8722; 2</code>, and the right answer is 6,706. The student model makes two separate mistakes. It drops the inner minus sign, so it works with <code>142 &#215; 47</code> instead of <code>&#8722;142 &#215; 47</code>. Then it multiplies wrong: it writes 6,654 where the product is 6,674. It ends at &#8722;6,622.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 330" role="img" aria-label="The student's worked solution with the dropped sign in step 2 and the wrong product in step 3 highlighted, next to two kinds of feedback: answer only, and a located correction.">
+            <!-- worksheet -->
+            <rect class="f-card" x="0" y="0" width="330" height="330" rx="14"/>
+            <text class="t-muted" x="18" y="26" font-size="11" font-weight="700" letter-spacing="1.5">STUDENT&#8217;S ATTEMPT</text>
+            <text class="t-ink t-mono" x="18" y="54" font-size="12">Q  &#8722;(&#8722;(50+92)&#215;47 &#8722; 30) + 4 &#8722; 2</text>
+            <text class="t-muted t-mono" x="18" y="88" font-size="12.5">1  (50 + 92) = 142</text>
+            <rect class="f-hl-rose" x="10" y="100" width="310" height="26" rx="6"/>
+            <text class="t-ink t-mono" x="18" y="118" font-size="12.5">2  &#8722;(142&#215;47 &#8722; 30) + 4 &#8722; 2</text>
+            <rect class="f-hl-rose" x="10" y="132" width="310" height="26" rx="6"/>
+            <text class="t-ink t-mono" x="18" y="150" font-size="12.5">3  142 &#215; 47 = 6654</text>
+            <text class="t-muted t-mono" x="18" y="182" font-size="12.5">4  6654 &#8722; 30 = 6624</text>
+            <text class="t-muted t-mono" x="18" y="210" font-size="12.5">5  &#8722;6624 + 4 &#8722; 2 = &#8722;6622</text>
+            <line x1="18" y1="232" x2="312" y2="232" class="s-line"/>
+            <text class="t-muted" x="18" y="256" font-size="12">answer</text>
+            <text class="t-rose t-mono" x="80" y="257" font-size="16">&#8722;6622</text>
+            <text class="t-muted" x="160" y="256" font-size="12">expected</text>
+            <text class="t-cyan t-mono" x="226" y="257" font-size="16">6706</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="252" y="268" width="50" height="56"/></g>
+            <!-- callouts -->
+            <path d="M322 113 C 345 113, 350 96, 370 96" class="s-rose" stroke-width="1.5"/>
+            <path d="M322 145 C 345 145, 350 132, 370 132" class="s-rose" stroke-width="1.5"/>
+            <!-- feedback A -->
+            <rect class="f-card" x="372" y="0" width="308" height="76" rx="14"/>
+            <text class="t-muted" x="390" y="24" font-size="11" font-weight="700" letter-spacing="1.5">FEEDBACK A &#183; ANSWER ONLY</text>
+            <text class="t-ink" x="390" y="48" font-size="13.5">&#8220;Wrong. The answer is 6706.&#8221;</text>
+            <text class="t-faint" x="390" y="66" font-size="11.5">Which step? The student cannot tell.</text>
+            <!-- feedback B -->
+            <rect class="f-card-copper" x="372" y="88" width="308" height="168" rx="14"/>
+            <text class="t-copper" x="390" y="112" font-size="11" font-weight="700" letter-spacing="1.5">FEEDBACK B &#183; LOCATED CORRECTION</text>
+            <circle cx="398" cy="134" r="9" class="f-rose" opacity="0.9"/><text x="398" y="138" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">2</text>
+            <text class="t-ink" x="414" y="138" font-size="12.5">Sign: it should be &#8722;142 &#215; 47</text>
+            <circle cx="398" cy="162" r="9" class="f-rose" opacity="0.9"/><text x="398" y="166" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">3</text>
+            <text class="t-ink" x="414" y="166" font-size="12.5">Product: 142 &#215; 47 = 6,674, not 6,654</text>
+            <line x1="390" y1="184" x2="662" y2="184" stroke="rgba(234,162,108,0.35)"/>
+            <text class="t-muted" x="390" y="204" font-size="11" font-weight="700" letter-spacing="1.2">TEACHER&#8217;S REWRITE</text>
+            <text class="t-ink t-mono" x="390" y="226" font-size="12">&#8722;6674 &#8722; 30 = &#8722;6704 &#8594; +6704 + 4 &#8722; 2</text>
+            <text class="t-cyan t-mono" x="390" y="246" font-size="12.5">= 6706 &#10003;</text>
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="618" y="262" width="54" height="61"/></g>
+            <text class="t-faint" x="380" y="300" font-size="11.5">Only B tells the student which of its</text>
+            <text class="t-faint" x="380" y="316" font-size="11.5">own steps to change.</text>
+          </svg>
+          <figcaption><b>Figure 1</b>The worked example from Figure 2 of the paper. Feedback A grades the answer. Feedback B grades the reasoning: it names the two broken steps and supplies a rewritten solution that passes the answer check.</figcaption>
+        </figure>
+
+        <p>Put the two kinds of feedback side by side. Feedback A is a grade. It says the answer is wrong and what the right answer is. A student that only ever sees grades can learn that <code>&#8722;6622</code> was a bad output, but nothing in the signal says that step 2 and step 3 were the problem while steps 1 and 4 were fine.</p>
+
+        <p>Feedback B is what a good tutor does. In R&#179; the teacher model first <em>reflects</em>: it reads the student&rsquo;s reasoning and lists the format and mathematical errors, here the dropped sign and the wrong product. Then it <em>rewrites</em> the student&rsquo;s solution, fixing those steps and keeping the rest. The rewrite is the same solution with the broken parts repaired, not a fresh solution written from scratch.</p>
+
+        <h2>From a Conversation to Training Data</h2>
+
+        <p>A correction becomes training data only when there is something to compare. R&#179; keeps the student&rsquo;s original attempt and the teacher&rsquo;s rewrite as a pair: same question, one response that failed and one that worked. That pair is exactly the input that Direct Preference Optimization (DPO) expects. DPO raises the probability of the preferred response relative to the rejected one, so the update concentrates on where the two responses differ. With a located rewrite, that difference sits at the broken steps.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 -24 680 340" role="img" aria-label="The R3 loop: the student attempts, the teacher reflects and rewrites, the rewrite is checked, a verified pair trains the student with DPO, and the loop repeats until the student solves the problem on its first try, followed by two-stage SFT.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+              <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+            </defs>
+            <!-- nodes -->
+            <g>
+              <rect class="f-card-cyan" x="0" y="40" width="112" height="78" rx="14"/>
+              <text class="t-cyan" x="56" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 ATTEMPT</text>
+              <text class="t-muted" x="56" y="86" font-size="11" text-anchor="middle">student answers</text>
+              <text class="t-muted" x="56" y="101" font-size="11" text-anchor="middle">with its reasoning</text>
+            </g>
+            <g>
+              <rect class="f-card-copper" x="142" y="40" width="112" height="78" rx="14"/>
+              <text class="t-copper" x="198" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 REFLECT</text>
+              <text class="t-muted" x="198" y="86" font-size="11" text-anchor="middle">teacher lists the</text>
+              <text class="t-muted" x="198" y="101" font-size="11" text-anchor="middle">broken steps</text>
+            </g>
+            <g>
+              <rect class="f-card-copper" x="284" y="40" width="112" height="78" rx="14"/>
+              <text class="t-copper" x="340" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 REWRITE</text>
+              <text class="t-muted" x="340" y="86" font-size="11" text-anchor="middle">teacher repairs</text>
+              <text class="t-muted" x="340" y="101" font-size="11" text-anchor="middle">those steps</text>
+            </g>
+            <g>
+              <rect class="f-card" x="426" y="40" width="112" height="78" rx="14"/>
+              <text class="t-ink" x="482" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 CHECK</text>
+              <text class="t-muted" x="482" y="86" font-size="11" text-anchor="middle">answer correct</text>
+              <text class="t-muted" x="482" y="101" font-size="11" text-anchor="middle">and format valid?</text>
+            </g>
+            <g>
+              <rect class="f-card-cyan" x="568" y="40" width="112" height="78" rx="14"/>
+              <text class="t-cyan" x="624" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">5 DPO</text>
+              <text class="t-muted" x="624" y="86" font-size="11" text-anchor="middle">train on the pair</text>
+              <text class="t-muted" x="624" y="101" font-size="11" text-anchor="middle">attempt &#10007; vs fix &#10003;</text>
+            </g>
+            <!-- forward arrows -->
+            <path d="M114 79 H138" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M256 79 H280" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M398 79 H422" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M540 79 H564" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <text class="t-cyan" x="552" y="70" font-size="12" text-anchor="middle">&#10003;</text>
+            <!-- check fails: back to reflect -->
+            <path d="M482 38 C 482 6, 198 6, 198 36" class="s-copper flow" stroke-width="1.6" marker-end="url(#ahc)"/>
+            <text class="t-copper" x="340" y="-10" font-size="11" text-anchor="middle">&#10007; still wrong: the teacher reflects on the latest attempt again</text>
+            <!-- repeat loop: DPO back to attempt -->
+            <path d="M624 120 C 624 176, 56 176, 56 122" class="s-cyan flow" stroke-width="1.8" marker-end="url(#ah)"/>
+            <text class="t-cyan" x="340" y="194" font-size="11.5" text-anchor="middle">repeat with the updated student, up to a maximum number of attempts</text>
+            <!-- exit -->
+            <rect class="f-card" x="120" y="222" width="440" height="58" rx="14"/>
+            <text class="t-ink" x="140" y="246" font-size="11" font-weight="700" letter-spacing="1.2">LEARNING VERIFIED</text>
+            <text class="t-muted" x="140" y="266" font-size="11.5">the trained student solves the original question on its first try</text>
+            <path d="M340 202 V218" class="s-line" stroke-width="1.6"/>
+            <rect class="f-card-copper" x="580" y="222" width="100" height="58" rx="14"/>
+            <text class="t-copper" x="630" y="243" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">SFT &#215; 2</text>
+            <text class="t-muted" x="630" y="259" font-size="10" text-anchor="middle">DPO winners,</text><text class="t-muted" x="630" y="272" font-size="10" text-anchor="middle">then verified</text>
+            <path d="M562 251 H576" class="s-copper" stroke-width="1.6" marker-end="url(#ahc)"/>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="36" y="224" width="56" height="63"/></g>
+            <text class="t-faint" x="64" y="300" font-size="10.5" text-anchor="middle">student</text>
+          </svg>
+          <figcaption><b>Figure 2</b>The R&#179; loop (Section 3 of the paper). A pair reaches DPO only when the rewrite passes both checks, the answer and the reasoning format, so the model is never trained toward a broken &ldquo;fix.&rdquo; After the DPO cycles, a two-stage SFT uses the final winning responses and then the verified correct ones.</figcaption>
+        </figure>
+
+        <p>Three details make the loop work. First, the check is strict. The reward multiplies answer correctness by format correctness, so a rewrite that reaches the right number with malformed reasoning does not count, and a pair is built only from a rewrite that passes both. Second, the loop repeats. If the student still gets the question wrong after an update, the teacher reflects on the latest attempt, and the cycle runs again up to a fixed number of attempts. In the paper&rsquo;s example, the second attempt keeps the sign error and the bad product, and the teacher&rsquo;s next note says so. Third, learning is verified, not assumed: a question counts as learned only when the updated student answers it correctly on its first try.</p>
+
+        <p>The teacher has to be very good at the task, because its rewrite becomes the target the student learns toward. We used Amazon Nova Premier and DeepSeek-R1 as teachers, and the student models were 7B: Qwen 2.5 7B, Qwen 2.5 Math 7B, and two JiuZhang3.0 models built on Mistral and Llama. Everything ran on a single 48 GB GPU with LoRA adapters.</p>
+
+        <h2>What Carried to the Next Problem</h2>
+
+        <p>The training set is small and plain on purpose: about 700 basic arithmetic problems, with answers up to four digits. None of it is a word problem, a competition problem, or a reasoning puzzle. So any gain on those benchmarks is transfer, not practice on the test.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#6f86a8"></i>Without structured reflection</span><span><i style="background:#5eeaff"></i>With structured reflection</span></div>
+          <svg viewBox="0 0 680 260" role="img" aria-label="Bar chart. Without versus with structured reflection, Qwen 2.5 7B with the Nova Premier teacher: GSM8K 87.2 vs 88.3, MATH 500 57.6 vs 63.6, Last Letter Concatenation 35.3 vs 53.3.">
+            <!-- grid -->
+            <g class="s-line" stroke-width="1">
+              <line x1="50" y1="210" x2="670" y2="210" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="50" y1="155" x2="670" y2="155" stroke-dasharray="2 5"/>
+              <line x1="50" y1="100" x2="670" y2="100" stroke-dasharray="2 5"/>
+              <line x1="50" y1="45" x2="670" y2="45" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="40" y="214" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="40" y="159" font-size="10.5" text-anchor="end">25</text>
+            <text class="t-faint" x="40" y="104" font-size="10.5" text-anchor="end">50</text>
+            <text class="t-faint" x="40" y="49" font-size="10.5" text-anchor="end">75</text>
+            <!-- scale: 0..100 maps 210..-10 (2.2 px per point) -->
+            <!-- GSM8K -->
+            <g transform="translate(110 0)">
+              <path class="mark f-base" d="M0 210 V22.2 a4 4 0 0 1 4 -4 H38 a4 4 0 0 1 4 4 V210 z" transform="translate(0 0)"><title>GSM8K without structured reflection: 87.2</title></path>
+              <path class="mark f-cyan" d="M44 210 V19.7 a4 4 0 0 1 4 -4 H82 a4 4 0 0 1 4 4 V210 z"><title>GSM8K with structured reflection: 88.3</title></path>
+              <text class="t-muted" x="21" y="12" font-size="11" text-anchor="middle">87.2</text>
+              <text class="t-ink" x="65" y="9" font-size="11.5" font-weight="700" text-anchor="middle">88.3</text>
+              <text class="t-ink" x="43" y="232" font-size="12" text-anchor="middle">GSM8K</text>
+              <text class="t-faint" x="43" y="248" font-size="10.5" text-anchor="middle">+1.1</text>
+            </g>
+            <!-- MATH 500 -->
+            <g transform="translate(320 0)">
+              <path class="mark f-base" d="M0 210 V87.3 a4 4 0 0 1 4 -4 H38 a4 4 0 0 1 4 4 V210 z"><title>MATH 500 without structured reflection: 57.6</title></path>
+              <path class="mark f-cyan" d="M44 210 V74.1 a4 4 0 0 1 4 -4 H82 a4 4 0 0 1 4 4 V210 z"><title>MATH 500 with structured reflection: 63.6</title></path>
+              <text class="t-muted" x="21" y="77" font-size="11" text-anchor="middle">57.6</text>
+              <text class="t-ink" x="65" y="64" font-size="11.5" font-weight="700" text-anchor="middle">63.6</text>
+              <text class="t-ink" x="43" y="232" font-size="12" text-anchor="middle">MATH 500</text>
+              <text class="t-faint" x="43" y="248" font-size="10.5" text-anchor="middle">+6.0</text>
+            </g>
+            <!-- LLC -->
+            <g transform="translate(530 0)">
+              <path class="mark f-base" d="M0 210 V136.3 a4 4 0 0 1 4 -4 H38 a4 4 0 0 1 4 4 V210 z"><title>Last Letter Concatenation without structured reflection: 35.3</title></path>
+              <path class="mark f-cyan" d="M44 210 V96.7 a4 4 0 0 1 4 -4 H82 a4 4 0 0 1 4 4 V210 z"><title>Last Letter Concatenation with structured reflection: 53.3</title></path>
+              <text class="t-muted" x="21" y="126" font-size="11" text-anchor="middle">35.3</text>
+              <text class="t-ink" x="65" y="86" font-size="11.5" font-weight="700" text-anchor="middle">53.3</text>
+              <text class="t-ink" x="43" y="232" font-size="12" text-anchor="middle">Last Letter Concat.</text>
+              <text class="t-cyan" x="43" y="248" font-size="10.5" font-weight="700" text-anchor="middle">+18.0</text>
+            </g>
+          </svg>
+          <figcaption><b>Figure 3</b>Effect of structured reflection (Table 2 of the paper): Qwen 2.5 7B trained with the Nova Premier teacher, same pipeline with and without the reflection step. Accuracy in percent. The largest gain is on the task least like the arithmetic training data.</figcaption>
+        </figure>
+
+        <p>Two results stand out. On GSM8K, a benchmark of grade-school word problems, Qwen 2.5 7B moved from 83.1% to 88.6% with the DeepSeek-R1 teacher and to 88.3% with Nova Premier. And the reflection step itself matters. With the same teacher and the same data, removing structured reflection drops Last Letter Concatenation, a symbolic task about joining the last letters of words, from 53.3% to 35.3%, and MATH 500 from 63.6% to 57.6% (Figure 3). Repeating the loop matters too: allowing up to five attempts instead of one raises MATH 500 from 57.8% to 63.6%.</p>
+
+        <p>The gains are not uniform, and the paper reports that honestly. On AIME&rsquo;24, Qwen 2.5 7B fell from 30.0 to 23.3 with Nova Premier and to 26.7 with DeepSeek-R1, and on AIME&rsquo;25 the Nova Premier run went from 20.0 to 16.7 while the DeepSeek-R1 run rose to 30.0. Which teacher helps depends on the benchmark. Arithmetic corrections carried well to word problems and symbolic manipulation. They did not reliably carry to competition mathematics.</p>
+
+        <div class="essay-insight">
+          <div class="essay-insight-label">My reading</div>
+          <p>A grade says <em>that</em> the student was wrong. A located correction says <em>where</em>, and the attempt-versus-rewrite pair turns that location into a gradient. The paper chose a teacher because current small models are limited judges of their own reasoning, and earlier work found that self-reflection in RL pipelines can be superficial. The gain is a gain from feedback, not from unaided self-improvement.</p>
+        </div>
+
+        <h2>What I Still Want to Know</h2>
+
+        <p>The question I find most interesting is the one the experiment cannot yet answer cleanly: <strong>which corrections does the student carry to the next problem, and which does it use only in place?</strong> A dropped sign is a habit; fixing it once could plausibly fix it everywhere. A wrong product is closer to a slip; correcting it teaches less about the next problem. The structured-reflection ablation says that naming errors helps on average. It does not yet say which kinds of errors transfer, and a study that tags corrections by type and tracks them across later problems would answer that directly.</p>
+
+        <p>The second question is how to remove the teacher. R&#179; is modular: the reflection and rewrite could come from the student itself once its self-evaluation is good enough. That is the link to the rest of my research. If a model could reliably tell which of its own attempts is better, which steps broke, and when it should ask for help, the teacher in Figure 2 could become the student. Whether that self-evaluation is trustworthy is the subject of <a href="reliable-reasoning-requires-more-than-accuracy.html">Reliable Reasoning Requires More Than Accuracy</a> and <a href="structural-uncertainty-in-llm-reasoning.html">Structural Uncertainty in LLM Reasoning</a>, and the longer arc is in <a href="from-calibration-to-self-improvement.html">From Calibration to Self-Improvement</a>.</p>
+
+      </div>
+
+      <footer class="essay-footer">
+        <div class="essay-related">
+          <h3>Related Papers</h3>
+          <div class="essay-papers">
+            <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">EACL</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Reflect, Rewrite, Repeat: How Simple Arithmetic Enables Advanced Reasoning in Small Language Models</span>
+                <span class="essay-paper-venue">Findings of EACL 2026 &middot; 700 arithmetic samples, teacher reflection and rewrite, iterative DPO + SFT</span>
+              </div>
+            </a>
+            <a href="https://github.com/aws-samples/sample-for-reflect-rewrite-repeat" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--code">Code</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">sample-for-reflect-rewrite-repeat</span>
+                <span class="essay-paper-venue">GitHub &middot; aws-samples</span>
+              </div>
+            </a>
+            <a href="https://arxiv.org/abs/2611.02253" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--arxiv">arXiv</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Calibration-Constrained Diagnostics for Evaluating LLM Self-Evaluation</span>
+                <span class="essay-paper-venue">arXiv 2611.02253 &middot; When can a model&rsquo;s judgment of its own answers be trusted?</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-more">
+          <h3>More Essays</h3>
+          <div class="essay-more-grid">
+            <a href="from-calibration-to-self-improvement.html" class="essay-more-card">
+              <span class="essay-more-title">From Calibration to Self-Improvement</span>
+              <span class="essay-more-desc">How one question about trusting a model&rsquo;s own judgment shaped this research.</span>
+            </a>
+            <a href="reliable-reasoning-requires-more-than-accuracy.html" class="essay-more-card">
+              <span class="essay-more-title">Reliable Reasoning Requires More Than Accuracy</span>
+              <span class="essay-more-desc">A probabilistic VC view of self-evaluation, and what per-category audits against a judge reference can and cannot tell us.</span>
+            </a>
+            <a href="knowing-when-to-ask.html" class="essay-more-card">
+              <span class="essay-more-title">Knowing When to Ask</span>
+              <span class="essay-more-desc">Putting clarification on the same scale as acting, so asking competes with committing.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-actions">
+          <a href="https://scholar.google.com/citations?user=HMLtAoMAAAAJ" target="_blank" rel="noopener" class="essay-action-btn">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/jae-oh-woo-45666829" target="_blank" rel="noopener" class="essay-action-btn">LinkedIn</a>
+          <a href="../#contact" class="essay-action-btn">Contact</a>
+        </div>
+
+        <a href="../#essays" class="essay-back">&larr; Back to all essays</a>
+      </footer>
+    </div>
+  </article>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/network.js"></script>
+</body>
+</html>

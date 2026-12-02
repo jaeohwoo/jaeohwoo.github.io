@@ -1,0 +1,157 @@
+/* ===== Essay figures: shared visual system (loaded after future.css) =====
+   Palette for figures: ink text, muted text, hairlines, cyan = the point,
+   copper = teacher / honors / human, rose = error. Pip is the pipeline mascot. */
+:root {
+  --fig-ink: #eef4ff;
+  --fig-muted: #9fb2d0;
+  --fig-faint: #5f7598;
+  --fig-line: rgba(140,190,255,0.28);
+  --fig-surface: rgba(255,255,255,0.035);
+  --fig-surface-2: rgba(255,255,255,0.06);
+  --fig-cyan: #5eeaff;
+  --fig-cyan-deep: #22b5d1;
+  --fig-copper: #eaa26c;
+  --fig-rose: #f2a3a3;
+  --fig-base: #6f86a8;
+}
+
+/* ---- At a glance: the visual summary right under the header ---- */
+.glance {
+  position: relative;
+  margin: 0.5rem 0 2.6rem;
+  padding: 28px 28px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--fig-line);
+  background:
+    radial-gradient(600px 240px at 90% 0%, rgba(94,234,255,0.10), transparent 60%),
+    radial-gradient(500px 220px at 0% 100%, rgba(234,162,108,0.08), transparent 60%),
+    var(--fig-surface);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 30px 70px -40px rgba(0,0,0,0.9);
+  overflow: hidden;
+}
+.glance-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--fig-copper);
+  margin-bottom: 0.9rem;
+}
+.glance-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--fig-copper); box-shadow: 0 0 10px var(--fig-copper); }
+.glance-headline {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--fig-ink);
+  margin-bottom: 1.2rem;
+}
+.glance-headline em { font-style: normal; color: var(--fig-cyan); }
+.glance svg { width: 100%; height: auto; display: block; }
+.glance-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 12px;
+  margin-top: 1.2rem;
+}
+.stat {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--fig-surface-2);
+  border: 1px solid var(--fig-line);
+}
+.stat-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.05;
+  color: var(--fig-cyan);
+  letter-spacing: -0.01em;
+}
+.stat-num small { font-size: 0.55em; color: var(--fig-muted); margin-left: 2px; }
+.stat--warm .stat-num { color: var(--fig-copper); }
+.stat--rose .stat-num { color: var(--fig-rose); }
+.stat-txt { display: block; margin-top: 6px; font-size: 0.74rem; line-height: 1.45; color: var(--fig-muted); }
+
+/* ---- Figures ---- */
+.fig {
+  margin: 2rem 0;
+  padding: 22px 22px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--fig-line);
+  background: var(--fig-surface);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fig figcaption {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--fig-muted);
+}
+.fig figcaption b { color: var(--fig-copper); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.66rem; margin-right: 6px; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 10px; font-size: 0.72rem; color: var(--fig-muted); }
+.fig-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fig-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* SVG text and strokes, set by class so every figure matches */
+.fig text, .glance text { font-family: 'DM Sans', system-ui, sans-serif; }
+.t-ink { fill: var(--fig-ink); }
+.t-muted { fill: var(--fig-muted); }
+.t-faint { fill: var(--fig-faint); }
+.t-cyan { fill: var(--fig-cyan); }
+.t-copper { fill: var(--fig-copper); }
+.t-rose { fill: var(--fig-rose); }
+.t-serif { font-family: 'DM Serif Display', Georgia, serif; }
+.t-mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+.s-line { stroke: var(--fig-line); fill: none; }
+.s-cyan { stroke: var(--fig-cyan); fill: none; }
+.s-copper { stroke: var(--fig-copper); fill: none; }
+.s-rose { stroke: var(--fig-rose); fill: none; }
+.f-card { fill: rgba(255,255,255,0.045); stroke: var(--fig-line); }
+.f-card-cyan { fill: rgba(94,234,255,0.08); stroke: rgba(94,234,255,0.45); }
+.f-card-copper { fill: rgba(234,162,108,0.09); stroke: rgba(234,162,108,0.5); }
+.f-card-rose { fill: rgba(242,163,163,0.08); stroke: rgba(242,163,163,0.45); }
+.f-cyan { fill: var(--fig-cyan); }
+.f-cyan-deep { fill: var(--fig-cyan-deep); }
+.f-copper { fill: var(--fig-copper); }
+.f-rose { fill: var(--fig-rose); }
+.f-base { fill: var(--fig-base); }
+.f-hl-rose { fill: rgba(242,163,163,0.16); }
+.f-hl-cyan { fill: rgba(94,234,255,0.14); }
+
+/* Flowing arrows and a gently bobbing mascot */
+.flow { stroke-dasharray: 6 7; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -26; } }
+.bob { animation: bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bob-2 { animation-delay: -1.1s; }
+.bob-3 { animation-delay: -2.2s; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+.blink { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.pulse-ring { animation: pulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 0% { opacity: 0.7; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* Hover affordance on chart marks (native <title> tooltips) */
+.mark { transition: opacity 0.15s; }
+.mark:hover { opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow, .bob, .blink, .pulse-ring { animation: none; }
+}
+@media (max-width: 640px) {
+  .glance { padding: 20px 16px 16px; }
+  .fig { padding: 16px 12px 12px; }
+}
+
+/* Small screens: keep figure text legible; wide figures scroll sideways inside their card */
+@media (max-width: 640px) {
+  .fig, .glance { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .fig > svg, .glance > svg { min-width: 600px; }
+  .fig::after, .glance::after { content: 'swipe to see the full figure \2192'; display: block; margin-top: 8px; font-size: 0.68rem; color: var(--fig-faint); }
+}
+
+/* Font utilities must win over the base `.fig text` rule */
+.fig .t-serif, .glance .t-serif { font-family: 'DM Serif Display', Georgia, serif; }
+.fig .t-mono, .glance .t-mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+@media (max-width: 640px) {
+  .glance-stats { grid-template-columns: 1fr 1fr; }
+  .stat-num { font-size: 1.35rem; }
+}

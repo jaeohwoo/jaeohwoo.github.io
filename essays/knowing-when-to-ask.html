@@ -13,8 +13,52 @@
   <link rel="stylesheet" href="../css/essay-theme.css">
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
 </head>
 <body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
 
   <nav class="nav" id="nav">
     <div class="nav-inner">
@@ -41,6 +85,68 @@
       </header>
 
       <div class="essay-body">
+        <section class="glance" aria-label="At a glance">
+          <span class="glance-label">At a glance</span>
+          <p class="glance-headline">Rate asking on <em>the same 0 to 100 scale</em> as every branch, and the agent shows where it needs help, not just how often it asks.</p>
+          <svg viewBox="0 0 680 212" role="img" aria-label="At an early node of the tariff tree, the agent rates its options in one call: need_clarify scores 68, the best branch, pharmaceuticals, scores 31, both above the threshold tau. Asking wins, the product owner answers that the cough drops are confectionery sold at retail, and the agent re-rates and routes correctly.">
+            <!-- tree -->
+            <line x1="16" y1="70" x2="16" y2="166" class="s-line" stroke-width="1.5"/>
+            <circle cx="16" cy="70" r="4" class="f-base" opacity="0.6"/>
+            <circle cx="16" cy="166" r="4" class="f-base" opacity="0.6"/>
+            <circle cx="16" cy="118" r="6" class="f-base"/>
+            <line x1="22" y1="118" x2="103" y2="118" class="s-line" stroke-width="2"/>
+            <path d="M117 118 C 150 118, 150 64, 180 64" class="s-cyan" stroke-width="2"/>
+            <path d="M117 118 C 150 118, 150 116, 180 116" class="s-line" stroke-width="1.5"/>
+            <path d="M117 118 C 150 118, 150 168, 180 168" class="s-line" stroke-width="1.5"/>
+            <circle cx="110" cy="118" r="7" class="f-cyan"/>
+            <circle cx="110" cy="118" r="7" class="s-cyan pulse-ring" stroke-width="2"/>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="82" y="44" width="56" height="63"/></g>
+            <text class="t-faint" x="84" y="150" font-size="11" text-anchor="middle">early node</text>
+            <text class="t-muted" x="84" y="190" font-size="11" text-anchor="middle">cough drops,</text>
+            <text class="t-muted" x="84" y="205" font-size="11" text-anchor="middle">10 mg menthol</text>
+            <!-- rating card -->
+            <rect class="f-card" x="180" y="8" width="262" height="198" rx="14"/>
+            <text class="t-muted" x="196" y="30" font-size="10.5" font-weight="700" letter-spacing="1.4">ONE RATING CALL, 0 TO 100</text>
+            <text class="t-cyan" x="196" y="56" font-size="12" font-weight="700">need_clarify(q)</text>
+            <rect x="196" y="62" width="230" height="10" rx="5" fill="rgba(255,255,255,0.05)"/>
+            <rect class="mark f-cyan" x="196" y="62" width="156.4" height="10" rx="5"><title>need_clarify: 68</title></rect>
+            <text class="t-cyan" x="360" y="72" font-size="13" font-weight="700">68</text>
+            <text class="t-ink" x="196" y="108" font-size="12">pharmaceuticals (best branch)</text>
+            <rect x="196" y="114" width="230" height="10" rx="5" fill="rgba(255,255,255,0.05)"/>
+            <rect class="mark f-base" x="196" y="114" width="71.3" height="10" rx="5"><title>best branch, pharmaceuticals: 31</title></rect>
+            <text class="t-muted" x="275" y="124" font-size="13" font-weight="700">31</text>
+            <text class="t-faint" x="196" y="160" font-size="12">other branches (lower)</text>
+            <rect x="196" y="166" width="230" height="10" rx="5" fill="rgba(255,255,255,0.05)"/>
+            <line x1="219" y1="58" x2="219" y2="76" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <line x1="219" y1="110" x2="219" y2="128" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <line x1="219" y1="162" x2="219" y2="184" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <text class="t-faint" x="196" y="196" font-size="10.5">0</text>
+            <text class="t-copper" x="219" y="196" font-size="11" font-weight="700" text-anchor="middle">&#964;</text>
+            <text class="t-faint" x="426" y="196" font-size="10.5" text-anchor="end">100</text>
+            <!-- ask -->
+            <path d="M444 63 H449" class="s-cyan" stroke-width="2"/><path d="M448 59 l6 4 l-6 4" class="s-cyan" stroke-width="2"/>
+            <rect class="f-card-cyan" x="456" y="40" width="224" height="46" rx="12"/>
+            <text class="t-cyan" x="470" y="58" font-size="10.5" font-weight="700" letter-spacing="1.2">ASKING WINS, SO IT ASKS</text>
+            <text class="t-ink" x="470" y="76" font-size="12">measured doses, or retail sale?</text>
+            <!-- human -->
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip" x="462" y="94" width="44" height="50"/></g>
+            <rect class="f-card-copper" x="512" y="96" width="168" height="46" rx="12"/>
+            <text class="t-copper" x="526" y="114" font-size="10.5" font-weight="700" letter-spacing="1.2">PRODUCT OWNER</text>
+            <text class="t-ink" x="526" y="132" font-size="12">confectionery, at retail</text>
+            <path class="s-line" d="M596 142 V152" stroke-width="2"/>
+            <path d="M591 148 l5 6 l5 -6" class="s-line" stroke-width="2"/>
+            <rect class="f-card-cyan" x="456" y="158" width="224" height="48" rx="12"/>
+            <text class="t-muted" x="470" y="176" font-size="11">re-rates at the same node</text>
+            <text class="t-cyan" x="470" y="196" font-size="13" font-weight="700">routes to confectionery &#10003;</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat"><span class="stat-num">50<small>&rarr;</small>74<small>%</small></span><span class="stat-txt">ISE: after asking, the next step lands on the correct path</span></div>
+            <div class="stat"><span class="stat-num">0<small>&rarr;</small>88.7<small>%</small></span><span class="stat-txt">records with opportunistic questions: a branch leads, yet asking still ranks</span></div>
+            <div class="stat stat--warm"><span class="stat-num">67.0<small>%</small></span><span class="stat-txt">10-digit accuracy, up from 50.8, with controlled answers: an upper bound, not a deployment estimate</span></div>
+            <div class="stat"><span class="stat-num">0.4<small>&rarr;</small>2.4</span><span class="stat-txt">questions per record: more asking, and better placed asking</span></div>
+          </div>
+        </section>
+
         <p>Hierarchical agents fail at intermediate decisions. A taxonomy classifier picks the wrong subtree at depth two and the rest of the trajectory inherits the error. A tool-using agent commits to a query before realizing it is missing a key constraint. The pattern is the same: <strong>the agent commits to a branch without recognizing that it lacks the information needed to commit at all</strong>. Final-answer accuracy tells you that the system failed, not at which step it should have stopped and asked.</p>
 
         <p>The standard remedies bolt clarification onto the side of the policy. A confidence threshold says "ask if uncertain." A prompt instruction says the same thing in words. A sampling-based trigger asks when several runs disagree. These share a flaw: <strong>asking is decided outside the choice of what to do next</strong>, by a different signal on a different scale. The agent never weighs "ask" and "act" against each other on equal footing.</p>
@@ -83,20 +189,57 @@
 
         <p>At each step, the agent lists its top-K candidate actions, including <code>need_clarify</code>, and scores each from 0 to 100 with a one-sentence rationale, in the same navigation call. If clarification appears with a score at or above a threshold &tau;, a sub-agent asks the question, the answer is added to the observation, and the agent re-rates its options at the same node. Otherwise it takes the top action. The outer loop does not change.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-flow">
-            <div class="diagram-node diagram-node--muted">Rate actions<br>incl. clarify</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--secondary">Detect<br>clarify &ge; &tau;</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--primary">Ask<br>(sub-agent)</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--warn">Inject<br>answer</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--success">Re-rate<br>and commit</div>
-          </div>
-          <p class="essay-diagram-caption">The self-gated reentry cycle, absorbed inside one navigation step</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 -44 680 304" role="img" aria-label="The self-gated reentry cycle inside one navigation step: the agent rates its top-K actions including need_clarify on one 0 to 100 scale; if clarification scores at or above tau, a sub-agent asks, the product owner answers, the answer is injected and the agent re-rates at the same node; otherwise it commits to the top action.">
+            <defs>
+              <marker id="ahk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+              <marker id="ahkc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+              <marker id="ahkm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9fb2d0"/></marker>
+            </defs>
+            <!-- 1 rate -->
+            <rect class="f-card" x="0" y="70" width="190" height="160" rx="14"/>
+            <text class="t-cyan" x="16" y="94" font-size="11" font-weight="700" letter-spacing="1.2">1 RATE TOP-K</text>
+            <text class="t-muted" x="16" y="116" font-size="11">branch</text>
+            <rect x="16" y="122" width="158" height="8" rx="4" fill="rgba(255,255,255,0.05)"/>
+            <rect class="f-base" x="16" y="122" width="118" height="8" rx="4"/>
+            <text class="t-cyan" x="16" y="150" font-size="11" font-weight="700">need_clarify(q)</text>
+            <rect x="16" y="156" width="158" height="8" rx="4" fill="rgba(255,255,255,0.05)"/>
+            <rect class="f-cyan" x="16" y="156" width="92" height="8" rx="4"/>
+            <text class="t-muted" x="16" y="184" font-size="11">branch</text>
+            <rect x="16" y="190" width="158" height="8" rx="4" fill="rgba(255,255,255,0.05)"/>
+            <rect class="f-base" x="16" y="190" width="56" height="8" rx="4"/>
+            <text class="t-faint" x="16" y="219" font-size="10.5">0 to 100, one rationale each</text>
+            <!-- decision -->
+            <path d="M190 150 H216" class="s-line" stroke-width="2" marker-end="url(#ahkm)"/>
+            <path d="M275 110 L330 150 L275 190 L220 150 z" class="f-card-cyan"/>
+            <text class="t-ink" x="275" y="146" font-size="12" text-anchor="middle">clarify</text>
+            <text class="t-ink" x="275" y="164" font-size="12" text-anchor="middle">&#8805; &#964; ?</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="251" y="198" width="48" height="54"/></g>
+            <!-- yes path -->
+            <path d="M275 110 V52 H366" class="s-cyan flow" stroke-width="2" marker-end="url(#ahk)"/>
+            <text class="t-cyan" x="284" y="94" font-size="11" font-weight="700">yes</text>
+            <rect class="f-card-cyan" x="370" y="20" width="140" height="64" rx="14"/>
+            <text class="t-cyan" x="386" y="44" font-size="11" font-weight="700" letter-spacing="1.2">2 ASK</text>
+            <text class="t-muted" x="386" y="64" font-size="11.5">sub-agent poses q</text>
+            <path d="M510 52 H536" class="s-copper" stroke-width="2" marker-end="url(#ahkc)"/>
+            <rect class="f-card-copper" x="540" y="20" width="140" height="64" rx="14"/>
+            <text class="t-copper" x="554" y="44" font-size="11" font-weight="700" letter-spacing="1.2">3 ANSWER</text>
+            <text class="t-muted" x="554" y="64" font-size="11.5">product owner</text>
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip" x="640" y="30" width="34" height="38"/></g>
+            <!-- return -->
+            <path d="M610 20 V-14 H95 V66" class="s-copper flow" stroke-width="2" marker-end="url(#ahkc)"/>
+            <text class="t-copper" x="352" y="-24" font-size="11.5" font-weight="700" text-anchor="middle">4 inject the answer, re-rate at the same node</text>
+            <!-- no path -->
+            <path d="M330 150 H536" class="s-line" stroke-width="2" marker-end="url(#ahkm)"/>
+            <text class="t-muted" x="430" y="142" font-size="11" font-weight="700" text-anchor="middle">no</text>
+            <rect class="f-card" x="540" y="118" width="140" height="64" rx="14"/>
+            <text class="t-ink" x="554" y="142" font-size="11" font-weight="700" letter-spacing="1.2">5 COMMIT</text>
+            <text class="t-muted" x="554" y="162" font-size="11.5">take the top action</text>
+            <text class="t-faint" x="680" y="214" font-size="11" text-anchor="end">all inside one navigation step;</text>
+            <text class="t-faint" x="680" y="230" font-size="11" text-anchor="end">the outer loop does not change</text>
+          </svg>
+          <figcaption><b>Figure 1</b>The self-gated reentry cycle. Clarification is one of the top-K candidates in the same rating call as the navigation moves. If it scores at or above &tau;, the question goes out and the answer comes back into the observation; the agent then re-rates its options at the same node. Bars are schematic.</figcaption>
+        </figure>
 
         <p>There is still a threshold, and I want to be clear about that. What changes is what it applies to: &tau; is not a cutoff on a confidence computed outside the decision, but a floor on how highly the agent itself rates asking, next to the moves it could make. That makes two structurally distinct modes visible, read directly from the rank of the clarification action:</p>
 
@@ -108,21 +251,119 @@
 
         <p><strong>Opportunistic clarification.</strong> A navigation action leads, but clarification still ranks in positions 2 to K at or above &tau;. The agent has a candidate, and still judges a targeted question worth asking. The copolymer is this mode.</p>
 
-        <p>The definition depends only on rank, not on any claim about what the agent "really" knows. In practice, mandatory questions tend to ask for missing essential attributes (composition, use, form) at shallow levels, and opportunistic questions ask about conventions and threshold values deeper down.</p>
+        <p>The definition depends only on rank, not on any claim about what the agent "really" knows. In practice, mandatory questions tend to ask for missing essential attributes (composition, use, form) at shallow levels, and opportunistic questions ask about conventions and threshold values deeper down (Figure 2).</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 248" role="img" aria-label="Two modes read from the rank of the clarification action. Mandatory, cough drops: need_clarify ranks first at 68, the best branch pharmaceuticals second at 31. Opportunistic, butadiene copolymer: polymers of olefins ranks first at 72, need_clarify second at 48, still above tau.">
+            <!-- mandatory -->
+            <rect class="f-card-cyan" x="0" y="0" width="330" height="248" rx="14"/>
+            <text class="t-cyan" x="18" y="28" font-size="11" font-weight="700" letter-spacing="1.4">MANDATORY</text>
+            <text class="t-ink" x="18" y="50" font-size="12.5">Asking ranks first: no branch is good enough.</text>
+            <text class="t-muted" x="18" y="68" font-size="11">Cough drops, early node</text>
+            <text class="t-faint" x="18" y="108" font-size="11">#1</text>
+            <text class="t-cyan" x="44" y="96" font-size="11.5" font-weight="700">need_clarify</text>
+            <rect x="44" y="100" width="230" height="12" rx="6" fill="rgba(255,255,255,0.05)"/>
+            <rect class="mark f-cyan" x="44" y="100" width="156.4" height="12" rx="6"><title>Cough drops, need_clarify: 68 (rank 1)</title></rect>
+            <text class="t-cyan" x="207" y="111" font-size="12" font-weight="700">68</text>
+            <text class="t-faint" x="18" y="152" font-size="11">#2</text>
+            <text class="t-ink" x="44" y="140" font-size="11.5">pharmaceuticals</text>
+            <rect x="44" y="144" width="230" height="12" rx="6" fill="rgba(255,255,255,0.05)"/>
+            <rect class="mark f-base" x="44" y="144" width="71.3" height="12" rx="6"><title>Cough drops, pharmaceuticals: 31 (rank 2)</title></rect>
+            <text class="t-muted" x="122" y="155" font-size="12" font-weight="700">31</text>
+            <line x1="67" y1="96" x2="67" y2="116" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <line x1="67" y1="140" x2="67" y2="170" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <text class="t-faint" x="44" y="180" font-size="10.5">0</text>
+            <text class="t-copper" x="67" y="180" font-size="11" font-weight="700" text-anchor="middle">&#964;</text>
+            <text class="t-faint" x="274" y="180" font-size="10.5" text-anchor="end">100</text>
+            <line x1="18" y1="196" x2="312" y2="196" stroke="rgba(94,234,255,0.25)"/>
+            <text class="t-faint" x="18" y="216" font-size="11">Typical question: a missing essential attribute</text>
+            <text class="t-faint" x="18" y="232" font-size="11">(composition, use, form), at shallow levels</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="282" y="112" width="38" height="43"/></g>
+            <!-- opportunistic -->
+            <rect class="f-card" x="350" y="0" width="330" height="248" rx="14"/>
+            <text class="t-cyan" x="368" y="28" font-size="11" font-weight="700" letter-spacing="1.4">OPPORTUNISTIC</text>
+            <text class="t-ink" x="368" y="50" font-size="12.5">A branch leads, but a question is still worth it.</text>
+            <text class="t-muted" x="368" y="68" font-size="11">Butadiene-based copolymer</text>
+            <text class="t-faint" x="368" y="108" font-size="11">#1</text>
+            <text class="t-ink" x="394" y="96" font-size="11.5">polymers of olefins</text>
+            <rect x="394" y="100" width="230" height="12" rx="6" fill="rgba(255,255,255,0.05)"/>
+            <rect class="mark f-base" x="394" y="100" width="165.6" height="12" rx="6"><title>Copolymer, polymers of olefins: 72 (rank 1)</title></rect>
+            <text class="t-muted" x="567" y="111" font-size="12" font-weight="700">72</text>
+            <text class="t-faint" x="368" y="152" font-size="11">#2</text>
+            <text class="t-cyan" x="394" y="140" font-size="11.5" font-weight="700">need_clarify</text>
+            <rect x="394" y="144" width="230" height="12" rx="6" fill="rgba(255,255,255,0.05)"/>
+            <rect class="mark f-cyan" x="394" y="144" width="110.4" height="12" rx="6"><title>Copolymer, need_clarify: 48 (rank 2, above tau)</title></rect>
+            <text class="t-cyan" x="511" y="155" font-size="12" font-weight="700">48</text>
+            <line x1="417" y1="96" x2="417" y2="116" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <line x1="417" y1="140" x2="417" y2="170" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+            <text class="t-faint" x="394" y="180" font-size="10.5">0</text>
+            <text class="t-copper" x="417" y="180" font-size="11" font-weight="700" text-anchor="middle">&#964;</text>
+            <text class="t-faint" x="624" y="180" font-size="10.5" text-anchor="end">100</text>
+            <line x1="368" y1="196" x2="662" y2="196" class="s-line"/>
+            <text class="t-faint" x="368" y="216" font-size="11">Typical question: a convention or threshold</text>
+            <text class="t-faint" x="368" y="232" font-size="11">value, deeper in the tree</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="632" y="112" width="38" height="43"/></g>
+          </svg>
+          <figcaption><b>Figure 2</b>The two modes are read from the rank of the clarification action alone. In the mandatory case asking outranks every branch; in the opportunistic case a branch leads and asking still clears &tau; in positions 2 to K. Scores are from the two worked examples; &tau; is drawn at 10, the setting used in the main experiments.</figcaption>
+        </figure>
 
         <h2>What the Experiments Compare</h2>
 
         <p>The main comparison uses Claude Opus 4.6 on CBP-NY, 1,181 products from public U.S. Customs rulings. The baseline picks actions greedily without scoring or gating. Three contrasts test the obvious alternatives: a prompt instruction to ask when unsure, a trigger that asks when three sampled actions disagree (Self-Consistency, N=3), and a rating-only ablation that keeps the scoring step but sets &tau;=101 so clarification never fires.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-stack">
-            <div class="diagram-stack-layer diagram-node--primary" style="padding:14px;">Regime shift: mandatory clarification falls from 35.2% to 13.9% of records, opportunistic rises from 0% to 88.7%</div>
-            <div class="diagram-stack-layer diagram-node--secondary" style="padding:12px;">Information-Seeking Effectiveness rises from 50% to 74%, even though the agent asks about 6&times; more often</div>
-            <div class="diagram-stack-layer diagram-node--success" style="padding:12px;">10-digit accuracy 50.8% &rarr; 67.0% (+16.2pp) under controlled answers: an upper bound, not a deployment estimate</div>
-            <div class="diagram-stack-layer diagram-node--warn" style="padding:12px;">With automated answers accuracy falls by 18.8pp, yet the mode split and ISE ranking are preserved: <em>where</em> to ask is separable from <em>what</em> comes back</div>
-          </div>
-          <p class="essay-diagram-caption">Claude Opus 4.6 on CBP-NY (N=1,181), &tau;=10. The pattern also holds across four LLM families and two further benchmarks.</p>
-        </div>
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#6f86a8"></i>Baseline (greedy, no rating or gate)</span><span><i style="background:#5eeaff"></i>ActionRating, &tau; = 10</span></div>
+          <svg viewBox="0 0 680 270" role="img" aria-label="Bar chart, Claude Opus 4.6 on CBP-NY. Mandatory clarification: 35.2 percent of records for the baseline versus 13.9 for ActionRating. Opportunistic: 0 versus 88.7. Information-Seeking Effectiveness: 50 versus 74. Ten-digit accuracy under controlled answers: 50.8 versus 67.0, an upper bound.">
+            <g class="s-line" stroke-width="1">
+              <line x1="50" y1="220" x2="670" y2="220" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="50" y1="170" x2="670" y2="170" stroke-dasharray="2 5"/>
+              <line x1="50" y1="120" x2="670" y2="120" stroke-dasharray="2 5"/>
+              <line x1="50" y1="70" x2="670" y2="70" stroke-dasharray="2 5"/>
+              <line x1="50" y1="20" x2="670" y2="20" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="40" y="224" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="40" y="174" font-size="10.5" text-anchor="end">25</text>
+            <text class="t-faint" x="40" y="124" font-size="10.5" text-anchor="end">50</text>
+            <text class="t-faint" x="40" y="74" font-size="10.5" text-anchor="end">75</text>
+            <text class="t-faint" x="40" y="24" font-size="10.5" text-anchor="end">100%</text>
+            <!-- scale: 0..100 maps 220..20 (2 px per point) -->
+            <g transform="translate(125 0)">
+              <rect class="mark f-base" x="-42" y="149.6" width="38" height="70.4" rx="4"><title>Mandatory clarification, baseline: 35.2% of records</title></rect>
+              <rect class="mark f-cyan" x="4" y="192.2" width="38" height="27.8" rx="4"><title>Mandatory clarification, ActionRating: 13.9% of records</title></rect>
+              <text class="t-muted" x="-23" y="142" font-size="11" text-anchor="middle">35.2</text>
+              <text class="t-ink" x="23" y="185" font-size="11.5" font-weight="700" text-anchor="middle">13.9</text>
+              <text class="t-ink" x="0" y="242" font-size="12" text-anchor="middle">Mandatory</text>
+              <text class="t-faint" x="0" y="258" font-size="10.5" text-anchor="middle">% of records</text>
+            </g>
+            <g transform="translate(280 0)">
+              <rect class="mark f-base" x="-42" y="218" width="38" height="2" rx="1"><title>Opportunistic clarification, baseline: 0% of records</title></rect>
+              <rect class="mark f-cyan" x="4" y="42.6" width="38" height="177.4" rx="4"><title>Opportunistic clarification, ActionRating: 88.7% of records</title></rect>
+              <text class="t-muted" x="-23" y="210" font-size="11" text-anchor="middle">0</text>
+              <text class="t-ink" x="23" y="35" font-size="11.5" font-weight="700" text-anchor="middle">88.7</text>
+              <text class="t-ink" x="0" y="242" font-size="12" text-anchor="middle">Opportunistic</text>
+              <text class="t-faint" x="0" y="258" font-size="10.5" text-anchor="middle">% of records</text>
+            </g>
+            <g transform="translate(435 0)">
+              <rect class="mark f-base" x="-42" y="120" width="38" height="100" rx="4"><title>Information-Seeking Effectiveness, baseline: 50%</title></rect>
+              <rect class="mark f-cyan" x="4" y="72" width="38" height="148" rx="4"><title>Information-Seeking Effectiveness, ActionRating: 74%</title></rect>
+              <text class="t-muted" x="-23" y="112" font-size="11" text-anchor="middle">50</text>
+              <text class="t-ink" x="23" y="64" font-size="11.5" font-weight="700" text-anchor="middle">74</text>
+              <text class="t-ink" x="0" y="242" font-size="12" text-anchor="middle">ISE</text>
+              <text class="t-faint" x="0" y="258" font-size="10.5" text-anchor="middle">next step correct after asking</text>
+            </g>
+            <g transform="translate(590 0)">
+              <rect class="mark f-base" x="-42" y="118.4" width="38" height="101.6" rx="4"><title>10-digit accuracy, baseline: 50.8%</title></rect>
+              <rect class="mark f-cyan" x="4" y="86" width="38" height="134" rx="4" opacity="0.55"><title>10-digit accuracy, ActionRating, controlled answers: 67.0% (upper bound)</title></rect>
+              <rect x="4" y="86" width="38" height="134" rx="4" fill="none" stroke="#eaa26c" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text class="t-muted" x="-23" y="110" font-size="11" text-anchor="middle">50.8</text>
+              <text class="t-ink" x="23" y="78" font-size="11.5" font-weight="700" text-anchor="middle">67.0</text>
+              <text class="t-copper" x="23" y="62" font-size="10" font-weight="700" text-anchor="middle">upper bound</text>
+              <text class="t-ink" x="0" y="242" font-size="12" text-anchor="middle">10-digit accuracy</text>
+              <text class="t-faint" x="0" y="258" font-size="10.5" text-anchor="middle">controlled answers</text>
+            </g>
+          </svg>
+          <figcaption><b>Figure 3</b>The regime shift, Claude Opus 4.6 on CBP-NY (N=1,181). Mandatory asking falls, opportunistic asking appears, and ISE rises even though the agent asks about 6&times; more often (2.4 versus 0.4 questions per record). The accuracy bar is outlined because it uses the controlled answer channel: an upper bound, not a deployment estimate. The pattern also holds across four LLM families and two further benchmarks.</figcaption>
+        </figure>
 
         <p>Information-Seeking Effectiveness (ISE), the fraction of clarification interactions followed by a correct next navigation step, is the metric I find most useful. It does not ask "did asking help on average?" It asks "when this agent chose to ask, did the next move land on the correct path?" Because answer quality is held fixed, a change in ISE reflects a change in where the agent asked.</p>
 
@@ -139,7 +380,62 @@
 
         <p>The framing allows a cleaner decomposition: keep the <em>policy that decides where to ask</em>, and change the <em>quality of the answers</em>. The controlled channel simulates a knowledgeable product owner who states attributes such as composition, intended use and manufacturing method, with classification codes masked. The degraded channel generates answers from the product description alone.</p>
 
-        <p>With degraded answers, ActionRating loses nearly all its 10-digit gain (67.0% to 48.2%, an 18.8-point drop), while the baseline barely moves (50.8% to 49.2%). ISE falls too, from 73.7% to 56.2%. Yet the mandatory and opportunistic split and the ranking of ISE across thresholds are preserved. The agent still finds the states where it needs help; without a knowledgeable respondent it cannot turn that help into a correct code.</p>
+        <p>With degraded answers, ActionRating loses nearly all its 10-digit gain (67.0% to 48.2%, an 18.8-point drop), while the baseline barely moves (50.8% to 49.2%). ISE falls too, from 73.7% to 56.2%. Yet the mandatory and opportunistic split and the ranking of ISE across thresholds are preserved. The agent still finds the states where it needs help; without a knowledgeable respondent it cannot turn that help into a correct code (Figure 4).</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#5eeaff"></i>ActionRating, 10-digit accuracy</span><span><i style="background:repeating-linear-gradient(90deg,#5eeaff 0 4px,transparent 4px 7px);height:3px;border-radius:0"></i>ActionRating, ISE</span><span><i style="background:#6f86a8"></i>Baseline, 10-digit accuracy</span></div>
+          <svg viewBox="0 0 680 280" role="img" aria-label="Slope chart. Moving from controlled to degraded answers, ActionRating 10-digit accuracy falls from 67.0 to 48.2 percent, its ISE from 73.7 to 56.2, and baseline accuracy from 50.8 to 49.2. Beside it: where the agent asks is unchanged, the mandatory and opportunistic split and the ISE ranking across thresholds are preserved.">
+            <g class="s-line" stroke-width="1">
+              <line x1="50" y1="230" x2="410" y2="230" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="50" y1="185" x2="410" y2="185" stroke-dasharray="2 5"/>
+              <line x1="50" y1="140" x2="410" y2="140" stroke-dasharray="2 5"/>
+              <line x1="50" y1="95" x2="410" y2="95" stroke-dasharray="2 5"/>
+              <line x1="50" y1="50" x2="410" y2="50" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="40" y="234" font-size="10.5" text-anchor="end">40</text>
+            <text class="t-faint" x="40" y="189" font-size="10.5" text-anchor="end">50</text>
+            <text class="t-faint" x="40" y="144" font-size="10.5" text-anchor="end">60</text>
+            <text class="t-faint" x="40" y="99" font-size="10.5" text-anchor="end">70</text>
+            <text class="t-faint" x="40" y="54" font-size="10.5" text-anchor="end">80%</text>
+            <!-- scale: y = 230 - (v - 40) * 4.5 ; x controlled 120, degraded 330 -->
+            <line x1="120" y1="40" x2="120" y2="230" stroke="rgba(234,162,108,0.35)"/>
+            <line x1="330" y1="40" x2="330" y2="230" stroke="rgba(140,190,255,0.25)"/>
+            <line x1="120" y1="78.4" x2="330" y2="157.1" class="s-cyan" stroke-width="2.2" stroke-dasharray="6 5"/>
+            <line x1="120" y1="108.5" x2="330" y2="193.1" class="s-cyan" stroke-width="3"/>
+            <line x1="120" y1="181.4" x2="330" y2="188.6" stroke="#6f86a8" stroke-width="2.5"/>
+            <circle class="mark f-cyan" cx="120" cy="78.4" r="5"><title>ActionRating ISE, controlled answers: 73.7%</title></circle>
+            <circle class="mark f-cyan" cx="330" cy="157.1" r="5"><title>ActionRating ISE, degraded answers: 56.2%</title></circle>
+            <circle class="mark f-cyan" cx="120" cy="108.5" r="5.5"><title>ActionRating 10-digit accuracy, controlled answers: 67.0%</title></circle>
+            <circle class="mark f-cyan" cx="330" cy="193.1" r="5.5"><title>ActionRating 10-digit accuracy, degraded answers: 48.2%</title></circle>
+            <circle class="mark f-base" cx="120" cy="181.4" r="5"><title>Baseline 10-digit accuracy, controlled answers: 50.8%</title></circle>
+            <circle class="mark f-base" cx="330" cy="188.6" r="5"><title>Baseline 10-digit accuracy, degraded answers: 49.2%</title></circle>
+            <text class="t-cyan" x="108" y="82" font-size="11.5" text-anchor="end">73.7</text>
+            <text class="t-cyan" x="108" y="112.5" font-size="12" font-weight="700" text-anchor="end">67.0</text>
+            <text class="t-muted" x="108" y="185.4" font-size="11.5" text-anchor="end">50.8</text>
+            <text class="t-cyan" x="342" y="161" font-size="11.5">56.2</text>
+            <text class="t-muted" x="342" y="184" font-size="11.5">49.2</text>
+            <text class="t-cyan" x="342" y="203" font-size="12" font-weight="700">48.2</text>
+            <text class="t-rose" x="170" y="174" font-size="12" font-weight="700">&#8722;18.8 pts</text>
+            <text class="t-copper" x="120" y="252" font-size="12" font-weight="700" text-anchor="middle">Controlled answers</text>
+            <text class="t-faint" x="120" y="268" font-size="10.5" text-anchor="middle">knowledgeable product owner</text>
+            <text class="t-ink" x="330" y="252" font-size="12" font-weight="700" text-anchor="middle">Degraded answers</text>
+            <text class="t-faint" x="330" y="268" font-size="10.5" text-anchor="middle">from the description alone</text>
+            <!-- where card -->
+            <rect class="f-card-cyan" x="440" y="10" width="240" height="132" rx="14"/>
+            <text class="t-cyan" x="456" y="34" font-size="11" font-weight="700" letter-spacing="1.4">WHERE IT ASKS</text>
+            <text class="t-ink" x="456" y="58" font-size="12">Mandatory / opportunistic split</text>
+            <text class="t-cyan" x="456" y="76" font-size="12" font-weight="700">preserved &#10003;</text>
+            <text class="t-ink" x="456" y="100" font-size="12">ISE ranking across &#964;</text>
+            <text class="t-cyan" x="456" y="118" font-size="12" font-weight="700">preserved &#10003;</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="628" y="84" width="40" height="45"/></g>
+            <rect class="f-card-rose" x="440" y="154" width="240" height="96" rx="14"/>
+            <text class="t-rose" x="456" y="178" font-size="11" font-weight="700" letter-spacing="1.4">WHAT COMES BACK</text>
+            <text class="t-ink" x="456" y="202" font-size="12">Decides whether the question</text>
+            <text class="t-ink" x="456" y="220" font-size="12">turns into a correct code</text>
+            <text class="t-faint" x="456" y="238" font-size="11">accuracy gain nearly erased</text>
+          </svg>
+          <figcaption><b>Figure 4</b>Separating where from what. Degrading the answer channel removes nearly all of ActionRating&rsquo;s 10-digit gain while the baseline barely moves, yet the places where the agent asks keep the same structure. The +16.2 points under controlled answers are an upper bound on what better localization could unlock, not a deployment estimate.</figcaption>
+        </figure>
 
         <p>Does the controlled channel leak answers? An audit of all 2,875 question and answer pairs found that 80% of answers are plain product attributes, and only 23 pairs (0.8%) directly affirm or deny a classification criterion. Those 23 produce lower ISE than plain attribute answers (62.5% versus 76.2%). So I read the +16.2 points as an upper bound on what better localization could unlock, not a deployment estimate. <strong>Where to ask and what help comes back are separable problems</strong>, and this paper isolates the first.</p>
 

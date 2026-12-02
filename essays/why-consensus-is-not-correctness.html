@@ -13,8 +13,52 @@
   <link rel="stylesheet" href="../css/essay-theme.css">
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
 </head>
 <body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
 
   <nav class="nav" id="nav">
     <div class="nav-inner">
@@ -41,6 +85,80 @@
       </header>
 
       <div class="essay-body">
+
+        <section class="glance" aria-label="At a glance">
+          <span class="glance-label">At a glance</span>
+          <p class="glance-headline">Three agents can agree and still be wrong. A calibrated prediction set, not the vote, decides <em>when it is safe to act</em>.</p>
+          <svg viewBox="0 0 680 212" role="img" aria-label="Three agents disagree at round 0, debate, and by round 3 unanimously pick the wrong answer C. A conformal gate keeps every option that clears a calibrated threshold, here B and C, so instead of acting the system escalates to a human reviewer with those two candidates.">
+            <defs>
+              <marker id="g-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+              <marker id="g-ahl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="rgba(140,190,255,0.5)"/></marker>
+            </defs>
+            <!-- debate rounds -->
+            <rect class="f-card" x="0" y="0" width="290" height="62" rx="12"/>
+            <text class="t-muted" x="14" y="25" font-size="11">round 0</text>
+            <text class="t-mono" x="96" y="26" font-size="15" fill="#22b5d1">A</text>
+            <text class="t-mono" x="126" y="26" font-size="15" fill="#9187d6">C</text>
+            <text class="t-mono" x="156" y="26" font-size="15" fill="#8fa3c2">B</text>
+            <text class="t-faint" x="200" y="25" font-size="11">disagree</text>
+            <text class="t-muted" x="14" y="49" font-size="11">round 3</text>
+            <text class="t-rose t-mono" x="96" y="50" font-size="15">C</text>
+            <text class="t-rose t-mono" x="126" y="50" font-size="15">C</text>
+            <text class="t-rose t-mono" x="156" y="50" font-size="15">C</text>
+            <text class="t-rose" x="200" y="49" font-size="11" font-weight="700">unanimous &#10007;</text>
+            <!-- three agents -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="20" y="92" width="58" height="65"/></g>
+            <g class="bob bob-2" style="color:#9187d6"><use href="#pip" x="115" y="92" width="58" height="65"/></g>
+            <g class="bob bob-3" style="color:#8fa3c2"><use href="#pip" x="210" y="92" width="58" height="65"/></g>
+            <circle class="f-card-rose" cx="74" cy="84" r="10"/><text class="t-rose t-mono" x="74" y="88.5" font-size="12" text-anchor="middle">C</text>
+            <circle class="f-card-rose" cx="169" cy="84" r="10"/><text class="t-rose t-mono" x="169" y="88.5" font-size="12" text-anchor="middle">C</text>
+            <circle class="f-card-rose" cx="264" cy="84" r="10"/><text class="t-rose t-mono" x="264" y="88.5" font-size="12" text-anchor="middle">C</text>
+            <text class="t-faint" x="49" y="176" font-size="10.5" text-anchor="middle">Haiku 4.5</text>
+            <text class="t-faint" x="144" y="176" font-size="10.5" text-anchor="middle">DeepSeek-R1</text>
+            <text class="t-faint" x="239" y="176" font-size="10.5" text-anchor="middle">Qwen-3 32B</text>
+            <text class="t-rose" x="145" y="204" font-size="11.5" text-anchor="middle">confident, unanimous, and wrong</text>
+            <!-- into the gate -->
+            <path class="s-line flow" d="M298 120 H336" stroke-width="2"/>
+            <path d="M336 114 l9 6 l-9 6" class="s-line" stroke-width="2"/>
+            <!-- conformal gate -->
+            <rect class="f-card-cyan" x="350" y="10" width="140" height="180" rx="14"/>
+            <text class="t-cyan" x="420" y="33" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">CONFORMAL GATE</text>
+            <text class="t-faint" x="420" y="50" font-size="10" text-anchor="middle">pooled probabilities</text>
+            <rect class="f-base" x="372" y="130" width="18" height="8" rx="2"/>
+            <rect class="f-cyan" x="398" y="86" width="18" height="52" rx="2"/>
+            <rect class="f-cyan" x="424" y="66" width="18" height="72" rx="2"/>
+            <rect class="f-base" x="450" y="132" width="18" height="6" rx="2"/>
+            <line x1="364" y1="104" x2="476" y2="104" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <line x1="364" y1="138" x2="476" y2="138" class="s-line"/>
+            <text class="t-faint t-mono" x="381" y="153" font-size="10.5" text-anchor="middle">A</text>
+            <text class="t-cyan t-mono" x="407" y="153" font-size="10.5" text-anchor="middle">B</text>
+            <text class="t-cyan t-mono" x="433" y="153" font-size="10.5" text-anchor="middle">C</text>
+            <text class="t-faint t-mono" x="459" y="153" font-size="10.5" text-anchor="middle">D</text>
+            <text class="t-ink t-mono" x="420" y="177" font-size="13" text-anchor="middle">set {B, C}</text>
+            <!-- fork -->
+            <path d="M492 100 C 510 100, 508 46, 524 46" class="s-line" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#g-ahl)"/>
+            <path d="M492 100 C 510 100, 508 140, 524 140" class="s-copper flow" stroke-width="2" marker-end="url(#g-ah)"/>
+            <!-- act -->
+            <rect class="f-card" x="530" y="12" width="150" height="66" rx="12"/>
+            <text class="t-cyan" x="546" y="36" font-size="10.5" font-weight="700" letter-spacing="1.2">1 OPTION</text>
+            <text class="t-muted" x="546" y="57" font-size="12.5">act on it</text>
+            <g class="bob" style="color:#22b5d1" opacity="0.75"><use href="#pip-happy" x="630" y="24" width="38" height="43"/></g>
+            <!-- escalate -->
+            <rect class="f-card-copper" x="530" y="98" width="150" height="92" rx="12"/>
+            <text class="t-copper" x="546" y="121" font-size="10.5" font-weight="700" letter-spacing="1.2">2+ OPTIONS</text>
+            <text class="t-ink" x="546" y="143" font-size="12">escalate with</text>
+            <text class="t-ink t-mono" x="546" y="163" font-size="12.5">{B, C}</text>
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="628" y="124" width="44" height="50"/></g>
+            <text class="t-faint" x="605" y="204" font-size="10.5" text-anchor="middle">a person decides</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat stat--rose"><span class="stat-num">23.9%</span><span class="stat-txt">of initially disputed MMLU-Pro questions end in unanimous wrong consensus</span></div>
+            <div class="stat"><span class="stat-num">81.9%</span><span class="stat-txt">of final-round wrong-consensus cases get a non-singleton set (480 of 586)</span></div>
+            <div class="stat stat--warm"><span class="stat-num">+22.1<small> pts</small></span><span class="stat-txt">Law accuracy before the final round: 90.0% conformal vs. 67.9% consensus</span></div>
+            <div class="stat"><span class="stat-num">2<small> of 4,158</small></span><span class="stat-txt">test questions become a new wrong singleton at &alpha;=0.05</span></div>
+          </div>
+        </section>
+
         <p>Multi-agent debate improves LLM reasoning. After several rounds of deliberation, agents update their beliefs, challenge each other's reasoning, and often converge on a shared answer. This convergence feels reassuring: if three different models agree, the answer must be right.</p>
 
         <p>Except when it isn't. <strong>Agreement among agents may be informative, but it is not sufficient evidence for safe automated action.</strong> When models converge on a wrong answer through social reinforcement, consensus-based stopping commits that error to an automated action with no recourse. In our <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener">EMNLP 2026 paper</a>, we found on MMLU-Pro that <strong>23.9% of initially disputed cases end in unanimous wrong agreement</strong>. The agents disagree at the start, debate, converge, and agree on an incorrect answer with high apparent confidence.</p>
@@ -69,7 +187,73 @@
 
         <p>In a typical debate protocol, each agent sees a summary of the previous round and answers again. That is the point of debate: an agent that missed a step can pick it up from a peer. But the same channel carries pressure. LLMs are known to conform to externally expressed opinions, and when two agents lean toward option C with confident reasoning, the third has every reason to move toward C, whether or not C is right. The process looks more like opinion dynamics than proof checking: beliefs get averaged, a cluster forms, and once it includes everyone, the debate stops. From the outside, "three models verified the reasoning" and "two models persuaded the third for the wrong reasons" look identical.</p>
 
-        <p>On the MMLU-Pro test split, agents disagree at round 0 on 1,963 questions. Of these, 469 end in unanimous wrong consensus, and the share grows with every round: 14.2% by round 1, 21.1% by round 2, 23.9% by round 3. More rounds do not just fail to fix these errors; they produce more of them. Law (34.8%) and Psychology (33.3%) are most susceptible, Math (12.1%) the most resilient. Counting cases that were already wrong and unanimous at round 0, 586 of 4,158 test questions (14.1%) end in wrong consensus.</p>
+        <p>On the MMLU-Pro test split, agents disagree at round 0 on 1,963 questions. Of these, 469 end in unanimous wrong consensus, and the share grows with every round: 14.2% by round 1, 21.1% by round 2, 23.9% by round 3 (Figure 1). More rounds do not just fail to fix these errors; they produce more of them. Law (34.8%) and Psychology (33.3%) are most susceptible, Math (12.1%) the most resilient. Counting cases that were already wrong and unanimous at round 0, 586 of 4,158 test questions (14.1%) end in wrong consensus.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 280" role="img" aria-label="Left: among the 1,963 MMLU-Pro test questions where agents disagree at round 0, the share ending in unanimous wrong consensus grows from 14.2 percent by round 1 to 21.1 percent by round 2 and 23.9 percent by round 3. Right: by domain, Law 34.8 percent and Psychology 33.3 percent are most susceptible, Math 12.1 percent the most resilient, against 23.9 percent overall.">
+            <!-- left panel: by round. scale 0..40 maps 240..60 (4.5 px per point) -->
+            <text class="t-muted" x="0" y="16" font-size="11" font-weight="700" letter-spacing="1.2">WRONG CONSENSUS BY ROUND</text>
+            <text class="t-faint" x="0" y="34" font-size="11">share of the 1,963 questions disputed at round 0</text>
+            <g stroke-width="1">
+              <line x1="44" y1="240" x2="320" y2="240" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="44" y1="195" x2="320" y2="195" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="44" y1="150" x2="320" y2="150" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="44" y1="105" x2="320" y2="105" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="44" y1="60" x2="320" y2="60" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="36" y="244" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="36" y="199" font-size="10.5" text-anchor="end">10</text>
+            <text class="t-faint" x="36" y="154" font-size="10.5" text-anchor="end">20</text>
+            <text class="t-faint" x="36" y="109" font-size="10.5" text-anchor="end">30</text>
+            <text class="t-faint" x="36" y="64" font-size="10.5" text-anchor="end">40%</text>
+            <!-- round 0: three agents, still apart -->
+            <g style="color:#22b5d1"><use href="#pip-unsure" x="58" y="192" width="22" height="25"/></g>
+            <g style="color:#9187d6"><use href="#pip-unsure" x="80" y="212" width="22" height="25"/></g>
+            <g style="color:#8fa3c2"><use href="#pip-unsure" x="102" y="192" width="22" height="25"/></g>
+            <text class="t-faint" x="91" y="182" font-size="10.5" text-anchor="middle">disputed</text>
+            <text class="t-muted" x="91" y="258" font-size="11.5" text-anchor="middle">round 0</text>
+            <!-- rounds 1-3 -->
+            <path class="mark f-base" d="M127 240 V180.1 a4 4 0 0 1 4 -4 H169 a4 4 0 0 1 4 4 V240 z"><title>Round 1: 14.2% in wrong consensus</title></path>
+            <path class="mark f-base" d="M197 240 V149.05 a4 4 0 0 1 4 -4 H239 a4 4 0 0 1 4 4 V240 z"><title>Round 2: 21.1% in wrong consensus</title></path>
+            <path class="mark f-rose" d="M267 240 V136.45 a4 4 0 0 1 4 -4 H309 a4 4 0 0 1 4 4 V240 z"><title>Round 3: 23.9% in wrong consensus (469 of 1,963)</title></path>
+            <text class="t-muted" x="150" y="168" font-size="11.5" text-anchor="middle">14.2</text>
+            <text class="t-muted" x="220" y="137" font-size="11.5" text-anchor="middle">21.1</text>
+            <text class="t-rose" x="290" y="124" font-size="12.5" font-weight="700" text-anchor="middle">23.9</text>
+            <text class="t-muted" x="150" y="258" font-size="11.5" text-anchor="middle">round 1</text>
+            <text class="t-muted" x="220" y="258" font-size="11.5" text-anchor="middle">round 2</text>
+            <text class="t-ink" x="290" y="258" font-size="11.5" text-anchor="middle">round 3</text>
+            <text class="t-faint" x="290" y="274" font-size="10.5" text-anchor="middle">469 questions</text>
+
+            <!-- right panel: by domain. scale 0..40 maps 470..650 (4.5 px per point) -->
+            <text class="t-muted" x="372" y="16" font-size="11" font-weight="700" letter-spacing="1.2">BY DOMAIN</text>
+            <text class="t-faint" x="372" y="34" font-size="11">same share, most and least susceptible</text>
+            <g stroke-width="1">
+              <line x1="470" y1="62" x2="470" y2="232" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="515" y1="62" x2="515" y2="232" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="560" y1="62" x2="560" y2="232" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="605" y1="62" x2="605" y2="232" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="650" y1="62" x2="650" y2="232" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="470" y="250" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="515" y="250" font-size="10.5" text-anchor="middle">10</text>
+            <text class="t-faint" x="560" y="250" font-size="10.5" text-anchor="middle">20</text>
+            <text class="t-faint" x="605" y="250" font-size="10.5" text-anchor="middle">30</text>
+            <text class="t-faint" x="650" y="250" font-size="10.5" text-anchor="middle">40%</text>
+            <text class="t-ink" x="460" y="88" font-size="12" text-anchor="end">Law</text>
+            <text class="t-ink" x="460" y="128" font-size="12" text-anchor="end">Psychology</text>
+            <text class="t-muted" x="460" y="168" font-size="12" text-anchor="end">All 8 domains</text>
+            <text class="t-ink" x="460" y="208" font-size="12" text-anchor="end">Math</text>
+            <path class="mark f-rose" d="M470 73 H622.6 a4 4 0 0 1 4 4 V91 a4 4 0 0 1 -4 4 H470 z"><title>Law: 34.8% wrong consensus</title></path>
+            <path class="mark f-rose" d="M470 113 H615.85 a4 4 0 0 1 4 4 V131 a4 4 0 0 1 -4 4 H470 z" opacity="0.85"><title>Psychology: 33.3% wrong consensus</title></path>
+            <path class="mark f-base" d="M470 153 H573.55 a4 4 0 0 1 4 4 V171 a4 4 0 0 1 -4 4 H470 z"><title>All eight MMLU-Pro domains: 23.9% wrong consensus</title></path>
+            <path class="mark f-cyan" d="M470 193 H520.45 a4 4 0 0 1 4 4 V211 a4 4 0 0 1 -4 4 H470 z"><title>Math: 12.1% wrong consensus</title></path>
+            <text class="t-rose" x="633" y="88" font-size="11.5" font-weight="700">34.8</text>
+            <text class="t-rose" x="626" y="128" font-size="11.5" font-weight="700">33.3</text>
+            <text class="t-muted" x="584" y="168" font-size="11.5">23.9</text>
+            <text class="t-cyan" x="531" y="208" font-size="11.5" font-weight="700">12.1</text>
+          </svg>
+          <figcaption><b>Figure 1</b>More debate, more wrong agreement (MMLU-Pro test split, three heterogeneous agents). Of the 1,963 questions where the agents start out disagreeing, 469 end in unanimous wrong consensus, and the share climbs every round. Law and Psychology are most susceptible, Math the most resilient.</figcaption>
+        </figure>
 
         <p>Consensus stopping is fast (on average it stops at round 1.36–1.81) and commits on nearly everything, but the accuracy of its early commitments ranges from 67.9% to 94.9%. In Engineering, 17.4% of the cases where agents "confidently" agreed before the final round are wrong, and nothing flags them.</p>
 
@@ -85,20 +269,105 @@
 
         <h2>Conformal Social Choice: The Framework</h2>
 
-        <p>We introduce <strong>Conformal Social Choice</strong>, a post-hoc decision layer that converts debate outputs into calibrated <em>act-versus-escalate</em> decisions, with no retraining and no access to model internals. The framework has four stages:</p>
+        <p>We introduce <strong>Conformal Social Choice</strong>, a post-hoc decision layer that converts debate outputs into calibrated <em>act-versus-escalate</em> decisions, with no retraining and no access to model internals. The framework has four stages (Figure 2):</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-flow">
-            <div class="diagram-node diagram-node--muted">Debate<br>(T rounds)</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--secondary">Linear Opinion<br>Pool</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--primary">Split Conformal<br>Calibration</div>
-            <div class="diagram-arrow">&rarr;</div>
-            <div class="diagram-node diagram-node--success">Act or<br>Escalate</div>
-          </div>
-          <p class="essay-diagram-caption">The four-stage Conformal Social Choice pipeline</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 350" role="img" aria-label="Top: the four stages of Conformal Social Choice: debate with stated probabilities, a linear opinion pool, split conformal calibration that sets a threshold, and the act, escalate or flag decision. Bottom: three illustrative cases. One option clears the threshold, so the system acts. Two options clear it, so a person reviews them. No option clears it, so the case is flagged as an anomaly.">
+            <defs>
+              <marker id="f2-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+            </defs>
+            <!-- pipeline -->
+            <rect class="f-card" x="0" y="0" width="150" height="70" rx="14"/>
+            <text class="t-ink" x="75" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 DEBATE</text>
+            <text class="t-muted" x="75" y="43" font-size="11" text-anchor="middle">3 agents, T = 4 rounds</text>
+            <text class="t-muted" x="75" y="58" font-size="11" text-anchor="middle">stated probabilities</text>
+            <rect class="f-card" x="176" y="0" width="150" height="70" rx="14"/>
+            <text class="t-ink" x="251" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 POOL</text>
+            <text class="t-muted" x="251" y="43" font-size="11" text-anchor="middle">linear opinion pool</text>
+            <text class="t-muted" x="251" y="58" font-size="11" text-anchor="middle">keeps every option</text>
+            <rect class="f-card-cyan" x="352" y="0" width="150" height="70" rx="14"/>
+            <text class="t-cyan" x="427" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 CALIBRATE</text>
+            <text class="t-muted" x="427" y="43" font-size="11" text-anchor="middle">split conformal on</text>
+            <text class="t-muted" x="427" y="58" font-size="11" text-anchor="middle">held-out questions</text>
+            <rect class="f-card-cyan" x="528" y="0" width="150" height="70" rx="14"/>
+            <text class="t-cyan" x="603" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 DECIDE</text>
+            <text class="t-muted" x="603" y="43" font-size="11" text-anchor="middle">size of the set</text>
+            <text class="t-muted" x="603" y="58" font-size="11" text-anchor="middle">picks the action</text>
+            <path d="M152 35 H172" class="s-cyan flow" stroke-width="2" marker-end="url(#f2-ah)"/>
+            <path d="M328 35 H348" class="s-cyan flow" stroke-width="2" marker-end="url(#f2-ah)"/>
+            <path d="M504 35 H524" class="s-cyan flow" stroke-width="2" marker-end="url(#f2-ah)"/>
+            <!-- bracket from stage 4 to the three cases -->
+            <path d="M105 98 V86 H603 V72 M340 86 V98 M575 86 V98" class="s-line" stroke-width="1.4"/>
+
+            <!-- case 1: singleton -->
+            <g transform="translate(0 0)">
+              <rect class="f-card-cyan" x="0" y="100" width="210" height="240" rx="14"/>
+              <text class="t-cyan" x="16" y="124" font-size="10.5" font-weight="700" letter-spacing="1.2">ONE OPTION CLEARS</text>
+              <rect class="f-base" x="20" y="220" width="22" height="10" rx="2"/>
+              <rect class="f-cyan" x="52" y="140" width="22" height="90" rx="2"/>
+              <rect class="f-base" x="84" y="216" width="22" height="14" rx="2"/>
+              <rect class="f-base" x="116" y="224" width="22" height="6" rx="2"/>
+              <rect class="f-base" x="148" y="226" width="22" height="4" rx="2"/>
+              <line x1="14" y1="230" x2="196" y2="230" class="s-line"/>
+              <line x1="14" y1="196" x2="196" y2="196" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text class="t-copper" x="196" y="190" font-size="10" text-anchor="end">threshold</text>
+              <text class="t-faint t-mono" x="31" y="246" font-size="10.5" text-anchor="middle">A</text>
+              <text class="t-cyan t-mono" x="63" y="246" font-size="10.5" text-anchor="middle">B</text>
+              <text class="t-faint t-mono" x="95" y="246" font-size="10.5" text-anchor="middle">C</text>
+              <text class="t-faint t-mono" x="127" y="246" font-size="10.5" text-anchor="middle">D</text>
+              <text class="t-faint t-mono" x="159" y="246" font-size="10.5" text-anchor="middle">E</text>
+              <text class="t-ink t-mono" x="16" y="274" font-size="13">set {B}</text>
+              <text class="t-cyan" x="16" y="302" font-size="12.5" font-weight="700">Act automatically</text>
+              <text class="t-muted" x="16" y="322" font-size="11">the system commits to B</text>
+              <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="158" y="258" width="40" height="45"/></g>
+            </g>
+            <!-- case 2: larger set -->
+            <g transform="translate(235 0)">
+              <rect class="f-card-copper" x="0" y="100" width="210" height="240" rx="14"/>
+              <text class="t-copper" x="16" y="124" font-size="10.5" font-weight="700" letter-spacing="1.2">TWO OR MORE CLEAR</text>
+              <rect class="f-base" x="20" y="222" width="22" height="8" rx="2"/>
+              <rect class="f-cyan" x="52" y="180" width="22" height="50" rx="2"/>
+              <rect class="f-cyan" x="84" y="174" width="22" height="56" rx="2"/>
+              <rect class="f-base" x="116" y="218" width="22" height="12" rx="2"/>
+              <rect class="f-base" x="148" y="224" width="22" height="6" rx="2"/>
+              <line x1="14" y1="230" x2="196" y2="230" class="s-line"/>
+              <line x1="14" y1="196" x2="196" y2="196" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text class="t-copper" x="196" y="190" font-size="10" text-anchor="end">threshold</text>
+              <text class="t-faint t-mono" x="31" y="246" font-size="10.5" text-anchor="middle">A</text>
+              <text class="t-cyan t-mono" x="63" y="246" font-size="10.5" text-anchor="middle">B</text>
+              <text class="t-cyan t-mono" x="95" y="246" font-size="10.5" text-anchor="middle">C</text>
+              <text class="t-faint t-mono" x="127" y="246" font-size="10.5" text-anchor="middle">D</text>
+              <text class="t-faint t-mono" x="159" y="246" font-size="10.5" text-anchor="middle">E</text>
+              <text class="t-ink t-mono" x="16" y="274" font-size="13">set {B, C}</text>
+              <text class="t-copper" x="16" y="302" font-size="12.5" font-weight="700">Escalate to a person</text>
+              <text class="t-muted" x="16" y="322" font-size="11">who chooses between B and C</text>
+              <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="162" y="246" width="40" height="45"/></g>
+            </g>
+            <!-- case 3: empty set -->
+            <g transform="translate(470 0)">
+              <rect class="f-card-rose" x="0" y="100" width="210" height="240" rx="14"/>
+              <text class="t-rose" x="16" y="124" font-size="10.5" font-weight="700" letter-spacing="1.2">NOTHING CLEARS</text>
+              <rect class="f-base" x="20" y="208" width="22" height="22" rx="2"/>
+              <rect class="f-base" x="52" y="204" width="22" height="26" rx="2"/>
+              <rect class="f-base" x="84" y="212" width="22" height="18" rx="2"/>
+              <rect class="f-base" x="116" y="210" width="22" height="20" rx="2"/>
+              <rect class="f-base" x="148" y="216" width="22" height="14" rx="2"/>
+              <line x1="14" y1="230" x2="196" y2="230" class="s-line"/>
+              <line x1="14" y1="196" x2="196" y2="196" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text class="t-copper" x="196" y="190" font-size="10" text-anchor="end">threshold</text>
+              <text class="t-faint t-mono" x="31" y="246" font-size="10.5" text-anchor="middle">A</text>
+              <text class="t-faint t-mono" x="63" y="246" font-size="10.5" text-anchor="middle">B</text>
+              <text class="t-faint t-mono" x="95" y="246" font-size="10.5" text-anchor="middle">C</text>
+              <text class="t-faint t-mono" x="127" y="246" font-size="10.5" text-anchor="middle">D</text>
+              <text class="t-faint t-mono" x="159" y="246" font-size="10.5" text-anchor="middle">E</text>
+              <text class="t-ink t-mono" x="16" y="274" font-size="13">set { }</text>
+              <text class="t-rose" x="16" y="302" font-size="12.5" font-weight="700">Flag an anomaly</text>
+              <text class="t-muted" x="16" y="322" font-size="11">no option is plausible enough</text>
+              <g class="bob bob-3" style="color:#f2a3a3"><use href="#pip-unsure" x="158" y="258" width="40" height="45"/></g>
+            </g>
+          </svg>
+          <figcaption><b>Figure 2</b>Conformal Social Choice as a post-hoc decision layer. Top: the four stages. Bottom: the hierarchical action policy. Bars are the pooled social probability of each answer option; the dashed line is the threshold fixed on the calibration set, and every option above it joins the prediction set. Distributions are illustrative.</figcaption>
+        </figure>
 
         <p><strong>Stage 1: Verbalized probability elicitation.</strong> Heterogeneous agents (in our main experiments: Claude Haiku 4.5, DeepSeek-R1 and Qwen-3 32B) debate for T=4 rounds. Rather than extracting token-level log-probabilities, which many proprietary APIs do not expose, each agent states explicit probabilities for every answer option. This is fully black-box, and it parses reliably: only 0.77% of agent responses fell back to a uniform distribution.</p>
 
@@ -142,17 +411,70 @@
 
         <h2>What the Numbers Show</h2>
 
-        <p>At &alpha;=0.05, fixed-round coverage ranges from 93.0% to 97.6% across the eight MMLU-Pro domains, LogiQA, GPQA and all rounds; at &alpha;=0.10, from 87.6% to 93.2%. Over 20 repeated MMLU-Pro splits, mean coverage stays within 1.3 points of target. Set size adapts to difficulty without per-domain tuning: at round 3, Math averages 1.01 options per set and Law 6.91 out of 10. On safety, at &alpha;=0.05:</p>
+        <p>At &alpha;=0.05, fixed-round coverage ranges from 93.0% to 97.6% across the eight MMLU-Pro domains, LogiQA, GPQA and all rounds; at &alpha;=0.10, from 87.6% to 93.2%. Over 20 repeated MMLU-Pro splits, mean coverage stays within 1.3 points of target. Set size adapts to difficulty without per-domain tuning: at round 3, Math averages 1.01 options per set and Law 6.91 out of 10. On safety, at &alpha;=0.05, 81.9% of final-round wrong-consensus cases (480 of 586) get non-singleton sets, conformal singletons reach 90.0&ndash;96.8% accuracy before the final round, up to 22.1 percentage points above consensus stopping (Law: 90.0% vs. 67.9%), and only 2 of 4,158 test questions become a new wrong singleton (about 240:1). Figure 3 puts the safety numbers side by side.</p>
 
-        <div class="essay-diagram">
-          <div class="diagram-stack">
-            <div class="diagram-stack-layer diagram-node--primary" style="padding:14px;">81.9% of final-round wrong-consensus cases (480 of 586) have non-singleton sets</div>
-            <div class="diagram-stack-layer diagram-node--secondary" style="padding:12px;">Only 2 of 4,158 test questions become a new wrong singleton (about 240:1)</div>
-            <div class="diagram-stack-layer diagram-node--success" style="padding:12px;">Conformal singletons achieve 90.0–96.8% accuracy before the final round</div>
-            <div class="diagram-stack-layer diagram-node--warn" style="padding:12px;">Up to 22.1 percentage points above consensus stopping (Law: 90.0% vs. 67.9%)</div>
-          </div>
-          <p class="essay-diagram-caption">Results on MMLU-Pro (8 domains, 3 heterogeneous agents)</p>
-        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 680 330" role="img" aria-label="Left: share of wrong-consensus cases that receive a non-singleton prediction set and are escalated: MMLU-Pro 81.9 percent (480 of 586), LogiQA 90.8, GPQA 87.3, a second agent ensemble 77.4, and MMLU-Pro Math only 11.4. Right: on Law, conformal singletons resolved before the final round are 90.0 percent accurate against 67.9 percent for consensus stopping, a gap of 22.1 points. Bottom: only 2 of 4,158 test questions become a new wrong singleton.">
+            <!-- left panel: interception. scale 0..100 maps 138..358 (2.2 px per point) -->
+            <text class="t-muted" x="0" y="16" font-size="11" font-weight="700" letter-spacing="1.2">WRONG CONSENSUS SENT TO A PERSON</text>
+            <text class="t-faint" x="0" y="34" font-size="11">share of wrong-consensus cases with a non-singleton set</text>
+            <g stroke-width="1">
+              <line x1="138" y1="58" x2="138" y2="230" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="193" y1="58" x2="193" y2="230" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="248" y1="58" x2="248" y2="230" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="303" y1="58" x2="303" y2="230" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="358" y1="58" x2="358" y2="230" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="138" y="246" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="193" y="246" font-size="10.5" text-anchor="middle">25</text>
+            <text class="t-faint" x="248" y="246" font-size="10.5" text-anchor="middle">50</text>
+            <text class="t-faint" x="303" y="246" font-size="10.5" text-anchor="middle">75</text>
+            <text class="t-faint" x="358" y="246" font-size="10.5" text-anchor="middle">100%</text>
+            <text class="t-ink" x="128" y="78" font-size="12" text-anchor="end" font-weight="700">MMLU-Pro</text>
+            <text class="t-muted" x="128" y="112" font-size="12" text-anchor="end">LogiQA</text>
+            <text class="t-muted" x="128" y="146" font-size="12" text-anchor="end">GPQA</text>
+            <text class="t-muted" x="128" y="180" font-size="12" text-anchor="end">Second ensemble</text>
+            <text class="t-muted" x="128" y="214" font-size="12" text-anchor="end">MMLU-Pro Math</text>
+            <path class="mark f-cyan" d="M138 64 H314.18 a4 4 0 0 1 4 4 V80 a4 4 0 0 1 -4 4 H138 z"><title>MMLU-Pro, eight domains: 81.9% (480 of 586) get a non-singleton set</title></path>
+            <path class="mark f-base" d="M138 98 H333.76 a4 4 0 0 1 4 4 V114 a4 4 0 0 1 -4 4 H138 z"><title>LogiQA: 90.8% final-round interception</title></path>
+            <path class="mark f-base" d="M138 132 H326.06 a4 4 0 0 1 4 4 V148 a4 4 0 0 1 -4 4 H138 z"><title>GPQA: 87.3% final-round interception</title></path>
+            <path class="mark f-base" d="M138 166 H304.28 a4 4 0 0 1 4 4 V182 a4 4 0 0 1 -4 4 H138 z"><title>Second ensemble (Claude Haiku 4.5, Amazon Nova Pro, DeepSeek-R1), five MMLU-Pro domains: 77.4% interception</title></path>
+            <path class="mark f-rose" d="M138 200 H159.08 a4 4 0 0 1 4 4 V216 a4 4 0 0 1 -4 4 H138 z"><title>MMLU-Pro Math: only 11.4% of wrong-consensus cases flagged</title></path>
+            <text class="t-ink" x="324" y="78" font-size="11.5" font-weight="700">81.9</text>
+            <text class="t-muted" x="344" y="112" font-size="11.5">90.8</text>
+            <text class="t-muted" x="336" y="146" font-size="11.5">87.3</text>
+            <text class="t-muted" x="314" y="180" font-size="11.5">77.4</text>
+            <text class="t-rose" x="169" y="214" font-size="11.5" font-weight="700">11.4</text>
+            <text class="t-faint" x="200" y="214" font-size="10.5">too confident to doubt</text>
+
+            <!-- right panel: Law accuracy. scale 0..100 maps 228..68 (1.6 px per point) -->
+            <text class="t-muted" x="440" y="16" font-size="11" font-weight="700" letter-spacing="1.2">LAW, EARLY COMMITMENTS</text>
+            <text class="t-faint" x="440" y="34" font-size="11">accuracy before the final round</text>
+            <g stroke-width="1">
+              <line x1="470" y1="228" x2="676" y2="228" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="470" y1="148" x2="676" y2="148" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="470" y1="68" x2="676" y2="68" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="462" y="232" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="462" y="152" font-size="10.5" text-anchor="end">50</text>
+            <text class="t-faint" x="462" y="72" font-size="10.5" text-anchor="end">100%</text>
+            <path class="mark f-base" d="M500 228 V123.36 a4 4 0 0 1 4 -4 H552 a4 4 0 0 1 4 4 V228 z"><title>Law, consensus stopping: 67.9% accurate before the final round</title></path>
+            <path class="mark f-cyan" d="M590 228 V88 a4 4 0 0 1 4 -4 H642 a4 4 0 0 1 4 4 V228 z"><title>Law, conformal stopping: 90.0% accurate before the final round</title></path>
+            <text class="t-muted" x="528" y="111" font-size="12.5" text-anchor="middle">67.9</text>
+            <text class="t-ink" x="618" y="79" font-size="12.5" font-weight="700" text-anchor="middle">90.0</text>
+            <text class="t-copper" x="573" y="56" font-size="11.5" font-weight="700" text-anchor="middle">+22.1 points</text>
+            <text class="t-muted" x="528" y="246" font-size="11.5" text-anchor="middle">consensus</text>
+            <text class="t-ink" x="618" y="246" font-size="11.5" text-anchor="middle">conformal</text>
+            <text class="t-faint" x="528" y="261" font-size="10.5" text-anchor="middle">stopping</text>
+            <text class="t-faint" x="618" y="261" font-size="10.5" text-anchor="middle">stopping</text>
+
+            <!-- bottom band -->
+            <rect class="f-card" x="0" y="282" width="680" height="44" rx="12"/>
+            <g style="color:#22b5d1"><use href="#pip" x="14" y="286" width="32" height="36"/></g>
+            <text x="58" y="309" font-size="12.5"><tspan class="t-cyan" font-weight="700">2 of 4,158</tspan><tspan class="t-muted"> test questions become a new wrong singleton at &alpha;=0.05 (about 240:1)</tspan></text>
+          </svg>
+          <figcaption><b>Figure 3</b>Safety results. Left: share of final-round wrong-consensus cases that get a non-singleton set and so reach a person (MMLU-Pro: 480 of 586 across eight domains, at &alpha;=0.05). The second ensemble covers five MMLU-Pro domains, and Math is the failure case discussed under Where It Breaks. Right: at &alpha;=0.05, Law, the domain with the most wrong consensus, gains the most. The interception share is a retrospective final-round diagnostic, not an error-prevention rate for the adaptive policy.</figcaption>
+        </figure>
 
         <p>The 81.9% is a retrospective final-round diagnostic, not a measured error-prevention rate for the adaptive policy, since some of those questions may have reached a singleton earlier. The accuracy gain is largest where wrong consensus is most common, which is what one expects if it comes from refusing bad consensus rather than from better reasoning. On LogiQA and GPQA, final-round interception is 90.8% and 87.3%.</p>
 
