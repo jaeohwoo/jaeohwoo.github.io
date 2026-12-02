@@ -155,3 +155,8 @@
   .glance-stats { grid-template-columns: 1fr 1fr; }
   .stat-num { font-size: 1.35rem; }
 }
+
+/* Stat numbers scale with their tile, so long values like "83.1→88.6" never spill out */
+.stat { container-type: inline-size; min-width: 0; }
+.stat-num { font-size: clamp(1.05rem, 19cqi, 1.9rem); white-space: nowrap; }
+@media (max-width: 640px) { .stat-num { font-size: clamp(1.05rem, 19cqi, 1.6rem); } }
