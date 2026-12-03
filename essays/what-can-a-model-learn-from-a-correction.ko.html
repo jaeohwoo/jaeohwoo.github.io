@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델은 교정에서 무엇을 배울 수 있는가? | Jae Oh Woo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/essay.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/essay-theme.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
+  <link rel="stylesheet" href="../css/lang.css">
+  <link rel="alternate" hreflang="en" href="what-can-a-model-learn-from-a-correction.html">
+  <link rel="alternate" hreflang="ko" href="what-can-a-model-learn-from-a-correction.ko.html">
+</head>
+<body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../" class="nav-name">Jae Oh Woo</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../#essays">&larr; 에세이</a></li>
+        <li><a class="lang-toggle" href="what-can-a-model-learn-from-a-correction.html" hreflang="en" lang="en"><span class="lang-dot"></span>English</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="essay-page">
+    <div class="essay-container">
+      <header class="essay-header">
+        <time class="essay-meta">2026년 12월</time>
+        <h1 class="essay-page-title">모델은 교정에서 무엇을 배울 수 있는가?</h1>
+        <p class="essay-subtitle">더 강한 모델은 답 하나를 고쳐 줄 수 있다. 흥미로운 질문은 작은 모델이 그 교정에서 무엇을 다음 문제로 가져가는지, 그리고 대화를 학습 데이터로 바꾸려면 무엇이 필요한지다.</p>
+        <p class="essay-basis"><a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener">Reflect, Rewrite, Repeat (EACL 2026 Findings)</a>를 바탕으로 했으며, 코드는 <a href="https://github.com/aws-samples/sample-for-reflect-rewrite-repeat" target="_blank" rel="noopener">GitHub</a>에 있다.</p>
+        <div class="essay-author">
+          <img src="https://avatars.githubusercontent.com/u/1177142?v=4" alt="Jae Oh Woo" class="essay-author-img">
+          <div class="essay-author-info">
+            <span class="essay-author-name"><a href="../">Jae Oh Woo</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="essay-body">
+
+        <section class="glance" aria-label="한눈에 보기">
+          <span class="glance-label">한눈에 보기</span>
+          <p class="glance-headline">교정은 추론이 <em>어디서</em> 무너졌는지를 짚어 줄 때, 그리고 학생 모델이 자신의 시도와 수정본 사이의 차이로 학습할 때 가장 많은 것을 가르친다.</p>
+          <svg viewBox="0 0 680 190" role="img" aria-label="학생 모델이 산술 문제를 틀리고, 교사 모델이 잘못된 두 단계를 짚어 주며, 이후 학생 모델이 다음 문제를 스스로 푼다.">
+            <!-- student attempt -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="22" y="78" width="70" height="79"/></g>
+            <rect class="f-card-rose" x="10" y="14" width="170" height="54" rx="12"/>
+            <text class="t-muted" x="24" y="35" font-size="11">내 답</text>
+            <text class="t-rose t-mono" x="24" y="56" font-size="17">&#8722;6622 &#10007;</text>
+            <text class="t-faint" x="104" y="174" font-size="11" text-anchor="middle">학생 모델, 7B</text>
+            <!-- arrow -->
+            <path class="s-line flow" d="M190 110 H258" stroke-width="2"/>
+            <path d="M258 104 l9 6 l-9 6" class="s-line" stroke-width="2"/>
+            <!-- teacher -->
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="282" y="78" width="70" height="79"/></g>
+            <rect class="f-card-copper" x="250" y="6" width="210" height="64" rx="12"/>
+            <text class="t-copper" x="264" y="27" font-size="11" font-weight="700">2단계</text>
+            <text class="t-ink" x="312" y="27" font-size="12">부호 누락: &#8722;142 &#215; 47</text>
+            <text class="t-copper" x="264" y="50" font-size="11" font-weight="700">3단계</text>
+            <text class="t-ink" x="312" y="50" font-size="12">142 &#215; 47 = 6,674</text>
+            <text class="t-faint" x="317" y="174" font-size="11" text-anchor="middle">교사 모델</text>
+            <!-- arrow to training -->
+            <path class="s-line flow" d="M470 110 H520" stroke-width="2"/>
+            <path d="M520 104 l9 6 l-9 6" class="s-line" stroke-width="2"/>
+            <!-- next problem -->
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-happy" x="560" y="78" width="70" height="79"/></g>
+            <rect class="f-card-cyan" x="532" y="14" width="140" height="54" rx="12"/>
+            <text class="t-muted" x="546" y="35" font-size="11">다음 문제</text>
+            <text class="t-cyan t-mono" x="546" y="56" font-size="17">해결 &#10003;</text>
+            <text class="t-faint" x="595" y="174" font-size="11" text-anchor="middle">R&#179; 이후의 같은 학생 모델</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat"><span class="stat-num">700</span><span class="stat-txt">전체 학습 세트에 들어간 기초 산술 문제 수</span></div>
+            <div class="stat"><span class="stat-num">83.1<small>&rarr;</small>88.6</span><span class="stat-txt">GSM8K 문장제, DeepSeek-R1 교사 모델과 Qwen 2.5 7B</span></div>
+            <div class="stat stat--warm"><span class="stat-num">35.3<small>&rarr;</small>53.3</span><span class="stat-txt">Last Letter Concatenation, 구조화된 성찰(structured reflection) 없이 vs. 있을 때</span></div>
+            <div class="stat stat--rose"><span class="stat-num">20.0<small>&rarr;</small>16.7</span><span class="stat-txt">Nova Premier 교사 모델의 AIME&rsquo;25: 모든 벤치마크가 오르지는 않는다</span></div>
+          </div>
+        </section>
+
+        <p>칩과 토큰에 대한 미국의 제한이 강화되면서 중국 AI 기업들이 겪는 상황을 다룬 <a href="https://www.theinformation.com/articles/chinese-ai-firms-confront-dire-future-u-s-tightens-access-chips-tokens" target="_blank" rel="noopener"><em>The Information</em></a>의 최근 기사에는, 한 직원이 묘사한 익숙한 장면이 나온다. 작은 모델이 문제를 풀고, 더 강한 모델이 그 답을 읽은 뒤 실수를 지적하고 교정을 제안한다. 이런 종류의 증류(distillation), 즉 작은 모델이 더 강한 모델의 출력으로부터 배우는 방식은 오래전부터 널리 쓰인다는 소문이 있었다. 내 관심을 끈 것은 교정 다음 단계였다. 피드백은 이 특정한 답을 고칠 수 있다. 그렇다면 작은 모델이 다음 문제를 스스로 맞히려면 무엇이 필요할까?</p>
+
+        <p>기사는 더 강한 모델이 무엇을 말하는지를 묘사한다. 하지만 그 기업이 이 피드백을 작은 모델의 가중치 업데이트로 어떻게 바꾸는지는 말하지 않는다. 바로 그 단계가 공저자들과 내가 <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener">Reflect, Rewrite, Repeat</a>(R&#179;)에서 연구한 부분이다. 기사가 보여 주는 것은 튜터링 대화다. R&#179;는 그 대화를 학습 데이터로 바꾸는 일에 관한 것이다.</p>
+
+        <h2>하나의 산술 실수</h2>
+
+        <p>논문에 나오는 예를 보자. 문제는 <code>&#8722;(&#8722;(50 + 92) &#215; 47 &#8722; 30) + 4 &#8722; 2</code>이고 정답은 6,706이다. 학생 모델은 서로 다른 두 가지 실수를 한다. 안쪽의 마이너스 부호를 빠뜨려서 <code>&#8722;142 &#215; 47</code> 대신 <code>142 &#215; 47</code>로 계산한다. 그다음 곱셈을 틀린다: 곱이 6,674인데 6,654라고 쓴다. 최종 답은 &#8722;6,622가 된다.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 330" role="img" aria-label="학생 모델의 풀이에서 2단계의 부호 누락과 3단계의 잘못된 곱이 강조되어 있고, 그 옆에 두 종류의 피드백, 즉 정답만 알려 주는 피드백과 위치를 짚은 교정이 놓여 있다.">
+            <!-- worksheet -->
+            <rect class="f-card" x="0" y="0" width="330" height="330" rx="14"/>
+            <text class="t-muted" x="18" y="26" font-size="11" font-weight="700" letter-spacing="1.5">학생 모델의 풀이</text>
+            <text class="t-ink t-mono" x="18" y="54" font-size="12">Q  &#8722;(&#8722;(50+92)&#215;47 &#8722; 30) + 4 &#8722; 2</text>
+            <text class="t-muted t-mono" x="18" y="88" font-size="12.5">1  (50 + 92) = 142</text>
+            <rect class="f-hl-rose" x="10" y="100" width="310" height="26" rx="6"/>
+            <text class="t-ink t-mono" x="18" y="118" font-size="12.5">2  &#8722;(142&#215;47 &#8722; 30) + 4 &#8722; 2</text>
+            <rect class="f-hl-rose" x="10" y="132" width="310" height="26" rx="6"/>
+            <text class="t-ink t-mono" x="18" y="150" font-size="12.5">3  142 &#215; 47 = 6654</text>
+            <text class="t-muted t-mono" x="18" y="182" font-size="12.5">4  6654 &#8722; 30 = 6624</text>
+            <text class="t-muted t-mono" x="18" y="210" font-size="12.5">5  &#8722;6624 + 4 &#8722; 2 = &#8722;6622</text>
+            <line x1="18" y1="232" x2="312" y2="232" class="s-line"/>
+            <text class="t-muted" x="18" y="256" font-size="12">답</text>
+            <text class="t-rose t-mono" x="80" y="257" font-size="16">&#8722;6622</text>
+            <text class="t-muted" x="160" y="256" font-size="12">정답</text>
+            <text class="t-cyan t-mono" x="226" y="257" font-size="16">6706</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="252" y="268" width="50" height="56"/></g>
+            <!-- callouts -->
+            <path d="M322 113 C 345 113, 350 96, 370 96" class="s-rose" stroke-width="1.5"/>
+            <path d="M322 145 C 345 145, 350 132, 370 132" class="s-rose" stroke-width="1.5"/>
+            <!-- feedback A -->
+            <rect class="f-card" x="372" y="0" width="308" height="76" rx="14"/>
+            <text class="t-muted" x="390" y="24" font-size="11" font-weight="700" letter-spacing="1.5">피드백 A &#183; 정답만 제시</text>
+            <text class="t-ink" x="390" y="48" font-size="13.5">&#8220;틀렸다. 정답은 6706이다.&#8221;</text>
+            <text class="t-faint" x="390" y="66" font-size="11.5">어느 단계인지 학생 모델은 알 수 없다.</text>
+            <!-- feedback B -->
+            <rect class="f-card-copper" x="372" y="88" width="308" height="168" rx="14"/>
+            <text class="t-copper" x="390" y="112" font-size="11" font-weight="700" letter-spacing="1.5">피드백 B &#183; 위치를 짚은 교정</text>
+            <circle cx="398" cy="134" r="9" class="f-rose" opacity="0.9"/><text x="398" y="138" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">2</text>
+            <text class="t-ink" x="414" y="138" font-size="12.5">부호: &#8722;142 &#215; 47이어야 한다</text>
+            <circle cx="398" cy="162" r="9" class="f-rose" opacity="0.9"/><text x="398" y="166" font-size="11" text-anchor="middle" fill="#061127" font-weight="700">3</text>
+            <text class="t-ink" x="414" y="166" font-size="12.5">곱: 142 &#215; 47 = 6,674 (6,654 아님)</text>
+            <line x1="390" y1="184" x2="662" y2="184" stroke="rgba(234,162,108,0.35)"/>
+            <text class="t-muted" x="390" y="204" font-size="11" font-weight="700" letter-spacing="1.2">교사 모델의 재작성</text>
+            <text class="t-ink t-mono" x="390" y="226" font-size="12">&#8722;6674 &#8722; 30 = &#8722;6704 &#8594; +6704 + 4 &#8722; 2</text>
+            <text class="t-cyan t-mono" x="390" y="246" font-size="12.5">= 6706 &#10003;</text>
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="618" y="262" width="54" height="61"/></g>
+            <text class="t-faint" x="380" y="300" font-size="11.5">자신의 어느 단계를 고쳐야 하는지</text>
+            <text class="t-faint" x="380" y="316" font-size="11.5">알려 주는 것은 B뿐이다.</text>
+          </svg>
+          <figcaption><b>그림 1</b>논문 Figure 2의 풀이 예시. 피드백 A는 답을 채점한다. 피드백 B는 추론을 채점한다: 잘못된 두 단계를 짚고, 정답 검사를 통과하는 재작성된 풀이를 제시한다.</figcaption>
+        </figure>
+
+        <p>두 종류의 피드백을 나란히 놓아 보자. 피드백 A는 점수다. 답이 틀렸다는 것과 정답이 무엇인지를 알려 준다. 점수만 받는 학생 모델은 <code>&#8722;6622</code>가 나쁜 출력이었다는 것은 배울 수 있지만, 문제가 2단계와 3단계에 있었고 1단계와 4단계는 괜찮았다는 사실은 그 신호 어디에도 들어 있지 않다.</p>
+
+        <p>피드백 B는 좋은 튜터가 하는 일이다. R&#179;에서 교사 모델(teacher model)은 먼저 <em>성찰(reflect)</em>한다: 학생 모델의 추론을 읽고 형식 오류와 수학적 오류, 여기서는 빠뜨린 부호와 잘못된 곱을 나열한다. 그다음 학생 모델의 풀이를 <em>재작성(rewrite)</em>한다. 그 단계들은 고치고 나머지는 그대로 둔다. 재작성은 처음부터 새로 쓴 풀이가 아니라, 망가진 부분만 고친 같은 풀이다.</p>
+
+        <h2>대화에서 학습 데이터로</h2>
+
+        <p>교정은 비교할 대상이 있을 때에만 학습 데이터가 된다. R&#179;는 학생 모델의 원래 시도와 교사 모델의 재작성을 한 쌍으로 보관한다: 같은 질문에 대해 실패한 응답 하나와 성공한 응답 하나다. 이 쌍이 바로 직접 선호 최적화(Direct Preference Optimization, DPO)가 기대하는 입력이다. DPO는 거부된 응답에 비해 선호된 응답의 확률을 높이므로, 업데이트는 두 응답이 서로 다른 곳에 집중된다. 위치를 짚은 재작성이라면 그 차이는 잘못된 단계에 놓인다.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 -24 680 340" role="img" aria-label="R3 루프: 학생 모델이 시도하고, 교사 모델이 성찰하고 재작성하며, 재작성이 검증되고, 검증된 쌍으로 학생 모델을 DPO로 학습시킨다. 학생 모델이 첫 시도에 문제를 풀 때까지 루프가 반복되고, 이어서 2단계 SFT가 진행된다.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+              <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+            </defs>
+            <!-- nodes -->
+            <g>
+              <rect class="f-card-cyan" x="0" y="40" width="112" height="78" rx="14"/>
+              <text class="t-cyan" x="56" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 시도</text>
+              <text class="t-muted" x="56" y="86" font-size="11" text-anchor="middle">학생 모델이 추론과</text>
+              <text class="t-muted" x="56" y="101" font-size="11" text-anchor="middle">함께 답을 낸다</text>
+            </g>
+            <g>
+              <rect class="f-card-copper" x="142" y="40" width="112" height="78" rx="14"/>
+              <text class="t-copper" x="198" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 성찰</text>
+              <text class="t-muted" x="198" y="86" font-size="11" text-anchor="middle">교사 모델이</text>
+              <text class="t-muted" x="198" y="101" font-size="11" text-anchor="middle">틀린 단계를 나열</text>
+            </g>
+            <g>
+              <rect class="f-card-copper" x="284" y="40" width="112" height="78" rx="14"/>
+              <text class="t-copper" x="340" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 재작성</text>
+              <text class="t-muted" x="340" y="86" font-size="11" text-anchor="middle">교사 모델이</text>
+              <text class="t-muted" x="340" y="101" font-size="11" text-anchor="middle">그 단계를 수정</text>
+            </g>
+            <g>
+              <rect class="f-card" x="426" y="40" width="112" height="78" rx="14"/>
+              <text class="t-ink" x="482" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 검증</text>
+              <text class="t-muted" x="482" y="86" font-size="11" text-anchor="middle">답이 맞고</text>
+              <text class="t-muted" x="482" y="101" font-size="11" text-anchor="middle">형식이 올바른가?</text>
+            </g>
+            <g>
+              <rect class="f-card-cyan" x="568" y="40" width="112" height="78" rx="14"/>
+              <text class="t-cyan" x="624" y="66" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">5 DPO</text>
+              <text class="t-muted" x="624" y="86" font-size="11" text-anchor="middle">쌍으로 학습</text>
+              <text class="t-muted" x="624" y="101" font-size="11" text-anchor="middle">시도 &#10007; vs 수정 &#10003;</text>
+            </g>
+            <!-- forward arrows -->
+            <path d="M114 79 H138" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M256 79 H280" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M398 79 H422" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M540 79 H564" class="s-cyan flow" stroke-width="2" marker-end="url(#ah)"/>
+            <text class="t-cyan" x="552" y="70" font-size="12" text-anchor="middle">&#10003;</text>
+            <!-- check fails: back to reflect -->
+            <path d="M482 38 C 482 6, 198 6, 198 36" class="s-copper flow" stroke-width="1.6" marker-end="url(#ahc)"/>
+            <text class="t-copper" x="340" y="-10" font-size="11" text-anchor="middle">&#10007; 여전히 틀림: 교사 모델이 가장 최근 시도를 다시 성찰한다</text>
+            <!-- repeat loop: DPO back to attempt -->
+            <path d="M624 120 C 624 176, 56 176, 56 122" class="s-cyan flow" stroke-width="1.8" marker-end="url(#ah)"/>
+            <text class="t-cyan" x="340" y="194" font-size="11.5" text-anchor="middle">갱신된 학생 모델로 반복, 최대 시도 횟수까지</text>
+            <!-- exit -->
+            <rect class="f-card" x="120" y="222" width="440" height="58" rx="14"/>
+            <text class="t-ink" x="140" y="246" font-size="11" font-weight="700" letter-spacing="1.2">학습 검증</text>
+            <text class="t-muted" x="140" y="266" font-size="11.5">학습된 학생 모델이 원래 문제를 첫 시도에 푼다</text>
+            <path d="M340 202 V218" class="s-line" stroke-width="1.6"/>
+            <rect class="f-card-copper" x="580" y="222" width="100" height="58" rx="14"/>
+            <text class="t-copper" x="630" y="243" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">SFT &#215; 2</text>
+            <text class="t-muted" x="630" y="259" font-size="10" text-anchor="middle">DPO 선호 응답,</text><text class="t-muted" x="630" y="272" font-size="10" text-anchor="middle">이어서 검증된 정답</text>
+            <path d="M562 251 H576" class="s-copper" stroke-width="1.6" marker-end="url(#ahc)"/>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="36" y="224" width="56" height="63"/></g>
+            <text class="t-faint" x="64" y="300" font-size="10.5" text-anchor="middle">학생 모델</text>
+          </svg>
+          <figcaption><b>그림 2</b>R&#179; 루프(논문 3장). 재작성이 두 가지 검사, 즉 답과 추론 형식을 모두 통과할 때에만 쌍이 DPO로 넘어가므로, 모델이 잘못된 &ldquo;수정본&rdquo; 쪽으로 학습되는 일은 없다. DPO 사이클이 끝나면 2단계 지도 미세조정(SFT)이 최종 선호 응답을, 이어서 검증된 정답 응답을 사용한다.</figcaption>
+        </figure>
+
+        <p>이 루프가 작동하게 만드는 세부 사항은 세 가지다. 첫째, 검증이 엄격하다. 보상은 답의 정확성에 형식의 정확성을 곱한 값이므로, 추론 형식이 깨진 채 맞는 숫자에 도달한 재작성은 인정되지 않고, 쌍은 두 검사를 모두 통과한 재작성으로만 만들어진다. 둘째, 루프가 반복된다. 업데이트 후에도 학생 모델이 여전히 문제를 틀리면, 교사 모델이 가장 최근 시도를 성찰하고 정해진 최대 시도 횟수까지 사이클이 다시 돈다. 논문의 예에서는 두 번째 시도에도 부호 오류와 잘못된 곱이 그대로 남아 있고, 교사 모델의 다음 피드백이 이를 지적한다. 셋째, 학습은 가정하지 않고 검증한다: 업데이트된 학생 모델이 첫 시도에 정답을 낼 때에만 그 문제를 학습한 것으로 친다.</p>
+
+        <p>교사 모델의 재작성이 학생 모델이 배워 가는 목표가 되므로, 교사 모델은 해당 과제를 매우 잘 풀어야 한다. 교사 모델로는 Amazon Nova Premier와 DeepSeek-R1을 사용했고, 학생 모델은 7B 모델들이었다: Qwen 2.5 7B, Qwen 2.5 Math 7B, 그리고 Mistral과 Llama를 기반으로 한 JiuZhang3.0 모델 두 개. 모든 실험은 LoRA 어댑터를 사용해 48 GB GPU 한 장에서 돌렸다.</p>
+
+        <h2>다음 문제로 이어진 것</h2>
+
+        <p>학습 세트는 의도적으로 작고 단순하다: 답이 최대 네 자리인 기초 산술 문제 약 700개다. 문장제도, 경시 대회 문제도, 추론 퍼즐도 하나도 없다. 따라서 이런 벤치마크에서 얻은 향상은 시험 문제를 연습한 결과가 아니라 전이(transfer)다.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#6f86a8"></i>구조화된 성찰 없음</span><span><i style="background:#5eeaff"></i>구조화된 성찰 있음</span></div>
+          <svg viewBox="0 0 680 260" role="img" aria-label="막대그래프. Nova Premier 교사 모델을 쓴 Qwen 2.5 7B에서 구조화된 성찰이 없을 때와 있을 때: GSM8K 87.2 대 88.3, MATH 500 57.6 대 63.6, Last Letter Concatenation 35.3 대 53.3.">
+            <!-- grid -->
+            <g class="s-line" stroke-width="1">
+              <line x1="50" y1="210" x2="670" y2="210" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="50" y1="155" x2="670" y2="155" stroke-dasharray="2 5"/>
+              <line x1="50" y1="100" x2="670" y2="100" stroke-dasharray="2 5"/>
+              <line x1="50" y1="45" x2="670" y2="45" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="40" y="214" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="40" y="159" font-size="10.5" text-anchor="end">25</text>
+            <text class="t-faint" x="40" y="104" font-size="10.5" text-anchor="end">50</text>
+            <text class="t-faint" x="40" y="49" font-size="10.5" text-anchor="end">75</text>
+            <!-- scale: 0..100 maps 210..-10 (2.2 px per point) -->
+            <!-- GSM8K -->
+            <g transform="translate(110 0)">
+              <path class="mark f-base" d="M0 210 V22.2 a4 4 0 0 1 4 -4 H38 a4 4 0 0 1 4 4 V210 z" transform="translate(0 0)"><title>GSM8K, 구조화된 성찰 없음: 87.2</title></path>
+              <path class="mark f-cyan" d="M44 210 V19.7 a4 4 0 0 1 4 -4 H82 a4 4 0 0 1 4 4 V210 z"><title>GSM8K, 구조화된 성찰 있음: 88.3</title></path>
+              <text class="t-muted" x="21" y="12" font-size="11" text-anchor="middle">87.2</text>
+              <text class="t-ink" x="65" y="9" font-size="11.5" font-weight="700" text-anchor="middle">88.3</text>
+              <text class="t-ink" x="43" y="232" font-size="12" text-anchor="middle">GSM8K</text>
+              <text class="t-faint" x="43" y="248" font-size="10.5" text-anchor="middle">+1.1</text>
+            </g>
+            <!-- MATH 500 -->
+            <g transform="translate(320 0)">
+              <path class="mark f-base" d="M0 210 V87.3 a4 4 0 0 1 4 -4 H38 a4 4 0 0 1 4 4 V210 z"><title>MATH 500, 구조화된 성찰 없음: 57.6</title></path>
+              <path class="mark f-cyan" d="M44 210 V74.1 a4 4 0 0 1 4 -4 H82 a4 4 0 0 1 4 4 V210 z"><title>MATH 500, 구조화된 성찰 있음: 63.6</title></path>
+              <text class="t-muted" x="21" y="77" font-size="11" text-anchor="middle">57.6</text>
+              <text class="t-ink" x="65" y="64" font-size="11.5" font-weight="700" text-anchor="middle">63.6</text>
+              <text class="t-ink" x="43" y="232" font-size="12" text-anchor="middle">MATH 500</text>
+              <text class="t-faint" x="43" y="248" font-size="10.5" text-anchor="middle">+6.0</text>
+            </g>
+            <!-- LLC -->
+            <g transform="translate(530 0)">
+              <path class="mark f-base" d="M0 210 V136.3 a4 4 0 0 1 4 -4 H38 a4 4 0 0 1 4 4 V210 z"><title>Last Letter Concatenation, 구조화된 성찰 없음: 35.3</title></path>
+              <path class="mark f-cyan" d="M44 210 V96.7 a4 4 0 0 1 4 -4 H82 a4 4 0 0 1 4 4 V210 z"><title>Last Letter Concatenation, 구조화된 성찰 있음: 53.3</title></path>
+              <text class="t-muted" x="21" y="126" font-size="11" text-anchor="middle">35.3</text>
+              <text class="t-ink" x="65" y="86" font-size="11.5" font-weight="700" text-anchor="middle">53.3</text>
+              <text class="t-ink" x="43" y="232" font-size="12" text-anchor="middle">Last Letter Concat.</text>
+              <text class="t-cyan" x="43" y="248" font-size="10.5" font-weight="700" text-anchor="middle">+18.0</text>
+            </g>
+          </svg>
+          <figcaption><b>그림 3</b>구조화된 성찰의 효과(논문 Table 2): Nova Premier 교사 모델로 학습한 Qwen 2.5 7B이며, 성찰 단계의 유무만 다르고 파이프라인은 같다. 정확도 단위는 퍼센트. 가장 큰 향상은 산술 학습 데이터와 가장 닮지 않은 과제에서 나왔다.</figcaption>
+        </figure>
+
+        <p>두 가지 결과가 눈에 띈다. 초등학교 수준의 문장제 벤치마크인 GSM8K에서 Qwen 2.5 7B는 DeepSeek-R1 교사 모델로 83.1%에서 88.6%로, Nova Premier로는 88.3%로 올랐다. 그리고 성찰 단계 자체가 중요하다. 같은 교사 모델과 같은 데이터에서 구조화된 성찰을 빼면, 단어들의 마지막 글자를 이어 붙이는 기호 과제인 Last Letter Concatenation이 53.3%에서 35.3%로, MATH 500이 63.6%에서 57.6%로 떨어진다(그림 3). 루프의 반복도 중요하다: 시도를 한 번이 아니라 최대 다섯 번까지 허용하면 MATH 500이 57.8%에서 63.6%로 오른다.</p>
+
+        <p>향상은 고르지 않으며, 논문은 이를 그대로 보고한다. AIME&rsquo;24에서 Qwen 2.5 7B는 Nova Premier로 30.0에서 23.3으로, DeepSeek-R1로 26.7로 떨어졌고, AIME&rsquo;25에서는 Nova Premier 실행이 20.0에서 16.7로 내려간 반면 DeepSeek-R1 실행은 30.0으로 올랐다. 어떤 교사 모델이 도움이 되는지는 벤치마크에 따라 다르다. 산술 교정은 문장제와 기호 조작으로는 잘 이어졌다. 경시 대회 수학으로는 안정적으로 이어지지 않았다.</p>
+
+        <div class="essay-insight">
+          <div class="essay-insight-label">나의 해석</div>
+          <p>점수는 학생 모델이 틀렸다는 <em>사실</em>을 말해 준다. 위치를 짚은 교정은 <em>어디서</em> 틀렸는지를 말해 주고, 시도와 재작성의 쌍은 그 위치를 그래디언트로 바꾼다. 논문이 교사 모델을 택한 이유는, 현재의 작은 모델들이 자기 추론을 판단하는 능력에 한계가 있고, 강화학습(RL) 파이프라인에서의 자기 성찰(self-reflection)이 피상적일 수 있다는 선행 연구가 있었기 때문이다. 이 향상은 피드백에서 온 것이지, 외부 도움 없는 자기 개선에서 온 것이 아니다.</p>
+        </div>
+
+        <h2>아직 알고 싶은 것</h2>
+
+        <p>내가 가장 흥미롭게 여기는 질문은 이 실험이 아직 깔끔하게 답하지 못하는 질문이다: <strong>학생 모델은 어떤 교정을 다음 문제로 가져가고, 어떤 교정은 그 자리에서만 쓰는가?</strong> 부호를 빠뜨리는 것은 습관이다. 한 번 고치면 다른 곳에서도 고쳐질 가능성이 있다. 곱셈을 틀린 것은 실수에 가깝다. 그것을 교정해도 다음 문제에 대해서는 덜 가르친다. 구조화된 성찰 어블레이션(ablation)은 오류를 명시하는 것이 평균적으로 도움이 된다는 것을 보여 준다. 하지만 어떤 종류의 오류가 전이되는지는 아직 말해 주지 않으며, 교정을 유형별로 태깅하고 이후 문제들에서 추적하는 연구라면 이 질문에 직접 답할 수 있을 것이다.</p>
+
+        <p>두 번째 질문은 교사 모델을 어떻게 없앨 것인가다. R&#179;는 모듈식이다: 학생 모델의 자기 평가가 충분히 좋아지면 성찰과 재작성을 학생 모델 스스로 할 수도 있다. 이것이 내 다른 연구와 이어지는 지점이다. 모델이 자신의 시도 중 어느 것이 더 나은지, 어느 단계가 무너졌는지, 언제 도움을 요청해야 하는지를 신뢰할 수 있게 판단할 수 있다면, 그림 2의 교사 모델 자리를 학생 모델이 대신할 수 있다. 그런 자기 평가를 신뢰할 수 있는지는 <a href="reliable-reasoning-requires-more-than-accuracy.ko.html">Reliable Reasoning Requires More Than Accuracy</a>와 <a href="structural-uncertainty-in-llm-reasoning.ko.html">Structural Uncertainty in LLM Reasoning</a>에서 다루며, 더 긴 흐름은 <a href="from-calibration-to-self-improvement.ko.html">From Calibration to Self-Improvement</a>에 있다.</p>
+
+      </div>
+
+      <footer class="essay-footer">
+        <div class="essay-related">
+          <h3>관련 논문</h3>
+          <div class="essay-papers">
+            <a href="https://aclanthology.org/2026.findings-eacl.69/" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">EACL</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Reflect, Rewrite, Repeat: How Simple Arithmetic Enables Advanced Reasoning in Small Language Models</span>
+                <span class="essay-paper-venue">Findings of EACL 2026 &middot; 산술 샘플 700개, 교사 모델의 성찰과 재작성, 반복 DPO + SFT</span>
+              </div>
+            </a>
+            <a href="https://github.com/aws-samples/sample-for-reflect-rewrite-repeat" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--code">Code</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">sample-for-reflect-rewrite-repeat</span>
+                <span class="essay-paper-venue">GitHub &middot; aws-samples</span>
+              </div>
+            </a>
+            <a href="https://arxiv.org/abs/2611.02253" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--arxiv">arXiv</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Calibration-Constrained Diagnostics for Evaluating LLM Self-Evaluation</span>
+                <span class="essay-paper-venue">arXiv 2611.02253 &middot; 모델이 자기 답에 내린 판단은 언제 신뢰할 수 있는가?</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-more">
+          <h3>다른 에세이</h3>
+          <div class="essay-more-grid">
+            <a href="from-calibration-to-self-improvement.ko.html" class="essay-more-card">
+              <span class="essay-more-title">보정에서 자기 개선까지: 하나의 질문이 내 연구를 이끌어 온 길</span>
+              <span class="essay-more-desc">모델 자신의 판단을 신뢰하는 문제에 관한 하나의 질문이 이 연구를 어떻게 만들어 왔는가.</span>
+            </a>
+            <a href="reliable-reasoning-requires-more-than-accuracy.ko.html" class="essay-more-card">
+              <span class="essay-more-title">신뢰할 수 있는 추론에는 정확도 이상의 것이 필요하다</span>
+              <span class="essay-more-desc">자기 평가를 확률적 VC 관점에서 보기, 그리고 판정자(judge) 기준에 대한 범주별 감사가 말해 줄 수 있는 것과 없는 것.</span>
+            </a>
+            <a href="knowing-when-to-ask.ko.html" class="essay-more-card">
+              <span class="essay-more-title">물어야 할 때를 아는 것: 언어 에이전트를 위한 자기 게이트(self-gated) 명확화 질문</span>
+              <span class="essay-more-desc">명확화 질문을 행동과 같은 척도 위에 두어, 묻는 것이 답을 확정하는 것과 경쟁하게 한다.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-actions">
+          <a href="https://scholar.google.com/citations?user=HMLtAoMAAAAJ" target="_blank" rel="noopener" class="essay-action-btn">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/jae-oh-woo-45666829" target="_blank" rel="noopener" class="essay-action-btn">LinkedIn</a>
+          <a href="../#contact" class="essay-action-btn">연락하기</a>
+        </div>
+
+        <a href="../#essays" class="essay-back">&larr; 전체 에세이로 돌아가기</a>
+      </footer>
+    </div>
+  </article>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/network.js"></script>
+</body>
+</html>

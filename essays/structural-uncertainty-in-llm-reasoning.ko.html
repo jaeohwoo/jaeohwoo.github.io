@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 추론의 구조적 불확실성 | Jae Oh Woo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/essay.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/essay-theme.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
+  <link rel="stylesheet" href="../css/lang.css">
+  <link rel="alternate" hreflang="en" href="structural-uncertainty-in-llm-reasoning.html">
+  <link rel="alternate" hreflang="ko" href="structural-uncertainty-in-llm-reasoning.ko.html">
+</head>
+<body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../" class="nav-name">Jae Oh Woo</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../#essays">&larr; 에세이</a></li>
+        <li><a class="lang-toggle" href="structural-uncertainty-in-llm-reasoning.html" hreflang="en" lang="en"><span class="lang-dot"></span>English</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="essay-page">
+    <div class="essay-container">
+      <header class="essay-header">
+        <time class="essay-meta">2026년 4월 처음 게시 &middot; 2026년 10월 업데이트</time>
+        <h1 class="essay-page-title">LLM 추론의 구조적 불확실성</h1>
+        <p class="essay-subtitle">답변 일치도는 왜 추론의 불안정성을 보지 못하는가, 그리고 모델이 자기 답변에 매기는 순위의 안정성은 어떻게 분산(dispersion) 지표가 놓치는 것을 잡아내는가.</p>
+        <p class="essay-basis">바탕 논문: <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener">Structural Uncertainty (EMNLP 2026)</a>. EMNLP 2026 버전에 맞추어 내용을 보강했다.</p>
+        <div class="essay-author">
+          <img src="https://avatars.githubusercontent.com/u/1177142?v=4" alt="Jae Oh Woo" class="essay-author-img">
+          <div class="essay-author-info">
+            <span class="essay-author-name"><a href="../">Jae Oh Woo</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="essay-body">
+
+        <section class="glance" aria-label="한눈에 보기">
+          <span class="glance-label">한눈에 보기</span>
+          <p class="glance-headline">다섯 개의 답변이 같은 오답에 일치하는 동안에도 모델이 그 답변들에 매기는 순위는 <em>계속 바뀐다</em>. 이 불안정성이 답변 일치도로는 볼 수 없는 불확실성이다.</p>
+          <svg viewBox="0 0 680 212" role="img" aria-label="왼쪽: 정답이 100,001인 문제에서 다섯 후보 응답이 모두 마이너스 99,999라고 답하므로 답변 엔트로피는 0이고 분산 지표는 확신을 보고한다. 오른쪽: 그중 한 응답의 PageRank 점수는 어떤 비교가 샘플링되는지에 따라 0.055에서 0.212까지 오가므로 구조 신호는 불안정을 보고한다.">
+            <!-- left: what the answers say -->
+            <rect class="f-card" x="0" y="0" width="330" height="212" rx="14"/>
+            <text class="t-muted" x="18" y="26" font-size="11" font-weight="700" letter-spacing="1.5">답변이 말하는 것</text>
+            <g>
+              <rect class="f-card-rose" x="20" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="48" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="82" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="110" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="144" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="172" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="206" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="234" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+              <rect class="f-card-rose" x="268" y="44" width="56" height="22" rx="11"/><text class="t-rose t-mono" x="296" y="59" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            </g>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="26" y="74" width="44" height="50"/></g>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="88" y="74" width="44" height="50"/></g>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip" x="150" y="74" width="44" height="50"/></g>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="212" y="74" width="44" height="50"/></g>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="274" y="74" width="44" height="50"/></g>
+            <line x1="18" y1="142" x2="312" y2="142" class="s-line"/>
+            <text class="t-ink" x="18" y="166" font-size="13">Self-ConsU = 0</text>
+            <text class="t-muted" x="312" y="166" font-size="11.5" text-anchor="end">정답 <tspan class="t-cyan t-mono" font-size="12.5">100,001</tspan></text>
+            <rect class="f-card" x="18" y="180" width="294" height="22" rx="11"/>
+            <text class="t-muted" x="165" y="195" font-size="11.5" text-anchor="middle">분산 지표의 판단: <tspan class="t-ink" font-weight="700">확신</tspan></text>
+            <!-- right: what its own ranking says -->
+            <rect class="f-card-cyan" x="350" y="0" width="330" height="212" rx="14"/>
+            <text class="t-cyan" x="368" y="26" font-size="11" font-weight="700" letter-spacing="1.5">모델 자신의 순위가 말하는 것</text>
+            <path d="M458 64 C 495 40, 560 40, 594 64" class="s-rose flow" stroke-width="1.6"/>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="417" y="60" width="44" height="50"/></g>
+            <g style="color:#22b5d1" opacity="0.45"><use href="#pip-unsure" x="587" y="60" width="44" height="50"/></g>
+            <text class="t-rose" x="439" y="124" font-size="11.5" font-weight="700" text-anchor="middle">0.055</text>
+            <text class="t-rose" x="609" y="124" font-size="11.5" font-weight="700" text-anchor="middle">0.212</text>
+            <line x1="380" y1="136" x2="650" y2="136" class="s-line" stroke-width="1.5"/>
+            <rect class="f-hl-rose" x="439" y="131" width="170" height="10" rx="5"/>
+            <circle class="mark f-rose" cx="439" cy="136" r="5"><title>시행 전체에서 이 응답의 최저 PageRank 점수: 0.055</title></circle>
+            <circle class="mark f-rose" cx="609" cy="136" r="5"><title>시행 전체에서 이 응답의 최고 PageRank 점수: 0.212</title></circle>
+            <text class="t-faint" x="380" y="154" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="488" y="154" font-size="10.5" text-anchor="middle">0.1</text>
+            <text class="t-faint" x="596" y="154" font-size="10.5" text-anchor="middle">0.2</text>
+            <text class="t-muted" x="368" y="172" font-size="11">한 응답의 PageRank, 샘플링된 비교에 따라 달라짐</text>
+            <rect class="f-card-cyan" x="368" y="180" width="294" height="22" rx="11"/>
+            <text class="t-muted" x="515" y="195" font-size="11.5" text-anchor="middle">구조 신호의 판단: <tspan class="t-cyan" font-weight="700">불안정</tspan></text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat stat--rose"><span class="stat-num">&#8722;99,999</span><span class="stat-txt">Math-Synth의 한 문제에서 Claude의 다섯 응답이 모두 내놓은 답. 정답은 100,001이다</span></div>
+            <div class="stat"><span class="stat-num">~30&times;</span><span class="stat-txt">일치한 다섯 답이 틀렸을 때(0.035)와 맞았을 때(&asymp;0.001)의 시행 간 불확실성 차이</span></div>
+            <div class="stat stat--warm"><span class="stat-num">#1<small>&rarr;</small>#5</span><span class="stat-txt">논문 첫머리 예시에서 한 후보가 시행에 따라 차지한 순위</span></div>
+            <div class="stat"><span class="stat-num">0.488</span><span class="stat-txt">무작위 판정을 넣었을 때 Claude의 시행 내 AUROC(원래 0.984). 신호는 모델에서 나온다</span></div>
+          </div>
+        </section>
+
+        <p>언어 모델에게 같은 논리 추론 질문을 다섯 번 던진다고 하자. 다섯 답이 모두 일치한다. 표준적인 평가라면 불확실성은 낮고 신뢰도는 높다고 결론 내릴 것이다. 그런데 모델에게 <strong>자신의 추론 경로들을 비교해 순위를 매기게</strong> 했을 때 매번 전혀 다른 순서가 나온다면 어떨까?</p>
+
+        <p>구조적 불확실성(structural uncertainty)에 관한 우리 연구는 바로 이 간극에서 출발했다. 이 아이디어는 ICLR 2026 Workshop on Logical Reasoning of LLMs에서 <a href="https://openreview.net/forum?id=YMwow5RQgP" target="_blank" rel="noopener">"Quantifying Consistency in LLM Logical Reasoning via Structural Uncertainty"</a>로 처음 발표되어 Best Paper 상을 받았다. 확장판인 <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener">"Structural Uncertainty from Self-Preference in Black-Box Language Models"</a>는 EMNLP 2026 본회의에 실렸고, 이 에세이는 그 버전을 따른다. 핵심 관찰은 단순하지만 함의가 크다. <strong>답변 수준의 일치가 추론 수준의 불안정성을 가릴 수 있다</strong>. 다섯 후보가 모두 같은 오답 "20"에 도달하더라도, 그들이 <em>어떻게</em> 추론하는지에 대한 모델 자신의 선호는 평가할 때마다 뒤집힐 수 있다. 논문 첫머리의 예시에서는 한 후보가 시행에 따라 1위에서 꼴찌로 내려간다.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#5eeaff"></i>후보 A: 1위에서 꼴찌로 떨어지는 후보</span><span><i style="background:#6f86a8"></i>나머지 네 후보</span></div>
+          <svg viewBox="0 0 680 290" role="img" aria-label="도식적 범프 차트. 다섯 후보가 모두 20이라고 답하므로 답변 엔트로피는 0이다. 세 번의 시행에 걸쳐 모델 자신의 순위가 뒤섞이고, 후보 A는 1위에서 꼴찌로 이동한다.">
+            <text class="t-rose" x="16" y="30" font-size="11" font-weight="700" letter-spacing="1.5">다섯 모두 &#8220;20&#8221;이라고 답함</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="16" y="42" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="65" font-size="13" font-weight="700">A</text>
+            <rect class="f-card-rose" x="82" y="49" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="64" font-size="12" text-anchor="middle">20</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="16" y="82" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="105" font-size="13" font-weight="700">B</text>
+            <rect class="f-card-rose" x="82" y="89" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="104" font-size="12" text-anchor="middle">20</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip" x="16" y="122" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="145" font-size="13" font-weight="700">C</text>
+            <rect class="f-card-rose" x="82" y="129" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="144" font-size="12" text-anchor="middle">20</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="16" y="162" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="185" font-size="13" font-weight="700">D</text>
+            <rect class="f-card-rose" x="82" y="169" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="184" font-size="12" text-anchor="middle">20</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="16" y="202" width="32" height="36"/></g>
+            <text class="t-ink" x="62" y="225" font-size="13" font-weight="700">E</text>
+            <rect class="f-card-rose" x="82" y="209" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="114" y="224" font-size="12" text-anchor="middle">20</text>
+            <g class="s-line" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="280" y1="60" x2="560" y2="60"/>
+              <line x1="280" y1="100" x2="560" y2="100"/>
+              <line x1="280" y1="140" x2="560" y2="140"/>
+              <line x1="280" y1="180" x2="560" y2="180"/>
+              <line x1="280" y1="220" x2="560" y2="220"/>
+            </g>
+            <text class="t-faint" x="262" y="64" font-size="11" text-anchor="end">#1</text>
+            <text class="t-faint" x="262" y="104" font-size="11" text-anchor="end">#2</text>
+            <text class="t-faint" x="262" y="144" font-size="11" text-anchor="end">#3</text>
+            <text class="t-faint" x="262" y="184" font-size="11" text-anchor="end">#4</text>
+            <text class="t-faint" x="262" y="224" font-size="11" text-anchor="end">#5</text>
+            <text class="t-muted" x="300" y="30" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">시행 1</text>
+            <text class="t-muted" x="420" y="30" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">시행 2</text>
+            <text class="t-muted" x="540" y="30" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">시행 3</text>
+            <polyline points="300,100 420,60 540,100" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,140 420,220 540,60" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,180 420,100 540,140" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,220 420,180 540,180" fill="none" stroke="#6f86a8" stroke-width="2.5" stroke-linejoin="round" opacity="0.7"/>
+            <polyline points="300,60 420,140 540,220" class="s-cyan" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle class="mark f-base" cx="300" cy="100" r="6"><title>후보 B, 시행 1: #2</title></circle>
+            <circle class="mark f-base" cx="420" cy="60" r="6"><title>후보 B, 시행 2: #1</title></circle>
+            <circle class="mark f-base" cx="540" cy="100" r="6"><title>후보 B, 시행 3: #2</title></circle>
+            <circle class="mark f-base" cx="300" cy="140" r="6"><title>후보 C, 시행 1: #3</title></circle>
+            <circle class="mark f-base" cx="420" cy="220" r="6"><title>후보 C, 시행 2: #5</title></circle>
+            <circle class="mark f-base" cx="540" cy="60" r="6"><title>후보 C, 시행 3: #1</title></circle>
+            <circle class="mark f-base" cx="300" cy="180" r="6"><title>후보 D, 시행 1: #4</title></circle>
+            <circle class="mark f-base" cx="420" cy="100" r="6"><title>후보 D, 시행 2: #2</title></circle>
+            <circle class="mark f-base" cx="540" cy="140" r="6"><title>후보 D, 시행 3: #3</title></circle>
+            <circle class="mark f-base" cx="300" cy="220" r="6"><title>후보 E, 시행 1: #5</title></circle>
+            <circle class="mark f-base" cx="420" cy="180" r="6"><title>후보 E, 시행 2: #4</title></circle>
+            <circle class="mark f-base" cx="540" cy="180" r="6"><title>후보 E, 시행 3: #4</title></circle>
+            <circle class="mark f-cyan" cx="300" cy="60" r="7"><title>후보 A, 시행 1: #1</title></circle>
+            <circle class="mark f-cyan" cx="420" cy="140" r="7"><title>후보 A, 시행 2: #3</title></circle>
+            <circle class="mark f-cyan" cx="540" cy="220" r="7"><title>후보 A, 시행 3: #5</title></circle>
+            <text class="t-muted" x="556" y="104" font-size="12" font-weight="700">B</text>
+            <text class="t-muted" x="556" y="64" font-size="12" font-weight="700">C</text>
+            <text class="t-muted" x="556" y="144" font-size="12" font-weight="700">D</text>
+            <text class="t-muted" x="556" y="184" font-size="12" font-weight="700">E</text>
+            <text class="t-cyan" x="556" y="224" font-size="12" font-weight="700">A <tspan font-weight="400">1위 &#8594; 꼴찌</tspan></text>
+            <rect class="f-card" x="16" y="252" width="230" height="26" rx="13"/>
+            <text class="t-muted" x="131" y="269" font-size="11.5" text-anchor="middle">답변 엔트로피 0: <tspan class="t-ink" font-weight="700">높은 확신</tspan></text>
+            <rect class="f-card-cyan" x="280" y="252" width="384" height="26" rx="13"/>
+            <text class="t-muted" x="472" y="269" font-size="11.5" text-anchor="middle">자기 순위가 뒤섞임: <tspan class="t-cyan" font-weight="700">추론이 불안정</tspan></text>
+          </svg>
+          <figcaption><b>그림 1</b>같은 답, 정반대의 신호. 논문 첫머리 예시를 도식화했다. 다섯 후보는 같은 오답 &ldquo;20&rdquo;에 일치하지만, 모델이 자기 추론에 매기는 순위는 시행마다 바뀐다. 논문에서 가져온 것은 한 후보가 1위에서 꼴찌로 이동하는 부분뿐이고, 나머지 순위 경로는 설명을 위한 것이다.</figcaption>
+        </figure>
+
+        <h2>샘플링된 출력은 교환 가능하지 않다</h2>
+
+        <p>대부분의 블랙박스 불확실성 추정기는 응답을 여러 개 뽑아 서로 얼마나 다른지를 잰다. 서로 다른 답이 몇 개 나오는지, 혹은 임베딩 공간에서 응답이 얼마나 퍼져 있는지를 보는 식이다. 이 계산에서 응답들은 <strong>교환 가능(exchangeable)</strong>하다. 순서를 섞거나 라벨을 바꿔도 점수는 변하지 않는다. 그러나 분산이 똑같은 두 응답 집합도 전혀 다른 선호 순서를 담고 있을 수 있다. 한쪽에서는 모델이 일관되게 한 풀이를 최선으로 보고, 다른 쪽에서는 물을 때마다 다른 풀이를 고른다. 분산 지표는 둘을 같은 숫자로 뭉개 버린다. 우리는 <em>응답들이 얼마나 다른가</em>만이 아니라 <em>모델이 그것들을 얼마나 일관되게 순위 매기는가</em>를 묻고 싶었다.</p>
+
+        <p>이 점은 체계적 오류에서 가장 중요하다. 모든 샘플이 같은 오답에 도달하면 답변 엔트로피는 0이고, 샘플을 더 뽑아도 도움이 되지 않는다.</p>
+
+        <h2>구조적 불확실성이 실제로 측정하는 것</h2>
+
+        <p>핵심 아이디어는 모델이 <em>무엇을</em> 답하는지가 아니라 <em>자기 추론을 얼마나 안정적으로 평가하는지</em>를 들여다보는 것이다. 질문 하나가 주어지면 후보 N = 5개를 생성하는데, 각 후보는 서로 다른 프롬프트 템플릿(자기 점검을 포함한 단계별 풀이, 소리 내어 생각하기, 소크라테스식, 문제 분해, 유추)에서 나온다. 그래서 후보들은 표현만이 아니라 전략에서도 다르다. 그다음 같은 모델에게 온도 0에서 두 응답 중 어느 쪽이 더 나은지 묻는다. 로짓도, 외부 판정자도, 모델 내부 정보도 쓰지 않는다.</p>
+
+        <p>모든 쌍을 비교하는 대신, 각 시행은 후보들 위에서 균일 무작위 <strong>신장 트리(spanning tree)</strong>를 하나 뽑아 그 N &minus; 1개 간선만 질의한다. 모든 후보를 여전히 연결하는 가장 저렴한 그래프다. 이를 독립적으로 M번 반복하면 같은 다섯 응답에 대해 매번 다른 최소 질문 집합을 던지게 된다. 느슨하게 말하면 가중치가 아니라 비교 그래프에 적용한 Monte Carlo dropout과 비슷하다.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 -18 680 324" role="img" aria-label="파이프라인. 1단계: 다섯 개의 프롬프트 템플릿에서 후보 다섯 개를 샘플링한다. 2단계: 같은 모델이 무작위 신장 트리를 따라 쌍을 비교하며, 시행당 판정은 네 번이다. 3단계: Bradley-Terry가 모든 쌍을 채우고 PageRank가 이를 순위 분포로 바꾼다. 4단계: 다섯 번의 시행에 걸쳐 평균 순위의 엔트로피가 시행 내 부분과 시행 간 부분으로 나뉜다.">
+            <defs>
+              <marker id="su-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+              <marker id="su-ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+            </defs>
+            <!-- repeat loop -->
+            <path d="M428 38 C 428 4, 252 4, 252 36" class="s-copper flow" stroke-width="1.6" marker-end="url(#su-ahc)"/>
+            <text class="t-copper" x="340" y="-4" font-size="11" text-anchor="middle">시행마다 새 무작위 트리, M = 5회 시행</text>
+            <!-- stage 1 -->
+            <rect class="f-card" x="0" y="40" width="152" height="200" rx="14"/>
+            <text class="t-ink" x="76" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 샘플링</text>
+            <circle class="f-cyan-deep" cx="26" cy="88" r="5"/><text class="t-muted" x="40" y="92" font-size="11.5">자기 점검</text>
+            <circle class="f-cyan-deep" cx="26" cy="110" r="5"/><text class="t-muted" x="40" y="114" font-size="11.5">소리 내어 생각</text>
+            <circle class="f-cyan-deep" cx="26" cy="132" r="5"/><text class="t-muted" x="40" y="136" font-size="11.5">소크라테스식</text>
+            <circle class="f-cyan-deep" cx="26" cy="154" r="5"/><text class="t-muted" x="40" y="158" font-size="11.5">문제 분해</text>
+            <circle class="f-cyan-deep" cx="26" cy="176" r="5"/><text class="t-muted" x="40" y="180" font-size="11.5">유추</text>
+            <text class="t-ink" x="76" y="212" font-size="12" text-anchor="middle">후보 N = 5개</text>
+            <text class="t-faint" x="76" y="228" font-size="10.5" text-anchor="middle">프롬프트 템플릿당 하나</text>
+            <!-- stage 2 -->
+            <rect class="f-card-cyan" x="176" y="40" width="152" height="200" rx="14"/>
+            <text class="t-cyan" x="252" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 비교</text>
+            <line x1="252.0" y1="90.0" x2="297.7" y2="123.2" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="252.0" y1="90.0" x2="223.8" y2="176.8" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="297.7" y1="123.2" x2="223.8" y2="176.8" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="297.7" y1="123.2" x2="206.3" y2="123.2" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="280.2" y1="176.8" x2="223.8" y2="176.8" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="280.2" y1="176.8" x2="206.3" y2="123.2" class="s-line" stroke-dasharray="2 4"/>
+            <line x1="252.0" y1="90.0" x2="280.2" y2="176.8" class="s-cyan" stroke-width="2.5"/>
+            <line x1="252.0" y1="90.0" x2="206.3" y2="123.2" class="s-cyan" stroke-width="2.5"/>
+            <line x1="297.7" y1="123.2" x2="280.2" y2="176.8" class="s-cyan" stroke-width="2.5"/>
+            <line x1="223.8" y1="176.8" x2="206.3" y2="123.2" class="s-cyan" stroke-width="2.5"/>
+            <circle cx="252.0" cy="90.0" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="252.0" y="94.0" font-size="10" font-weight="700" text-anchor="middle">1</text>
+            <circle cx="297.7" cy="123.2" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="297.7" y="127.2" font-size="10" font-weight="700" text-anchor="middle">2</text>
+            <circle cx="280.2" cy="176.8" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="280.2" y="180.8" font-size="10" font-weight="700" text-anchor="middle">3</text>
+            <circle cx="223.8" cy="176.8" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="223.8" y="180.8" font-size="10" font-weight="700" text-anchor="middle">4</text>
+            <circle cx="206.3" cy="123.2" r="9" fill="#0a1830" stroke="#5eeaff" stroke-width="1.5"/><text class="t-ink" x="206.3" y="127.2" font-size="10" font-weight="700" text-anchor="middle">5</text>
+            <text class="t-ink" x="252" y="212" font-size="12" text-anchor="middle">무작위 신장 트리</text>
+            <text class="t-faint" x="252" y="228" font-size="10.5" text-anchor="middle">시행당 N &#8722; 1 = 4회 판정</text>
+            <!-- stage 3 -->
+            <rect class="f-card" x="352" y="40" width="152" height="200" rx="14"/>
+            <text class="t-ink" x="428" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 집계</text>
+            <line x1="378" y1="180" x2="478" y2="180" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-cyan" x="382" y="116" width="14" height="64" rx="2"><title>한 시행에서 후보 1의 도식상 순위 확률</title></rect>
+            <rect class="mark f-base" x="401" y="146" width="14" height="34" rx="2"><title>한 시행에서 후보 2의 도식상 순위 확률</title></rect>
+            <rect class="mark f-base" x="420" y="158" width="14" height="22" rx="2"><title>한 시행에서 후보 3의 도식상 순위 확률</title></rect>
+            <rect class="mark f-base" x="439" y="166" width="14" height="14" rx="2"><title>한 시행에서 후보 4의 도식상 순위 확률</title></rect>
+            <rect class="mark f-base" x="458" y="170" width="14" height="10" rx="2"><title>한 시행에서 후보 5의 도식상 순위 확률</title></rect>
+            <text class="t-faint" x="428" y="196" font-size="10.5" text-anchor="middle">후보별 &#960;<tspan font-size="8" dy="-4">(m)</tspan><tspan dy="4"> 분포</tspan></text>
+            <text class="t-ink" x="428" y="212" font-size="12" text-anchor="middle">Bradley-Terry + PageRank</text>
+            <text class="t-faint" x="428" y="228" font-size="10.5" text-anchor="middle">모든 쌍을 채운 뒤 순위화</text>
+            <!-- stage 4 -->
+            <rect class="f-card-cyan" x="528" y="40" width="152" height="200" rx="14"/>
+            <text class="t-cyan" x="604" y="64" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 분해</text>
+            <text class="t-ink" x="604" y="96" font-size="12.5" text-anchor="middle">전체 H[&#960;&#772;]</text>
+            <text class="t-faint" x="604" y="116" font-size="12" text-anchor="middle">=</text>
+            <rect class="f-hl-cyan" x="544" y="124" width="120" height="26" rx="8"/>
+            <text class="t-cyan" x="604" y="141" font-size="11.5" font-weight="700" text-anchor="middle">시행 내</text>
+            <text class="t-faint" x="604" y="164" font-size="12" text-anchor="middle">+</text>
+            <rect class="f-hl-rose" x="544" y="172" width="120" height="26" rx="8"/>
+            <text class="t-rose" x="604" y="189" font-size="11.5" font-weight="700" text-anchor="middle">시행 간</text>
+            <text class="t-faint" x="604" y="228" font-size="10.5" text-anchor="middle">M개 순위에 걸쳐</text>
+            <!-- arrows -->
+            <path d="M154 140 H172" class="s-cyan flow" stroke-width="2" marker-end="url(#su-ah)"/>
+            <path d="M330 140 H348" class="s-cyan flow" stroke-width="2" marker-end="url(#su-ah)"/>
+            <path d="M506 140 H524" class="s-cyan flow" stroke-width="2" marker-end="url(#su-ah)"/>
+            <!-- judge band -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip-teacher" x="182" y="250" width="34" height="38"/></g>
+            <text class="t-muted" x="226" y="266" font-size="11.5">같은 모델이 판정자: 온도 0에서 &#8220;둘 중 어느 쪽이 더 나은가?&#8221;</text>
+            <text class="t-faint" x="226" y="284" font-size="11">로짓도 외부 판정자도 없음. 질문당 생성 5회 + 판정 20회.</text>
+          </svg>
+          <figcaption><b>그림 2</b>구조적 불확실성 파이프라인. 각 시행은 균일 무작위 신장 트리 위의 N &#8722; 1개 비교만 묻는다. 이는 모든 후보를 여전히 연결하는 가장 저렴한 그래프다. 매번 새 트리로 반복하는 과정에서 모델의 선호가 유지되는지가 드러난다.</figcaption>
+        </figure>
+
+        <p>희소한 쌍대 판정은 <strong>PageRank 정규화를 결합한 Bradley-Terry 모델링</strong>으로 하나의 전역 순위 분포로 집계된다. Bradley-Terry는 각 후보에 잠재 효용 &theta;<sub>i</sub>를 부여하고 P(i가 j를 이김) = exp(&theta;<sub>i</sub>) / (exp(&theta;<sub>i</sub>) + exp(&theta;<sub>j</sub>))로 둔다. 트리의 비교 결과는 항상 완전한 전순서를 허용하므로, L2 페널티로 적합값이 유한하게 유지되도록 한다. 적합된 모델은 모든 쌍의 승리 확률을 채워 넣고, 약한 후보에서 강한 후보로 질량이 흐르는 PageRank가 이를 순위 분포 &pi;<sup>(m)</sup>로 바꾼다. M번의 시행에 걸쳐 &pi;&#772;를 평균 순위, H를 Shannon 엔트로피라 하면 다음과 같다.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 298" role="img" aria-label="분해식. 전체 구조적 불확실성, 즉 평균 순위의 엔트로피는 시행 내 부분(각 시행 순위의 평균 엔트로피)과 시행 간 부분(Jensen 간극)의 합이다. 두 가지 도식적 사례: 비일관적 확신은 각 시행이 서로 다른 1위에 몰려 있어 시행 내는 낮고 시행 간은 높다. 안정적 불확실은 모든 시행이 같은 방식으로 고르게 퍼져 있어 시행 내는 높고 시행 간은 낮다.">
+            <rect class="f-card" x="0" y="0" width="680" height="84" rx="14"/>
+            <text class="t-serif t-ink" x="120" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">StructU</text>
+            <text class="t-faint t-serif" x="218" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">=</text>
+            <text class="t-serif t-cyan" x="338" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">StructU<tspan font-size="12" dy="5">within</tspan></text>
+            <text class="t-faint t-serif" x="456" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">+</text>
+            <text class="t-serif t-rose" x="568" y="38" style="font-family:'DM Serif Display', Georgia, serif" font-size="19" text-anchor="middle">StructU<tspan font-size="12" dy="5">across</tspan></text>
+            <text class="t-muted" x="120" y="64" font-size="11" text-anchor="middle">H[&#960;&#772;], 평균 순위의 엔트로피</text>
+            <text class="t-muted" x="338" y="64" font-size="11" text-anchor="middle">(1/M) &#931;<tspan font-size="8" dy="3">m</tspan><tspan dy="-3"> H[&#960;</tspan><tspan font-size="8" dy="-4">(m)</tspan><tspan dy="4">], 시행 내 퍼짐</tspan></text>
+            <text class="t-muted" x="568" y="64" font-size="11" text-anchor="middle">Jensen 간극, 시행이 일치할 때만 0</text>
+            <rect class="f-card-rose" x="0" y="100" width="330" height="198" rx="14"/>
+            <text class="t-rose" x="18" y="126" font-size="11" font-weight="700" letter-spacing="1.4">비일관적 확신</text>
+            <line x1="16" y1="216" x2="74" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-rose" x="18" y="152" width="9" height="64" rx="1.5"><title>시행 1, 후보 1: 도식상 비율 0.80</title></rect>
+            <rect class="mark f-base" x="29" y="212" width="9" height="4" rx="1.5"><title>시행 1, 후보 2: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="40" y="212" width="9" height="4" rx="1.5"><title>시행 1, 후보 3: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="51" y="212" width="9" height="4" rx="1.5"><title>시행 1, 후보 4: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="62" y="212" width="9" height="4" rx="1.5"><title>시행 1, 후보 5: 도식상 비율 0.05</title></rect>
+            <text class="t-faint" x="44" y="232" font-size="10.5" text-anchor="middle">시행 1</text>
+            <line x1="86" y1="216" x2="144" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="88" y="212" width="9" height="4" rx="1.5"><title>시행 2, 후보 1: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="99" y="212" width="9" height="4" rx="1.5"><title>시행 2, 후보 2: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-rose" x="110" y="152" width="9" height="64" rx="1.5"><title>시행 2, 후보 3: 도식상 비율 0.80</title></rect>
+            <rect class="mark f-base" x="121" y="212" width="9" height="4" rx="1.5"><title>시행 2, 후보 4: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="132" y="212" width="9" height="4" rx="1.5"><title>시행 2, 후보 5: 도식상 비율 0.05</title></rect>
+            <text class="t-faint" x="114" y="232" font-size="10.5" text-anchor="middle">시행 2</text>
+            <line x1="156" y1="216" x2="214" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="158" y="212" width="9" height="4" rx="1.5"><title>시행 3, 후보 1: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="169" y="212" width="9" height="4" rx="1.5"><title>시행 3, 후보 2: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="180" y="212" width="9" height="4" rx="1.5"><title>시행 3, 후보 3: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-base" x="191" y="212" width="9" height="4" rx="1.5"><title>시행 3, 후보 4: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-rose" x="202" y="152" width="9" height="64" rx="1.5"><title>시행 3, 후보 5: 도식상 비율 0.80</title></rect>
+            <text class="t-faint" x="184" y="232" font-size="10.5" text-anchor="middle">시행 3</text>
+            <line x1="252" y1="216" x2="310" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-cyan" x="254" y="192" width="9" height="24" rx="1.5"><title>평균 순위, 후보 1: 도식상 비율 0.30</title></rect>
+            <rect class="mark f-cyan" x="265" y="212" width="9" height="4" rx="1.5"><title>평균 순위, 후보 2: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-cyan" x="276" y="192" width="9" height="24" rx="1.5"><title>평균 순위, 후보 3: 도식상 비율 0.30</title></rect>
+            <rect class="mark f-cyan" x="287" y="212" width="9" height="4" rx="1.5"><title>평균 순위, 후보 4: 도식상 비율 0.05</title></rect>
+            <rect class="mark f-cyan" x="298" y="192" width="9" height="24" rx="1.5"><title>평균 순위, 후보 5: 도식상 비율 0.30</title></rect>
+            <text class="t-ink" x="280" y="232" font-size="10.5" text-anchor="middle">평균 &#960;&#772;</text>
+            <text class="t-faint" x="238" y="196" font-size="14" text-anchor="middle">&#8594;</text>
+            <text class="t-ink" x="18" y="262" font-size="12">시행 내 <tspan class="t-cyan" font-weight="700">낮음</tspan> &#183; 시행 간 <tspan class="t-rose" font-weight="700">높음</tspan></text>
+            <text class="t-faint" x="18" y="280" font-size="11">매번 확신하지만 1위는 간선에 따라 바뀜</text>
+            <rect class="f-card-cyan" x="350" y="100" width="330" height="198" rx="14"/>
+            <text class="t-cyan" x="368" y="126" font-size="11" font-weight="700" letter-spacing="1.4">안정적 불확실</text>
+            <line x1="366" y1="216" x2="424" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="368" y="200" width="9" height="16" rx="1.5"><title>시행 1, 후보 1: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="379" y="200" width="9" height="16" rx="1.5"><title>시행 1, 후보 2: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="390" y="200" width="9" height="16" rx="1.5"><title>시행 1, 후보 3: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="401" y="200" width="9" height="16" rx="1.5"><title>시행 1, 후보 4: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="412" y="200" width="9" height="16" rx="1.5"><title>시행 1, 후보 5: 도식상 비율 0.20</title></rect>
+            <text class="t-faint" x="394" y="232" font-size="10.5" text-anchor="middle">시행 1</text>
+            <line x1="436" y1="216" x2="494" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="438" y="200" width="9" height="16" rx="1.5"><title>시행 2, 후보 1: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="449" y="200" width="9" height="16" rx="1.5"><title>시행 2, 후보 2: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="460" y="200" width="9" height="16" rx="1.5"><title>시행 2, 후보 3: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="471" y="200" width="9" height="16" rx="1.5"><title>시행 2, 후보 4: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="482" y="200" width="9" height="16" rx="1.5"><title>시행 2, 후보 5: 도식상 비율 0.20</title></rect>
+            <text class="t-faint" x="464" y="232" font-size="10.5" text-anchor="middle">시행 2</text>
+            <line x1="506" y1="216" x2="564" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-base" x="508" y="200" width="9" height="16" rx="1.5"><title>시행 3, 후보 1: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="519" y="200" width="9" height="16" rx="1.5"><title>시행 3, 후보 2: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="530" y="200" width="9" height="16" rx="1.5"><title>시행 3, 후보 3: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="541" y="200" width="9" height="16" rx="1.5"><title>시행 3, 후보 4: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-base" x="552" y="200" width="9" height="16" rx="1.5"><title>시행 3, 후보 5: 도식상 비율 0.20</title></rect>
+            <text class="t-faint" x="534" y="232" font-size="10.5" text-anchor="middle">시행 3</text>
+            <line x1="602" y1="216" x2="660" y2="216" class="s-line" stroke="rgba(140,190,255,0.45)"/>
+            <rect class="mark f-cyan" x="604" y="200" width="9" height="16" rx="1.5"><title>평균 순위, 후보 1: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-cyan" x="615" y="200" width="9" height="16" rx="1.5"><title>평균 순위, 후보 2: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-cyan" x="626" y="200" width="9" height="16" rx="1.5"><title>평균 순위, 후보 3: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-cyan" x="637" y="200" width="9" height="16" rx="1.5"><title>평균 순위, 후보 4: 도식상 비율 0.20</title></rect>
+            <rect class="mark f-cyan" x="648" y="200" width="9" height="16" rx="1.5"><title>평균 순위, 후보 5: 도식상 비율 0.20</title></rect>
+            <text class="t-ink" x="630" y="232" font-size="10.5" text-anchor="middle">평균 &#960;&#772;</text>
+            <text class="t-faint" x="588" y="196" font-size="14" text-anchor="middle">&#8594;</text>
+            <text class="t-ink" x="368" y="262" font-size="12">시행 내 <tspan class="t-cyan" font-weight="700">높음</tspan> &#183; 시행 간 <tspan class="t-rose" font-weight="700">낮음</tspan></text>
+            <text class="t-faint" x="368" y="280" font-size="11">모든 시행에서 같은 방식으로 고르게 퍼짐</text>
+          </svg>
+          <figcaption><b>그림 3</b>이 분해는 전적으로 관측된 순위 앙상블 위에서 정의된다. 두 도식적 사례는 불확실성이 어디에 있는지가 다르다. 이 분할은 모델이 안정적으로 확신하지 못하는 것인지, 불안정하게 확신하는 것인지를 알려 준다. 막대 높이는 설명을 위한 것이다.</figcaption>
+        </figure>
+
+        <p>시행 간 항은 Jensen 간극이다. 모든 시행이 같은 순위를 낼 때에만 0이 된다. 조심스럽게 말하면, 이는 고정된 프로토콜 아래에서 자기 선호(self-preference)가 보이는 관측 가능한 행동을 기술할 뿐이며, 모델의 근본적인 데이터 불확실성이나 파라미터 불확실성을 식별한다고 주장하지 않는다.</p>
+
+        <h2>두 성분, 두 가지 실패 양상</h2>
+
+        <p>이 분해는 전체 구조적 불확실성을 두 부분으로 나누며, 두 부분은 정확도와 서로 반대 방향으로 관련된다.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#f2a3a3"></i>시행 간(across-trial) 성분</span><span><i style="background:#5eeaff"></i>시행 내(within-trial) 성분</span></div>
+          <svg viewBox="0 0 680 212" role="img" aria-label="MATH-500에서 Claude Sonnet 4.5의 양방향 막대 차트. 문항별 정확도와의 Spearman 상관은 시행 간 성분이 마이너스 0.37, 시행 내 성분이 플러스 0.42이다.">
+            <g class="s-line" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="140.0" y1="20" x2="140.0" y2="168"/><line x1="240.0" y1="20" x2="240.0" y2="168"/>
+              <line x1="440.0" y1="20" x2="440.0" y2="168"/><line x1="540.0" y1="20" x2="540.0" y2="168"/>
+            </g>
+            <text class="t-faint" x="140.0" y="184" font-size="10.5" text-anchor="middle">&#8722;0.4</text>
+            <text class="t-faint" x="240.0" y="184" font-size="10.5" text-anchor="middle">&#8722;0.2</text>
+            <text class="t-faint" x="340" y="184" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="440.0" y="184" font-size="10.5" text-anchor="middle">+0.2</text>
+            <text class="t-faint" x="540.0" y="184" font-size="10.5" text-anchor="middle">+0.4</text>
+            <!-- across -->
+            <text class="t-rose" x="332" y="40" font-size="12" font-weight="700" text-anchor="end">시행 간 불안정성</text>
+            <rect class="mark f-rose" x="155.0" y="50" width="185.0" height="32" rx="4"><title>시행 간 성분과 정확도, Claude Sonnet 4.5, MATH-500: Spearman &#8722;0.37</title></rect>
+            <text x="165.0" y="71" font-size="13" font-weight="700" fill="#061127">&#8722;0.37</text>
+            <text class="t-ink" x="352" y="64" font-size="12">실패와 함께 나타남</text>
+            <text class="t-faint" x="352" y="80" font-size="11">결합 시 Self-ConsU에 더함</text>
+            <!-- within -->
+            <text class="t-cyan" x="348" y="112" font-size="12" font-weight="700">시행 내 모호성</text>
+            <rect class="mark f-cyan" x="340" y="122" width="210.0" height="32" rx="4"><title>시행 내 성분과 정확도, Claude Sonnet 4.5, MATH-500: Spearman +0.42</title></rect>
+            <text x="540.0" y="143" font-size="13" font-weight="700" fill="#061127" text-anchor="end">+0.42</text>
+            <text class="t-ink" x="328" y="136" font-size="12" text-anchor="end">성공과 함께 나타남</text>
+            <text class="t-faint" x="328" y="152" font-size="11" text-anchor="end">Self-ConsU에서 뺌</text>
+            <line x1="340" y1="20" x2="340" y2="168" stroke="rgba(140,190,255,0.6)" stroke-width="1.5"/>
+            <text class="t-faint" x="340" y="204" font-size="11" text-anchor="middle">문항별 정확도와의 Spearman 상관 &#183; MATH-500의 Claude Sonnet 4.5</text>
+          </svg>
+          <figcaption><b>그림 4</b>두 성분은 반대 방향을 가리킨다. 시행 간 불안정성은 오답과 함께 나타나고, 시행 내 모호성은 정답과 함께 나타난다. 후자는 그럴듯한 후보 여러 개가 경쟁 상태로 남아 있다는 해석과 들어맞는다. 이 패턴은 MMLU-Pro에서 약해지고 HotpotQA에서는 거의 0이다. 더하고 빼는 규칙은 전역적으로 고정되어 있으며, 과제나 모델별로 조정하지 않는다.</figcaption>
+        </figure>
+
+        <p>모든 시행이 확신에 찬 순위를 내지만 샘플링된 간선에 따라 1위가 바뀐다면, 모델은 <em>비일관적으로 확신하는</em>(inconsistently confident) 상태다(시행 간 높음, 시행 내 낮음). 모든 시행이 매번 같은 방식으로 질량을 고르게 퍼뜨린다면 <em>안정적으로 불확실한</em>(stably uncertain) 상태다(시행 간 낮음, 시행 내 높음). 숫자 하나로는 이 둘이 뒤섞인다.</p>
+
+        <p>정확도와의 비대칭은 가장 흥미로운 발견 중 하나다. <strong>시행 간 불안정성</strong>은 실패와 연관된다. <strong>시행 내 모호성</strong>은 수학 추론에서 반대로 움직인다. MATH-500의 Claude Sonnet 4.5에서 문항별 정확도와의 Spearman 상관은 시행 간 성분이 &minus;0.37, 시행 내 성분이 +0.42이다. 이는 그럴듯한 후보 여러 개가 경쟁 상태로 남아 있다는 해석과 들어맞지만, 우리는 이를 메커니즘이 아닌 패턴으로 제시한다. 이 경향은 MMLU-Pro에서 약해지고 HotpotQA에서는 거의 0이다.</p>
+
+        <div class="essay-pullquote">
+          <p>평가 사이의 불안정성은 신뢰할 수 없는 추론의 신호다. 평가 안의 모호성은 여러 후보가 경쟁 상태로 남아 있다는 해석과 들어맞는다. 이 구분이 중요한 이유는 둘이 정답 여부에 대해 정반대의 정보를 담고 있기 때문이다.</p>
+        </div>
+
+        <p>반대 부호는 자기 일관성 엔트로피(Self-ConsU)와 결합하는 실용적인 방식도 정해 준다. 시행 간 불확실성은 더하고, 시행 내 불확실성은 뺀다. 이 규칙은 전역적으로 고정되어 있으며, 과제나 모델별로 조정하지 않는다.</p>
+
+        <h2>풀이 예시: 일치하는 다섯 개의 오답</h2>
+
+        <p>논문 부록의 한 사례는 다시 소개할 만하다. Math-Synth는 중첩된 부정(negation)을 중심으로 만든, 검증된 문제 993개로 이루어진 합성 산술 벤치마크다. 한 문제는 &minus;(&minus;(&minus;(&minus;(&minus;(&minus;(&minus;(&minus;500) &times; 200)))))) + &minus;(&minus;(&minus;1))을 묻는다. 안쪽 부분은 100,000이고, 바깥의 여섯 번 부정을 거쳐도 양수로 남으므로 답은 100,001이다.</p>
+
+        <p>Claude Sonnet 4.5의 다섯 응답은 모두 &minus;99,999라고 답하므로 Self-ConsU는 0이다. 그러나 도달한 경로는 서로 다르다. 네 응답은 부정의 개수를 잘못 세고, 유추형 응답은 괄호 묶음을 잘못 파싱하며, 한 응답은 자기 점검을 하지만 같은 오류를 반복하고, 또 다른 응답은 검증을 전혀 하지 않는다. 이들에 대한 모델의 선호는 불안정하다. 20번의 쌍대 판정 가운데 신뢰도 점수의 80%가 65 이하이고(50은 선호 없음), 판정자는 어떤 시행에서는 "명료성"을 이유로 한 응답을, 다른 시행에서는 같은 이유로 그 경쟁 응답을 고르며, 한 응답의 PageRank 점수는 샘플링된 간선에 따라 0.055와 0.212 사이를 오간다. 같은 벤치마크에서 올바르게 풀린 문제(역시 Self-ConsU = 0)의 경우, 응답들은 표현만 다르고 20번의 판정에서 역전은 한 번도 없다.</p>
+
+        <figure class="fig">
+          <div class="fig-legend"><span><i style="background:#f2a3a3"></i>만장일치이면서 오답</span><span><i style="background:#5eeaff"></i>만장일치이면서 정답</span></div>
+          <svg viewBox="0 0 680 278" role="img" aria-label="Math-Synth, Claude Sonnet 4.5. 위: 다섯 응답이 서로 다른 오류 경로로 모두 마이너스 99,999라고 답한다. Self-ConsU는 0이고 선호 역전이 있으며, 시행 간 불확실성은 0.035다. 아래: 다섯 응답이 모두 정답을 내고 문체만 다르다. Self-ConsU는 0이고 역전이 없으며, 시행 간 불확실성은 약 0.001이다. 대략 30배 차이다.">
+            <rect class="f-card-rose" x="0" y="0" width="420" height="118" rx="14"/>
+            <text class="t-rose" x="18" y="24" font-size="11" font-weight="700" letter-spacing="1.4">만장일치, 그러나 오답</text>
+            <text class="t-muted" x="404" y="24" font-size="11" text-anchor="end">Self-ConsU = 0 &#183; 선호 역전 발생</text>
+            <rect class="f-card-rose" x="20" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="52" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="34" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="98" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="130" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-unsure" x="112" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="176" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="208" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-unsure" x="190" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="254" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="286" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-unsure" x="268" y="64" width="36" height="41"/></g>
+            <rect class="f-card-rose" x="332" y="36" width="64" height="22" rx="11"/><text class="t-rose t-mono" x="364" y="51" font-size="11" text-anchor="middle">&#8722;99,999</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-unsure" x="346" y="64" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="0" y="140" width="420" height="118" rx="14"/>
+            <text class="t-cyan" x="18" y="164" font-size="11" font-weight="700" letter-spacing="1.4">만장일치, 그리고 정답</text>
+            <text class="t-muted" x="404" y="164" font-size="11" text-anchor="end">Self-ConsU = 0 &#183; 역전 없음</text>
+            <rect class="f-card-cyan" x="20" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="52" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="34" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="98" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="130" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-happy" x="112" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="176" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="208" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-happy" x="190" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="254" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="286" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="268" y="204" width="36" height="41"/></g>
+            <rect class="f-card-cyan" x="332" y="176" width="64" height="22" rx="11"/><text class="t-cyan t-mono" x="364" y="191" font-size="11" text-anchor="middle">100,001</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip-happy" x="346" y="204" width="36" height="41"/></g>
+            <text class="t-muted" x="452" y="20" font-size="11" font-weight="700" letter-spacing="1.4">시행 간 불확실성</text>
+            <g class="s-line" stroke-width="1" stroke-dasharray="2 5">
+              <line x1="502.0" y1="32" x2="502.0" y2="250"/><line x1="552.0" y1="32" x2="552.0" y2="250"/><line x1="602.0" y1="32" x2="602.0" y2="250"/>
+            </g>
+            <line x1="452" y1="32" x2="452" y2="250" stroke="rgba(140,190,255,0.6)" stroke-width="1.5"/>
+            <rect class="mark f-rose" x="452" y="44" width="175.00000000000003" height="30" rx="4"><title>만장일치이면서 오답: StructU across = 0.035</title></rect>
+            <text class="t-rose" x="635.0" y="64" font-size="13" font-weight="700">0.035</text>
+            <text class="t-rose" x="460" y="94" font-size="11.5">신호가 켜짐</text>
+            <rect class="mark f-cyan" x="452" y="184" width="5.0" height="30" rx="2"><title>만장일치이면서 정답: StructU across 약 0.001</title></rect>
+            <text class="t-cyan" x="465.0" y="204" font-size="13" font-weight="700">&#8776;0.001</text>
+            <text class="t-cyan" x="460" y="234" font-size="11.5">적절히 잠잠함</text>
+            <text class="t-serif t-ink" x="590" y="146" font-size="26" style="font-family:'DM Serif Display', Georgia, serif" text-anchor="middle">~30&#215;</text>
+            <text class="t-faint" x="452" y="268" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="502.0" y="268" font-size="10.5" text-anchor="middle">0.01</text>
+            <text class="t-faint" x="552.0" y="268" font-size="10.5" text-anchor="middle">0.02</text>
+            <text class="t-faint" x="602.0" y="268" font-size="10.5" text-anchor="middle">0.03</text>
+            <text class="t-faint" x="18" y="133" font-size="10.5">같은 벤치마크, 같은 모델, 같은 답변 엔트로피</text>
+          </svg>
+          <figcaption><b>그림 5</b>Math-Synth, Claude Sonnet 4.5(논문 부록의 풀이 예시). 표면상의 일치는 똑같지만 시행 간 불확실성은 대략 30&times; 차이가 난다. 틀린 다섯 응답은 서로 다른 잘못된 경로로 &#8722;99,999에 도달하고, 이들에 대한 모델의 선호는 뒤집힌다. 맞은 다섯 응답은 표현만 다르다.</figcaption>
+        </figure>
+
+        <p>답변 엔트로피가 똑같은데도 나타나는 이 격차가 논문 주장의 축소판이다. 일관되게 맞을 때는 선호가 안정적이고, 서로 다른 잘못된 경로를 거쳐 일관되게 틀릴 때는 선호가 흔들린다.</p>
+
+        <h2>분산 기반 베이스라인과의 비교</h2>
+
+        <p>평가는 LLM 다섯 개(Claude Sonnet 4.5, gpt-oss-20b, Qwen 3 32B, Amazon Nova Premier, DeepSeek R1)와 벤치마크 여덟 개를 다룬다. 수학은 Math-Synth, MATH-500, AMC-23, AIME-24, AIME-25, 지식은 MMLU-Pro, 사실 검색은 HotpotQA와 TruthfulQA다. 베이스라인은 같은 다섯 샘플을 사용한다. 답변 엔트로피(Self-ConsU), 임베딩 분산(SemanticU), 프롬프트로 이끌어 낸 신뢰도(VerbalizedU)다. 주 지표는 선택적 예측(selective prediction, Sel-AUC)이다.</p>
+
+        <p>핵심 결과는 대체가 아니라 상호 보완이다. 결합 추정기(구조적 불확실성 + Self-ConsU)는 Math-Synth, MATH-500, AMC-23, MMLU-Pro, TruthfulQA에서 최고 또는 차선이다. Self-ConsU 대비 향상폭은 답변 일치도가 가장 정보를 주지 못하는 곳, 즉 어려운 경시 문제를 푸는 약한 모델에서 가장 크다. AIME-25의 Qwen 3 32B에서 +12.0%, AMC-23의 Amazon Nova Premier에서 +13.4%다. 또한 이 신호는 분산을 다시 인코딩한 것이 아니라 새로운 정보다. 40개 모델-데이터셋 쌍 전체에서 SemanticU와 거의 직교하고(중앙값 |&rho;| = 0.10), 두 성분은 Self-ConsU와 서로 반대 방향으로 상관된다(시행 내 &rho; = &minus;0.26, 시행 간 +0.15).</p>
+
+        <h2>신호는 인공물인가?</h2>
+
+        <p>구성 요소가 이렇게 많으면 파이프라인 자체가 신호를 만들어 내는 것은 아닌지 물어야 한다. 다른 구성 요소는 모두 고정하고 모델의 판정만 무작위 판정으로 바꾸면, Math-Synth AUROC가 평균적으로 시행 내 성분에서 0.320, 시행 간 성분에서 0.238 떨어진다. Claude의 경우 시행 내 AUROC가 0.984에서 우연 수준인 0.488로 떨어진다. 길이도 설명이 되지 못한다. MATH-500에서 길이 선호는 약하고 일관되지 않으며(평균 Cohen's d = 0.19, 게다가 gpt-oss-20b는 <em>더 짧은</em> 응답을 선호한다), 길이를 통제해도 시행 내 성분과 정확도의 관계가 평균 62% 유지된다. 단순히 계산량을 더 쓴 효과도 아니다. DeepSeek R1과 AIME-25에서 생성 5회와 쌍대 판정 20회(총 25회 호출)는 Sel-AUC 0.728에 이르는 반면, 새로 생성한 25개 샘플로 계산한 Self-ConsU는 0.717이다. 같은 답변 분포에서 더 많이 뽑는 것으로는 다른 종류의 질문이 주는 것을 얻을 수 없다.</p>
+
+        <h2>신호가 무너지는 경우</h2>
+
+        <p>구조적 불확실성은 만능 신뢰도 추정기가 아니며, 그 한계를 파악하는 것 자체가 하나의 기여다. <strong>수학 추론</strong>에서는 답변 분산에 강한 보완 정보를 더한다.</p>
+
+        <p><strong>사실 검색</strong>(HotpotQA)에서는 구조 신호가 <em>균일 분포 쪽으로 붕괴한다</em>. 시행 내 엔트로피는 정답 문항과 오답 문항 모두에서 최댓값 log 5 &asymp; 1.61에 머물고, 시행 간 엔트로피는 거의 0이다. 모델이 다섯 응답 모두에 매 시행 같은 방식으로 거의 동일한 선호를 준다는 뜻이다. 문서가 검색 경로를 고정해 버리면 프롬프트 템플릿을 달리해도 다른 추론 경로가 나올 수 없으므로, 후보들은 표현만 다르다. 여기서는 가장 강한 모델들에서 분산 지표가 이긴다(Claude의 경우 Sel-AUC가 Self-ConsU 0.839, 결합 0.742).</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 290" role="img" aria-label="과제 유형이 신호의 유용성을 결정한다. 추론 과제: 구조적 불확실성이 분산 지표를 보완한다. 지식 과제: 결합 추정기는 여전히 도움이 되지만 성분 상관은 약해진다. 검색 과제, HotpotQA: 신호가 붕괴한다. 시행 내 엔트로피는 정답과 오답 문항 모두에서 최댓값 log 5, 약 1.61에 머물고, 시행 간 엔트로피는 거의 0이며, Claude의 경우 Self-ConsU가 Sel-AUC 0.839로 결합 추정기의 0.742보다 높다.">
+            <rect class="f-card-cyan" x="0" y="0" width="212" height="110" rx="14"/>
+            <text class="t-cyan" x="16" y="26" font-size="11" font-weight="700" letter-spacing="1.4">추론</text>
+            <text class="t-muted" x="16" y="44" font-size="11">MATH, AMC, AIME</text>
+            <text class="t-ink" x="16" y="78" font-size="12">분산 지표를 보완</text>
+            <text class="t-faint" x="16" y="96" font-size="11">추가 정보가 큼</text>
+            <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="164" y="10" width="34" height="39"/></g>
+            <rect class="f-card" x="234" y="0" width="212" height="110" rx="14"/>
+            <text class="t-ink" x="250" y="26" font-size="11" font-weight="700" letter-spacing="1.4">지식</text>
+            <text class="t-muted" x="250" y="44" font-size="11">MMLU-Pro, TruthfulQA</text>
+            <text class="t-ink" x="250" y="78" font-size="12">결합은 여전히 도움</text>
+            <text class="t-faint" x="250" y="96" font-size="11">성분 상관은 약해짐</text>
+            <g class="bob bob-2" style="color:#22b5d1"><use href="#pip" x="398" y="10" width="34" height="39"/></g>
+            <rect class="f-card-rose" x="468" y="0" width="212" height="110" rx="14"/>
+            <text class="t-rose" x="484" y="26" font-size="11" font-weight="700" letter-spacing="1.4">검색</text>
+            <text class="t-muted" x="484" y="44" font-size="11">HotpotQA</text>
+            <text class="t-ink" x="484" y="78" font-size="12">구조 신호가 붕괴</text>
+            <text class="t-faint" x="484" y="96" font-size="11">강한 모델에선 분산 지표가 우세</text>
+            <g class="bob bob-3" style="color:#22b5d1"><use href="#pip-unsure" x="632" y="10" width="34" height="39"/></g>
+            <path d="M574 112 V128" class="s-rose" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <!-- detail panel -->
+            <rect class="f-card" x="0" y="130" width="680" height="160" rx="14"/>
+            <text class="t-rose" x="18" y="156" font-size="11" font-weight="700" letter-spacing="1.4">HOTPOTQA: 모든 시행이 같은 방식으로 고르게 퍼짐</text>
+            <text class="t-faint" x="304" y="180" font-size="10" text-anchor="end">최댓값 log 5 &#8776; 1.61</text>
+            <line x1="304" y1="184" x2="304" y2="270" stroke="rgba(242,163,163,0.7)" stroke-dasharray="3 3"/>
+            <text class="t-muted" x="18" y="203" font-size="11.5">시행 내, 정답</text>
+            <rect class="mark f-cyan" x="124" y="192" width="180" height="14" rx="3"><title>정답 문항의 HotpotQA 시행 내 엔트로피: 최댓값 log 5 &#8776; 1.61</title></rect>
+            <text class="t-muted" x="18" y="229" font-size="11.5">시행 내, 오답</text>
+            <rect class="mark f-cyan" x="124" y="218" width="180" height="14" rx="3"><title>오답 문항의 HotpotQA 시행 내 엔트로피: 역시 최댓값</title></rect>
+            <text class="t-muted" x="18" y="255" font-size="11.5">시행 간</text>
+            <rect class="mark f-rose" x="124" y="244" width="3" height="14" rx="1"><title>HotpotQA 시행 간 엔트로피: 거의 0</title></rect>
+            <text class="t-rose" x="134" y="255" font-size="11">거의 0</text>
+            <text class="t-faint" x="18" y="280" font-size="10.5">정답과 오답이 똑같아 보임: 신호 없음</text>
+            <line x1="340" y1="170" x2="340" y2="276" class="s-line"/>
+            <text class="t-muted" x="362" y="180" font-size="11">Sel-AUC, Claude Sonnet 4.5</text>
+            <text class="t-muted" x="362" y="210" font-size="11.5">Self-ConsU</text>
+            <rect class="mark f-base" x="452" y="199" width="151" height="14" rx="3"><title>HotpotQA, Claude Sonnet 4.5, Self-ConsU Sel-AUC: 0.839</title></rect>
+            <text class="t-ink" x="611" y="210" font-size="12" font-weight="700">0.839</text>
+            <text class="t-muted" x="362" y="240" font-size="11.5">결합</text>
+            <rect class="mark f-cyan" x="452" y="229" width="134" height="14" rx="3"><title>HotpotQA, Claude Sonnet 4.5, 결합 추정기 Sel-AUC: 0.742</title></rect>
+            <text class="t-muted" x="594" y="240" font-size="12" font-weight="700">0.742</text>
+            <text class="t-faint" x="362" y="270" font-size="10.5">여기서는 분산 지표가 더 나은 신호</text>
+          </svg>
+          <figcaption><b>그림 6</b>과제 유형(regime)이 구조적 불확실성의 유용성을 결정한다. HotpotQA에서는 문서가 검색 경로를 고정하므로 프롬프트 템플릿을 달리해도 표현만 다른 후보가 나오고, 그래서 모델은 다섯 후보 모두에 매 시행 같은 방식으로 거의 동일한 선호를 준다.</figcaption>
+        </figure>
+
+        <div class="essay-insight">
+          <div class="essay-insight-label">핵심 통찰</div>
+          <p>이러한 유형 민감성은 그 자체로 진단 정보가 된다. 검색 과제에서 나타나는 <strong>구조적 불확실성의 붕괴</strong>는 추론 수준의 일관성 평가가 더 이상 쓸모없어지는 경계를 표시한다. 따라서 구조적 불확실성은 만능 지표라기보다 <strong>과제 유형에 민감한 평가자(regime-sensitive evaluator)</strong>다. 확인 비용도 적다. 새 과제에서 파일럿 질문 20개의 시행 간 불확실성을 평균하면, 다섯 모델 모두에서 적어도 98%의 경우 과제 유형을 올바르게 분류한다.</p>
+        </div>
+
+        <p>다른 한계도 분명히 적어 둔다. 이 방법은 질문당 N번의 생성과 M(N &minus; 1)번의 판정이 필요하므로(N = 5, M = 5일 때 20번), 지연 시간이 중요한 경로에는 맞지 않는다. 모델이 자기 출력을 판정하므로 신호는 모델의 편향을 그대로 물려받는다. 이는 행동 신호이지 정답의 보증서가 아니다. 후보가 많다고 자동으로 좋아지지도 않는다(N = 10이 N = 5보다 나빴다). 그리고 우리는 검증 가능한 단답형 과제만 실험했다.</p>
+
+        <h2>논리 추론 평가에서 이것이 중요한 이유</h2>
+
+        <p>자기 일관성(self-consistency)은 LLM 추론에서 가장 널리 쓰이는 사후 신뢰도 신호이며, 오류가 다양할 때 잘 작동한다. 그 사각지대는 <strong>일치를 만들어 내는 체계적 오류</strong>다. 부정 예시처럼 서로 다른 잘못된 경로를 거친 같은 오답은 불확실성 0으로 채점된다. 자기 추론에 대한 모델 자신의 <em>선호</em>가 얼마나 안정적인지를 살피면, 답변 수준 지표로는 볼 수 없는 종류의 비일관성을 잡아낼 수 있다.</p>
+
+        <p>배포 관점에서 나는 이 방법을 자기 일관성을 대체하기보다 그 위에 얹어 쓰겠다. 최소 추론 비용보다 선택적 예측의 품질이 더 중요한 곳에서 그렇게 하고, 먼저 파일럿 점검을 돌려 선호 그래프가 붕괴했다면 분산 지표로 돌아가겠다. "샘플들이 일치한다"는 것은 답변 분포에 관한 진술이지, 그 답을 만들어 낸 추론에 관한 진술이 아니다.</p>
+
+        <p>더 넓은 함의는 LLM 추론을 평가하려면 모델이 무엇을 말하는지를 넘어, 자기가 말한 것을 얼마나 일관되게 평가하는지까지 보아야 한다는 것이다. <strong>추론 경로에 대한 판단의 일관성은 최종 답변의 일관성과 다른 신호다</strong>. 그리고 잘못된 이유로도 답이 일치할 수 있는 추론 과제에서, 이 신호는 일치가 가리는 오류를 잡아낼 수 있다.</p>
+      </div>
+
+      <footer class="essay-footer">
+        <div class="essay-related">
+          <h3>관련 논문</h3>
+          <div class="essay-papers">
+            <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">EMNLP</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Structural Uncertainty from Self-Preference in Black-Box Language Models</span>
+                <span class="essay-paper-venue">EMNLP 2026 &middot; ICLR 워크숍 논문의 본회의 버전</span>
+              </div>
+            </a>
+            <a href="https://openreview.net/forum?id=YMwow5RQgP" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">ICLR</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Quantifying Consistency in LLM Logical Reasoning via Structural Uncertainty</span>
+                <span class="essay-paper-venue">ICLR 2026 Workshop on Logical Reasoning of LLMs &middot; Best Paper</span>
+              </div>
+            </a>
+            <a href="https://openreview.net/forum?id=CdxeuFBAUD" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">NeurIPS</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Can LLMs Reliably Evaluate Themselves? A Probabilistic VC Framework</span>
+                <span class="essay-paper-venue">NeurIPS 2025 워크숍 &middot; 상호 보완적인 PVC/C-PVC 프레임워크</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-more">
+          <h3>다른 에세이</h3>
+          <div class="essay-more-grid">
+            <a href="knowing-when-to-ask.ko.html" class="essay-more-card">
+              <span class="essay-more-title">물어야 할 때를 아는 것: 언어 에이전트를 위한 자기 게이트(self-gated) 명확화 질문</span>
+              <span class="essay-more-desc">명확화 질문을 행동 공간 안에 넣는다. 얼마나 자주 묻는지가 아니라 <em>어디서</em> 물을지를 고르는 에이전트.</span>
+            </a>
+            <a href="why-consensus-is-not-correctness.ko.html" class="essay-more-card">
+              <span class="essay-more-title">멀티 에이전트 AI에서 합의는 정답이 아니다</span>
+              <span class="essay-more-desc">에이전트들이 만장일치로 오답에 동의할 때, conformal prediction은 보정된 실행 또는 상위 보고(escalate) 결정을 제공한다.</span>
+            </a>
+            <a href="reliable-reasoning-requires-more-than-accuracy.ko.html" class="essay-more-card">
+              <span class="essay-more-title">신뢰할 수 있는 추론에는 정확도 이상의 것이 필요하다</span>
+              <span class="essay-more-desc">자기 평가에 대한 확률적 VC 관점, 그리고 판정자 기준에 대한 범주별 감사가 알려 줄 수 있는 것과 없는 것.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-actions">
+          <a href="https://scholar.google.com/citations?user=HMLtAoMAAAAJ" target="_blank" rel="noopener" class="essay-action-btn">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/jae-oh-woo-45666829" target="_blank" rel="noopener" class="essay-action-btn">LinkedIn</a>
+          <a href="../#contact" class="essay-action-btn">연락하기</a>
+        </div>
+
+        <a href="../#essays" class="essay-back">&larr; 모든 에세이로 돌아가기</a>
+      </footer>
+    </div>
+  </article>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/network.js"></script>
+</body>
+</html>

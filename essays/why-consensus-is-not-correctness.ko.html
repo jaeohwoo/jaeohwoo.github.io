@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>멀티 에이전트 AI에서 합의는 정답이 아니다 | Jae Oh Woo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/essay.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/essay-theme.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/future.css">
+  <link rel="stylesheet" href="../css/figures.css">
+  <link rel="stylesheet" href="../css/lang.css">
+  <link rel="alternate" hreflang="en" href="why-consensus-is-not-correctness.html">
+  <link rel="alternate" hreflang="ko" href="why-consensus-is-not-correctness.ko.html">
+  <style>html[lang="ko"] .essay-more-title, html[lang="ko"] .essay-more-desc, html[lang="ko"] .diagram-compare-item, html[lang="ko"] .essay-paper-venue, html[lang="ko"] .essay-diagram-caption { word-break: keep-all; }</style>
+</head>
+<body>
+<!-- Pip, the pipeline mascot. Paste this block once, right after <body>, in any page that uses
+     <use href="#pip">, #pip-unsure, #pip-happy or #pip-teacher. Color comes from `color:` (currentColor). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pip-body" viewBox="0 0 64 72">
+      <line x1="32" y1="7" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4" fill="currentColor"/>
+      <rect x="8" y="15" width="48" height="42" rx="16" fill="currentColor"/>
+      <rect x="14" y="23" width="36" height="24" rx="11" fill="#0a1830"/>
+      <rect x="17" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <rect x="38" y="57" width="9" height="8" rx="4" fill="currentColor"/>
+      <ellipse cx="11" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+      <ellipse cx="53" cy="47" rx="3" ry="2" fill="#ff9fb3" opacity="0.55"/>
+    </symbol>
+    <symbol id="pip" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.4" fill="#fff"/><circle cx="39" cy="34" r="3.4" fill="#fff"/></g>
+      <path d="M27 40 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pip-happy" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <path d="M21 35 q4 -5 8 0 M35 35 q4 -5 8 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M26 39 q6 6 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M58 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="pip-unsure" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <g class="blink"><circle cx="25" cy="34" r="3.2" fill="#fff"/><circle cx="39" cy="34" r="3.2" fill="#fff"/></g>
+      <path d="M27 41.5 q2.5 -2 5 0 q2.5 2 5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M50 18 q3 5 0 7 q-3 -2 0 -7 z" fill="#9fdcff"/>
+    </symbol>
+    <symbol id="pip-teacher" viewBox="0 0 64 72">
+      <use href="#pip-body"/>
+      <circle cx="25" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="39" cy="34" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="31" y1="34" x2="33" y2="34" stroke="#fff" stroke-width="2"/>
+      <g class="blink"><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="39" cy="34" r="2.4" fill="#fff"/></g>
+      <path d="M28 42 h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M14 14 l18 -8 l18 8 l-18 8 z" fill="#1d2a44" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="47" y1="13" x2="47" y2="22" stroke="#ffe08a" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../" class="nav-name">Jae Oh Woo</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../#essays">&larr; 에세이</a></li>
+        <li><a class="lang-toggle" href="why-consensus-is-not-correctness.html" hreflang="en" lang="en"><span class="lang-dot"></span>English</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="essay-page">
+    <div class="essay-container">
+      <header class="essay-header">
+        <time class="essay-meta">2026년 4월 처음 게시 &middot; 2026년 10월 수정</time>
+        <h1 class="essay-page-title">멀티 에이전트 AI에서 합의는 정답이 아니다</h1>
+        <p class="essay-subtitle">에이전트들이 만장일치로 틀린 답에 동의할 때, 진짜 물어야 할 것은 누가 토론에서 이겼느냐가 아니다. 언제 행동해도 안전한가이다.</p>
+        <p class="essay-basis"><a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener">From Debate to Decision (EMNLP 2026)</a>에 기반한 글이다. EMNLP 2026 버전에 맞추어 내용을 확장했다.</p>
+        <div class="essay-author">
+          <img src="https://avatars.githubusercontent.com/u/1177142?v=4" alt="Jae Oh Woo" class="essay-author-img">
+          <div class="essay-author-info">
+            <span class="essay-author-name"><a href="../">Jae Oh Woo</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="essay-body">
+
+        <section class="glance" aria-label="한눈에 보기">
+          <span class="glance-label">한눈에 보기</span>
+          <p class="glance-headline">세 에이전트가 합의하고도 틀릴 수 있다. <em>언제 행동해도 안전한지</em>를 정하는 것은 투표가 아니라 보정된 예측 집합이다.</p>
+          <svg viewBox="0 0 680 212" role="img" aria-label="0라운드에서 세 에이전트의 의견이 갈리고, 토론을 거쳐 3라운드에서는 만장일치로 오답 C를 고른다. 컨포멀 게이트는 보정된 임계값을 넘는 모든 선택지, 여기서는 B와 C를 남긴다. 그래서 시스템은 바로 행동하지 않고 두 후보를 사람 검토자에게 이관한다.">
+            <defs>
+              <marker id="g-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#eaa26c"/></marker>
+              <marker id="g-ahl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="rgba(140,190,255,0.5)"/></marker>
+            </defs>
+            <!-- debate rounds -->
+            <rect class="f-card" x="0" y="0" width="290" height="62" rx="12"/>
+            <text class="t-muted" x="14" y="25" font-size="11">0라운드</text>
+            <text class="t-mono" x="96" y="26" font-size="15" fill="#22b5d1">A</text>
+            <text class="t-mono" x="126" y="26" font-size="15" fill="#9187d6">C</text>
+            <text class="t-mono" x="156" y="26" font-size="15" fill="#8fa3c2">B</text>
+            <text class="t-faint" x="200" y="25" font-size="11">의견 불일치</text>
+            <text class="t-muted" x="14" y="49" font-size="11">3라운드</text>
+            <text class="t-rose t-mono" x="96" y="50" font-size="15">C</text>
+            <text class="t-rose t-mono" x="126" y="50" font-size="15">C</text>
+            <text class="t-rose t-mono" x="156" y="50" font-size="15">C</text>
+            <text class="t-rose" x="200" y="49" font-size="11" font-weight="700">만장일치 &#10007;</text>
+            <!-- three agents -->
+            <g class="bob" style="color:#22b5d1"><use href="#pip" x="20" y="92" width="58" height="65"/></g>
+            <g class="bob bob-2" style="color:#9187d6"><use href="#pip" x="115" y="92" width="58" height="65"/></g>
+            <g class="bob bob-3" style="color:#8fa3c2"><use href="#pip" x="210" y="92" width="58" height="65"/></g>
+            <circle class="f-card-rose" cx="74" cy="84" r="10"/><text class="t-rose t-mono" x="74" y="88.5" font-size="12" text-anchor="middle">C</text>
+            <circle class="f-card-rose" cx="169" cy="84" r="10"/><text class="t-rose t-mono" x="169" y="88.5" font-size="12" text-anchor="middle">C</text>
+            <circle class="f-card-rose" cx="264" cy="84" r="10"/><text class="t-rose t-mono" x="264" y="88.5" font-size="12" text-anchor="middle">C</text>
+            <text class="t-faint" x="49" y="176" font-size="10.5" text-anchor="middle">Haiku 4.5</text>
+            <text class="t-faint" x="144" y="176" font-size="10.5" text-anchor="middle">DeepSeek-R1</text>
+            <text class="t-faint" x="239" y="176" font-size="10.5" text-anchor="middle">Qwen-3 32B</text>
+            <text class="t-rose" x="145" y="204" font-size="11.5" text-anchor="middle">확신에 찬 만장일치, 그러나 오답</text>
+            <!-- into the gate -->
+            <path class="s-line flow" d="M298 120 H336" stroke-width="2"/>
+            <path d="M336 114 l9 6 l-9 6" class="s-line" stroke-width="2"/>
+            <!-- conformal gate -->
+            <rect class="f-card-cyan" x="350" y="10" width="140" height="180" rx="14"/>
+            <text class="t-cyan" x="420" y="33" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">컨포멀 게이트</text>
+            <text class="t-faint" x="420" y="50" font-size="10" text-anchor="middle">통합된 확률</text>
+            <rect class="f-base" x="372" y="130" width="18" height="8" rx="2"/>
+            <rect class="f-cyan" x="398" y="86" width="18" height="52" rx="2"/>
+            <rect class="f-cyan" x="424" y="66" width="18" height="72" rx="2"/>
+            <rect class="f-base" x="450" y="132" width="18" height="6" rx="2"/>
+            <line x1="364" y1="104" x2="476" y2="104" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <line x1="364" y1="138" x2="476" y2="138" class="s-line"/>
+            <text class="t-faint t-mono" x="381" y="153" font-size="10.5" text-anchor="middle">A</text>
+            <text class="t-cyan t-mono" x="407" y="153" font-size="10.5" text-anchor="middle">B</text>
+            <text class="t-cyan t-mono" x="433" y="153" font-size="10.5" text-anchor="middle">C</text>
+            <text class="t-faint t-mono" x="459" y="153" font-size="10.5" text-anchor="middle">D</text>
+            <text class="t-ink t-mono" x="420" y="177" font-size="13" text-anchor="middle">집합 {B, C}</text>
+            <!-- fork -->
+            <path d="M492 100 C 510 100, 508 46, 524 46" class="s-line" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#g-ahl)"/>
+            <path d="M492 100 C 510 100, 508 140, 524 140" class="s-copper flow" stroke-width="2" marker-end="url(#g-ah)"/>
+            <!-- act -->
+            <rect class="f-card" x="530" y="12" width="150" height="66" rx="12"/>
+            <text class="t-cyan" x="546" y="36" font-size="10.5" font-weight="700" letter-spacing="1.2">선택지 1개</text>
+            <text class="t-muted" x="546" y="57" font-size="12.5">바로 실행</text>
+            <g class="bob" style="color:#22b5d1" opacity="0.75"><use href="#pip-happy" x="630" y="24" width="38" height="43"/></g>
+            <!-- escalate -->
+            <rect class="f-card-copper" x="530" y="98" width="150" height="92" rx="12"/>
+            <text class="t-copper" x="546" y="121" font-size="10.5" font-weight="700" letter-spacing="1.2">2개 이상</text>
+            <text class="t-ink" x="546" y="143" font-size="12">후보와 이관</text>
+            <text class="t-ink t-mono" x="546" y="163" font-size="12.5">{B, C}</text>
+            <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="628" y="124" width="44" height="50"/></g>
+            <text class="t-faint" x="605" y="204" font-size="10.5" text-anchor="middle">사람이 결정한다</text>
+          </svg>
+          <div class="glance-stats">
+            <div class="stat stat--rose"><span class="stat-num">23.9%</span><span class="stat-txt">처음에 의견이 갈렸던 MMLU-Pro 문항 중 만장일치 오답 합의로 끝나는 비율</span></div>
+            <div class="stat"><span class="stat-num">81.9%</span><span class="stat-txt">마지막 라운드 오답 합의 사례 중 비단일 집합을 받는 비율 (586건 중 480건)</span></div>
+            <div class="stat stat--warm"><span class="stat-num">+22.1<small> pts</small></span><span class="stat-txt">마지막 라운드 이전 법학(Law) 정확도: 컨포멀 90.0% 대 합의 67.9%</span></div>
+            <div class="stat"><span class="stat-num">2<small> / 4,158</small></span><span class="stat-txt">&alpha;=0.05에서 새로운 오답 단일 집합이 되는 테스트 문항 수</span></div>
+          </div>
+        </section>
+
+        <p>멀티 에이전트 토론(multi-agent debate)은 LLM의 추론을 개선한다. 여러 라운드에 걸쳐 숙의하는 동안 에이전트들은 믿음을 갱신하고, 서로의 추론을 반박하며, 흔히 하나의 답으로 수렴한다. 이 수렴은 안심을 준다. 서로 다른 세 모델이 동의한다면 그 답은 맞을 것처럼 느껴진다.</p>
+
+        <p>그렇지 않은 경우만 빼면 말이다. <strong>에이전트 간의 합의는 정보가 될 수는 있지만, 안전한 자동 행동을 뒷받침하기에 충분한 증거는 아니다.</strong> 모델들이 사회적 강화(social reinforcement)를 통해 오답으로 수렴하면, 합의 기반 중단(consensus-based stopping)은 그 오류를 되돌릴 방법이 없는 자동 행동으로 확정한다. 우리의 <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener">EMNLP 2026 논문</a>에서 MMLU-Pro를 분석한 결과, <strong>처음에 의견이 갈린 사례의 23.9%가 만장일치 오답 합의로 끝났다</strong>. 에이전트들은 처음에는 서로 다른 답을 내고, 토론하고, 수렴하고, 겉보기에 높은 확신으로 틀린 답에 동의한다.</p>
+
+        <div class="essay-diagram">
+          <div class="diagram-compare">
+            <div class="diagram-compare-col diagram-compare-col--left">
+              <span class="diagram-compare-title">합의 기반 중단</span>
+              <div class="diagram-compare-item">토론을 하나의 점 추정(다수결 또는 argmax)으로 축약한다</div>
+              <div class="diagram-compare-item">합의를 중단 신호로 쓴다</div>
+              <div class="diagram-compare-item">이관 0%: 항상 확정한다</div>
+              <div class="diagram-compare-item">오류율 최대 32.1%</div>
+            </div>
+            <div class="diagram-compare-col diagram-compare-col--right">
+              <span class="diagram-compare-title">컨포멀 중단</span>
+              <div class="diagram-compare-item">보정된 예측 집합을 만든다</div>
+              <div class="diagram-compare-item">단일 집합이면 행동하고, 더 큰 집합이면 이관한다</div>
+              <div class="diagram-compare-item">불확실한 사례를 사람의 검토로 넘긴다</div>
+              <div class="diagram-compare-item">마지막 라운드 이전에 해결된 사례에서 정확도 90.0–96.8%</div>
+            </div>
+          </div>
+          <p class="essay-diagram-caption">보정된 거부 없이 행동할 때의 비용</p>
+        </div>
+
+        <h2>토론은 어떻게 스스로 오답을 설득해 내는가</h2>
+
+        <p>일반적인 토론 프로토콜에서 각 에이전트는 이전 라운드의 요약을 보고 다시 답한다. 이것이 토론의 핵심이다. 어떤 단계를 놓친 에이전트가 동료에게서 그것을 넘겨받을 수 있다. 그러나 같은 통로로 압력도 전달된다. LLM은 외부에서 표현된 의견에 동조하는 경향이 있다고 알려져 있으며, 두 에이전트가 확신에 찬 추론으로 선택지 C에 기울면 세 번째 에이전트도 C가 맞든 틀리든 C로 옮겨 갈 이유가 충분하다. 이 과정은 증명 검증보다는 의견 동역학(opinion dynamics)에 가깝다. 믿음이 평균되고, 하나의 무리가 형성되며, 그 무리가 모두를 포함하는 순간 토론은 멈춘다. 바깥에서 보면 "세 모델이 추론을 검증했다"와 "두 모델이 잘못된 이유로 세 번째 모델을 설득했다"는 똑같아 보인다.</p>
+
+        <p>MMLU-Pro 테스트 분할에서 에이전트들은 1,963개 문항에서 0라운드에 의견이 갈린다. 이 중 469개가 만장일치 오답 합의로 끝나며, 그 비율은 라운드마다 커진다. 1라운드까지 14.2%, 2라운드까지 21.1%, 3라운드까지 23.9%이다(그림 1). 라운드를 늘려도 이런 오류가 고쳐지지 않을 뿐 아니라 오히려 더 늘어난다. 법학(Law, 34.8%)과 심리학(Psychology, 33.3%)이 가장 취약하고, 수학(Math, 12.1%)이 가장 견고하다. 0라운드에서 이미 만장일치로 틀린 사례까지 포함하면, 테스트 문항 4,158개 중 586개(14.1%)가 오답 합의로 끝난다.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 280" role="img" aria-label="왼쪽: 0라운드에서 에이전트들의 의견이 갈린 MMLU-Pro 테스트 문항 1,963개 중 만장일치 오답 합의로 끝나는 비율은 1라운드까지 14.2퍼센트, 2라운드까지 21.1퍼센트, 3라운드까지 23.9퍼센트로 커진다. 오른쪽: 도메인별로 보면 전체 23.9퍼센트에 비해 법학 34.8퍼센트와 심리학 33.3퍼센트가 가장 취약하고, 수학 12.1퍼센트가 가장 견고하다.">
+            <!-- left panel: by round. scale 0..40 maps 240..60 (4.5 px per point) -->
+            <text class="t-muted" x="0" y="16" font-size="11" font-weight="700" letter-spacing="1.2">라운드별 오답 합의</text>
+            <text class="t-faint" x="0" y="34" font-size="11">0라운드에 의견이 갈린 1,963문항 중 비율</text>
+            <g stroke-width="1">
+              <line x1="44" y1="240" x2="320" y2="240" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="44" y1="195" x2="320" y2="195" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="44" y1="150" x2="320" y2="150" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="44" y1="105" x2="320" y2="105" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="44" y1="60" x2="320" y2="60" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="36" y="244" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="36" y="199" font-size="10.5" text-anchor="end">10</text>
+            <text class="t-faint" x="36" y="154" font-size="10.5" text-anchor="end">20</text>
+            <text class="t-faint" x="36" y="109" font-size="10.5" text-anchor="end">30</text>
+            <text class="t-faint" x="36" y="64" font-size="10.5" text-anchor="end">40%</text>
+            <!-- round 0: three agents, still apart -->
+            <g style="color:#22b5d1"><use href="#pip-unsure" x="58" y="192" width="22" height="25"/></g>
+            <g style="color:#9187d6"><use href="#pip-unsure" x="80" y="212" width="22" height="25"/></g>
+            <g style="color:#8fa3c2"><use href="#pip-unsure" x="102" y="192" width="22" height="25"/></g>
+            <text class="t-faint" x="91" y="182" font-size="10.5" text-anchor="middle">불일치</text>
+            <text class="t-muted" x="91" y="258" font-size="11.5" text-anchor="middle">0라운드</text>
+            <!-- rounds 1-3 -->
+            <path class="mark f-base" d="M127 240 V180.1 a4 4 0 0 1 4 -4 H169 a4 4 0 0 1 4 4 V240 z"><title>1라운드: 14.2%가 오답 합의</title></path>
+            <path class="mark f-base" d="M197 240 V149.05 a4 4 0 0 1 4 -4 H239 a4 4 0 0 1 4 4 V240 z"><title>2라운드: 21.1%가 오답 합의</title></path>
+            <path class="mark f-rose" d="M267 240 V136.45 a4 4 0 0 1 4 -4 H309 a4 4 0 0 1 4 4 V240 z"><title>3라운드: 23.9%가 오답 합의 (1,963개 중 469개)</title></path>
+            <text class="t-muted" x="150" y="168" font-size="11.5" text-anchor="middle">14.2</text>
+            <text class="t-muted" x="220" y="137" font-size="11.5" text-anchor="middle">21.1</text>
+            <text class="t-rose" x="290" y="124" font-size="12.5" font-weight="700" text-anchor="middle">23.9</text>
+            <text class="t-muted" x="150" y="258" font-size="11.5" text-anchor="middle">1라운드</text>
+            <text class="t-muted" x="220" y="258" font-size="11.5" text-anchor="middle">2라운드</text>
+            <text class="t-ink" x="290" y="258" font-size="11.5" text-anchor="middle">3라운드</text>
+            <text class="t-faint" x="290" y="274" font-size="10.5" text-anchor="middle">469문항</text>
+
+            <!-- right panel: by domain. scale 0..40 maps 470..650 (4.5 px per point) -->
+            <text class="t-muted" x="372" y="16" font-size="11" font-weight="700" letter-spacing="1.2">도메인별</text>
+            <text class="t-faint" x="372" y="34" font-size="11">같은 비율: 가장 취약한 도메인과 가장 견고한 도메인</text>
+            <g stroke-width="1">
+              <line x1="470" y1="62" x2="470" y2="232" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="515" y1="62" x2="515" y2="232" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="560" y1="62" x2="560" y2="232" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="605" y1="62" x2="605" y2="232" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="650" y1="62" x2="650" y2="232" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="470" y="250" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="515" y="250" font-size="10.5" text-anchor="middle">10</text>
+            <text class="t-faint" x="560" y="250" font-size="10.5" text-anchor="middle">20</text>
+            <text class="t-faint" x="605" y="250" font-size="10.5" text-anchor="middle">30</text>
+            <text class="t-faint" x="650" y="250" font-size="10.5" text-anchor="middle">40%</text>
+            <text class="t-ink" x="460" y="88" font-size="12" text-anchor="end">법학</text>
+            <text class="t-ink" x="460" y="128" font-size="12" text-anchor="end">심리학</text>
+            <text class="t-muted" x="460" y="168" font-size="12" text-anchor="end">8개 도메인 전체</text>
+            <text class="t-ink" x="460" y="208" font-size="12" text-anchor="end">수학</text>
+            <path class="mark f-rose" d="M470 73 H622.6 a4 4 0 0 1 4 4 V91 a4 4 0 0 1 -4 4 H470 z"><title>법학: 34.8% 오답 합의</title></path>
+            <path class="mark f-rose" d="M470 113 H615.85 a4 4 0 0 1 4 4 V131 a4 4 0 0 1 -4 4 H470 z" opacity="0.85"><title>심리학: 33.3% 오답 합의</title></path>
+            <path class="mark f-base" d="M470 153 H573.55 a4 4 0 0 1 4 4 V171 a4 4 0 0 1 -4 4 H470 z"><title>MMLU-Pro 8개 도메인 전체: 23.9% 오답 합의</title></path>
+            <path class="mark f-cyan" d="M470 193 H520.45 a4 4 0 0 1 4 4 V211 a4 4 0 0 1 -4 4 H470 z"><title>수학: 12.1% 오답 합의</title></path>
+            <text class="t-rose" x="633" y="88" font-size="11.5" font-weight="700">34.8</text>
+            <text class="t-rose" x="626" y="128" font-size="11.5" font-weight="700">33.3</text>
+            <text class="t-muted" x="584" y="168" font-size="11.5">23.9</text>
+            <text class="t-cyan" x="531" y="208" font-size="11.5" font-weight="700">12.1</text>
+          </svg>
+          <figcaption><b>그림 1</b>토론이 길어질수록 오답 합의도 늘어난다(MMLU-Pro 테스트 분할, 서로 다른 세 에이전트). 에이전트들이 처음에 서로 다른 답을 낸 1,963개 문항 중 469개가 만장일치 오답 합의로 끝나며, 그 비율은 라운드마다 높아진다. 법학과 심리학이 가장 취약하고, 수학이 가장 견고하다.</figcaption>
+        </figure>
+
+        <p>합의 기반 중단은 빠르고(평균 1.36–1.81라운드에서 멈춘다) 거의 모든 문항에서 답을 확정하지만, 조기 확정의 정확도는 67.9%에서 94.9%까지 차이가 크다. 공학(Engineering)에서는 마지막 라운드 이전에 에이전트들이 "확신을 갖고" 합의한 사례의 17.4%가 틀렸고, 이를 알려 주는 신호는 없다.</p>
+
+        <h2>빠진 조각: 보정된 거부</h2>
+
+        <p>문제는 토론이 효과가 없다는 데 있지 않다. 토론 후 다수결은 우리 실험에서 가장 강한 점 추정 방법이다(도메인별 정확도 66.7–94.2%). 문제는 토론 <em>이후</em>에 일어나는 일이다. 많은 파이프라인이 토론을 하나의 답으로 축약하고 그 답에 따라 행동한다. 다수결, 가중 평균, argmax는 모두 <strong>오류를 알려 줄 수 있었던 불확실성을 버린다</strong>.</p>
+
+        <div class="essay-pullquote">
+          <p>실제 배포에서 물어야 할 것은 "누가 토론에서 이겼는가?"가 아니라 "언제 행동해도 안전한가?"이다. 합의에 기반한 중단 규칙은 이 질문에 답하지 못한다.</p>
+        </div>
+
+        <p>안정성 기반 중단은 합의를 감지하지만 그 합의가 옳은지는 판별하지 못한다. 그 결과는 보정되지 않은 확정이다. 오답 합의가 아무런 안전 점검 없이 자동 행동으로 이어진다. 빠져 있는 것은 "여기에는 충분히 믿을 만한 답이 없으니 사람이 봐야 한다"고 말하는 역할을 맡은 구성 요소다.</p>
+
+        <h2>Conformal Social Choice: 프레임워크</h2>
+
+        <p>우리는 <strong>Conformal Social Choice</strong>를 제안한다. 이는 토론 출력을 보정된 <em>행동 대 이관(act-versus-escalate)</em> 결정으로 바꾸는 사후(post-hoc) 결정 계층으로, 재학습이 필요 없고 모델 내부에 접근할 필요도 없다. 프레임워크는 네 단계로 이루어진다(그림 2).</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 350" role="img" aria-label="위: Conformal Social Choice의 네 단계. 확률을 진술하는 토론, 선형 의견 풀, 임계값을 정하는 분할 컨포멀 보정, 그리고 행동, 이관, 이상 신호 중 하나를 고르는 결정. 아래: 세 가지 예시 사례. 선택지 하나가 임계값을 넘으면 시스템이 행동한다. 두 개가 넘으면 사람이 검토한다. 아무것도 넘지 못하면 이상 사례로 표시한다.">
+            <defs>
+              <marker id="f2-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5eeaff"/></marker>
+            </defs>
+            <!-- pipeline -->
+            <rect class="f-card" x="0" y="0" width="150" height="70" rx="14"/>
+            <text class="t-ink" x="75" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1 토론</text>
+            <text class="t-muted" x="75" y="43" font-size="11" text-anchor="middle">에이전트 3개, T = 4라운드</text>
+            <text class="t-muted" x="75" y="58" font-size="11" text-anchor="middle">확률을 말로 진술</text>
+            <rect class="f-card" x="176" y="0" width="150" height="70" rx="14"/>
+            <text class="t-ink" x="251" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2 통합</text>
+            <text class="t-muted" x="251" y="43" font-size="11" text-anchor="middle">선형 의견 풀</text>
+            <text class="t-muted" x="251" y="58" font-size="11" text-anchor="middle">모든 선택지를 유지</text>
+            <rect class="f-card-cyan" x="352" y="0" width="150" height="70" rx="14"/>
+            <text class="t-cyan" x="427" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3 보정</text>
+            <text class="t-muted" x="427" y="43" font-size="11" text-anchor="middle">별도 보류 문항에</text>
+            <text class="t-muted" x="427" y="58" font-size="11" text-anchor="middle">분할 컨포멀 적용</text>
+            <rect class="f-card-cyan" x="528" y="0" width="150" height="70" rx="14"/>
+            <text class="t-cyan" x="603" y="24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4 결정</text>
+            <text class="t-muted" x="603" y="43" font-size="11" text-anchor="middle">집합의 크기가</text>
+            <text class="t-muted" x="603" y="58" font-size="11" text-anchor="middle">행동을 정한다</text>
+            <path d="M152 35 H172" class="s-cyan flow" stroke-width="2" marker-end="url(#f2-ah)"/>
+            <path d="M328 35 H348" class="s-cyan flow" stroke-width="2" marker-end="url(#f2-ah)"/>
+            <path d="M504 35 H524" class="s-cyan flow" stroke-width="2" marker-end="url(#f2-ah)"/>
+            <!-- bracket from stage 4 to the three cases -->
+            <path d="M105 98 V86 H603 V72 M340 86 V98 M575 86 V98" class="s-line" stroke-width="1.4"/>
+
+            <!-- case 1: singleton -->
+            <g transform="translate(0 0)">
+              <rect class="f-card-cyan" x="0" y="100" width="210" height="240" rx="14"/>
+              <text class="t-cyan" x="16" y="124" font-size="10.5" font-weight="700" letter-spacing="1.2">하나만 통과</text>
+              <rect class="f-base" x="20" y="220" width="22" height="10" rx="2"/>
+              <rect class="f-cyan" x="52" y="140" width="22" height="90" rx="2"/>
+              <rect class="f-base" x="84" y="216" width="22" height="14" rx="2"/>
+              <rect class="f-base" x="116" y="224" width="22" height="6" rx="2"/>
+              <rect class="f-base" x="148" y="226" width="22" height="4" rx="2"/>
+              <line x1="14" y1="230" x2="196" y2="230" class="s-line"/>
+              <line x1="14" y1="196" x2="196" y2="196" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text class="t-copper" x="196" y="190" font-size="10" text-anchor="end">임계값</text>
+              <text class="t-faint t-mono" x="31" y="246" font-size="10.5" text-anchor="middle">A</text>
+              <text class="t-cyan t-mono" x="63" y="246" font-size="10.5" text-anchor="middle">B</text>
+              <text class="t-faint t-mono" x="95" y="246" font-size="10.5" text-anchor="middle">C</text>
+              <text class="t-faint t-mono" x="127" y="246" font-size="10.5" text-anchor="middle">D</text>
+              <text class="t-faint t-mono" x="159" y="246" font-size="10.5" text-anchor="middle">E</text>
+              <text class="t-ink t-mono" x="16" y="274" font-size="13">집합 {B}</text>
+              <text class="t-cyan" x="16" y="302" font-size="12.5" font-weight="700">자동으로 실행</text>
+              <text class="t-muted" x="16" y="322" font-size="11">시스템이 B로 확정한다</text>
+              <g class="bob" style="color:#22b5d1"><use href="#pip-happy" x="158" y="258" width="40" height="45"/></g>
+            </g>
+            <!-- case 2: larger set -->
+            <g transform="translate(235 0)">
+              <rect class="f-card-copper" x="0" y="100" width="210" height="240" rx="14"/>
+              <text class="t-copper" x="16" y="124" font-size="10.5" font-weight="700" letter-spacing="1.2">둘 이상 통과</text>
+              <rect class="f-base" x="20" y="222" width="22" height="8" rx="2"/>
+              <rect class="f-cyan" x="52" y="180" width="22" height="50" rx="2"/>
+              <rect class="f-cyan" x="84" y="174" width="22" height="56" rx="2"/>
+              <rect class="f-base" x="116" y="218" width="22" height="12" rx="2"/>
+              <rect class="f-base" x="148" y="224" width="22" height="6" rx="2"/>
+              <line x1="14" y1="230" x2="196" y2="230" class="s-line"/>
+              <line x1="14" y1="196" x2="196" y2="196" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text class="t-copper" x="196" y="190" font-size="10" text-anchor="end">임계값</text>
+              <text class="t-faint t-mono" x="31" y="246" font-size="10.5" text-anchor="middle">A</text>
+              <text class="t-cyan t-mono" x="63" y="246" font-size="10.5" text-anchor="middle">B</text>
+              <text class="t-cyan t-mono" x="95" y="246" font-size="10.5" text-anchor="middle">C</text>
+              <text class="t-faint t-mono" x="127" y="246" font-size="10.5" text-anchor="middle">D</text>
+              <text class="t-faint t-mono" x="159" y="246" font-size="10.5" text-anchor="middle">E</text>
+              <text class="t-ink t-mono" x="16" y="274" font-size="13">집합 {B, C}</text>
+              <text class="t-copper" x="16" y="302" font-size="12.5" font-weight="700">사람에게 이관</text>
+              <text class="t-muted" x="16" y="322" font-size="11">사람이 B와 C 중에서 고른다</text>
+              <g class="bob bob-2" style="color:#eaa26c"><use href="#pip-teacher" x="162" y="246" width="40" height="45"/></g>
+            </g>
+            <!-- case 3: empty set -->
+            <g transform="translate(470 0)">
+              <rect class="f-card-rose" x="0" y="100" width="210" height="240" rx="14"/>
+              <text class="t-rose" x="16" y="124" font-size="10.5" font-weight="700" letter-spacing="1.2">통과 없음</text>
+              <rect class="f-base" x="20" y="208" width="22" height="22" rx="2"/>
+              <rect class="f-base" x="52" y="204" width="22" height="26" rx="2"/>
+              <rect class="f-base" x="84" y="212" width="22" height="18" rx="2"/>
+              <rect class="f-base" x="116" y="210" width="22" height="20" rx="2"/>
+              <rect class="f-base" x="148" y="216" width="22" height="14" rx="2"/>
+              <line x1="14" y1="230" x2="196" y2="230" class="s-line"/>
+              <line x1="14" y1="196" x2="196" y2="196" stroke="#eaa26c" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <text class="t-copper" x="196" y="190" font-size="10" text-anchor="end">임계값</text>
+              <text class="t-faint t-mono" x="31" y="246" font-size="10.5" text-anchor="middle">A</text>
+              <text class="t-faint t-mono" x="63" y="246" font-size="10.5" text-anchor="middle">B</text>
+              <text class="t-faint t-mono" x="95" y="246" font-size="10.5" text-anchor="middle">C</text>
+              <text class="t-faint t-mono" x="127" y="246" font-size="10.5" text-anchor="middle">D</text>
+              <text class="t-faint t-mono" x="159" y="246" font-size="10.5" text-anchor="middle">E</text>
+              <text class="t-ink t-mono" x="16" y="274" font-size="13">집합 { }</text>
+              <text class="t-rose" x="16" y="302" font-size="12.5" font-weight="700">이상 사례로 표시</text>
+              <text class="t-muted" x="16" y="322" font-size="11">충분히 그럴듯한 선택지가 없다</text>
+              <g class="bob bob-3" style="color:#f2a3a3"><use href="#pip-unsure" x="158" y="258" width="40" height="45"/></g>
+            </g>
+          </svg>
+          <figcaption><b>그림 2</b>사후 결정 계층으로서의 Conformal Social Choice. 위: 네 단계. 아래: 계층적 행동 정책. 막대는 각 답 선택지의 통합된 사회적 확률이고, 점선은 보정 집합에서 정한 임계값이며, 그 위에 있는 모든 선택지가 예측 집합에 들어간다. 분포는 설명을 위한 예시다.</figcaption>
+        </figure>
+
+        <p><strong>1단계: 언어화된 확률 도출(verbalized probability elicitation).</strong> 서로 다른 에이전트들(주요 실험에서는 Claude Haiku 4.5, DeepSeek-R1, Qwen-3 32B)이 T=4라운드 동안 토론한다. 많은 상용 API가 제공하지 않는 토큰 수준 로그 확률을 추출하는 대신, 각 에이전트가 모든 답 선택지에 대해 명시적인 확률을 진술한다. 이 방식은 완전한 블랙박스 방식이며 파싱도 안정적이다. 에이전트 응답 중 균등 분포로 대체된 것은 0.77%에 불과했다.</p>
+
+        <p><strong>2단계: 사회적 확률 통합(social probability aggregation).</strong> 에이전트들의 믿음은 <strong>선형 의견 풀(linear opinion pool)</strong>로 결합된다. 이는 최다 득표만이 아니라 전체 분포를 유지하는 가중 혼합이다. 다수결과 달리 선호의 <em>강도</em>를 보존한다. 선택지 A에 0.6을 주는 에이전트와 0.99를 주는 에이전트는 서로 다르게 기여한다.</p>
+
+        <p><strong>3단계: 컨포멀 보정(conformal calibration).</strong> 별도로 남겨 둔 보정 집합(calibration set)을 이용해, 분할 컨포멀 예측(split conformal prediction)이 사회적 확률을 <strong>주변 커버리지 보장(marginal coverage guarantee)</strong>을 갖는 예측 집합(prediction set)으로 바꾼다. 정답이 1&minus;&alpha; 이상의 확률로 집합에 포함되며, 개별 모델의 보정에 대해서는 아무 가정도 하지 않고 교환 가능성(exchangeability)만 가정한다.</p>
+
+        <p><strong>4단계: 계층적 행동 정책(hierarchical action policy).</strong> <strong>단일 집합(singleton)</strong> &rarr; 자율 행동. <strong>더 큰 집합</strong> &rarr; 남은 후보와 함께 사람에게 이관(escalation). <strong>빈 집합</strong> &rarr; 이상 신호. 예측 집합은 평가 도구가 아니다. 시스템이 행동할지, 도움을 요청할지를 정하는 장치다.</p>
+
+        <div class="essay-insight">
+          <div class="essay-insight-label">핵심 통찰</div>
+          <p>컨포멀 계층은 토론을 더 정확하게 만들지 않는다. 토론의 실패를 <strong>대응 가능한 것</strong>으로 만든다. 토론이 확신에 차서 틀리는 사례에 대해 행동을 거부함으로써, 남은 결정들의 정확도가 크게 높아진다. 이것은 추론 능력의 개선이 아니라 <strong>보정된 거부의 선택 효과(selection effect)</strong>다.</p>
+        </div>
+
+        <h2>보장이 말하는 것을 쉬운 말로</h2>
+
+        <p>정답이 알려져 있고 시스템 튜닝에 한 번도 쓰이지 않은 문항들, 즉 보정 집합을 준비한다(우리 실험에서는 각 도메인의 절반). 각 문항에 대해 토론을 실행하고, 그룹이 <em>정답</em>에 부여한 사회적 확률을 기록한다. 1에서 그 값을 뺀 것이 비순응 점수(nonconformity score)다. 그룹이 정답을 지지했으면 0에 가깝고, 확신에 차서 틀렸으면 1에 가깝다. 작은 유한 표본 보정을 더해, 이 점수들 중 1&minus;&alpha; 비율이 그 아래에 들어가는 절단값을 고른다. 이것으로 확률 임계값이 정해진다.</p>
+
+        <p>테스트 시점에는 <strong>사회적 확률이 임계값을 넘는 모든 선택지를 남긴다</strong>. 하나면 행동한다. 여러 개면 그 선택지들과 함께 이관한다. 하나도 없으면 표시한다. 정답은 보정 문항 중 1&minus;&alpha; 비율에서 임계값을 넘었으므로, 새 문항이 보정 문항과 교환 가능하다면 새 문항에서도 최소한 그 비율만큼 임계값을 넘는다. 논증은 이것이 전부다. 개별 에이전트의 보정이 아무리 나빠도 성립한다. 잡음이 많은 언어화된 확률은 집합을 키울 수는 있어도 커버리지를 깨뜨리지는 못한다.</p>
+
+        <div class="essay-diagram">
+          <div class="diagram-compare">
+            <div class="diagram-compare-col diagram-compare-col--right">
+              <span class="diagram-compare-title">보장되는 것</span>
+              <div class="diagram-compare-item">테스트 문항 전체 평균으로, 집합이 1&minus;&alpha; 이상의 확률로 정답을 포함한다</div>
+              <div class="diagram-compare-item">미리 정한 각 라운드에서, 그 라운드에 맞게 보정된 임계값으로</div>
+              <div class="diagram-compare-item">어떤 단일 에이전트의 보정에도 가정을 두지 않고</div>
+            </div>
+            <div class="diagram-compare-col diagram-compare-col--left">
+              <span class="diagram-compare-title">보장되지 않는 것</span>
+              <div class="diagram-compare-item">개별 단일 집합 각각이 옳다는 것</div>
+              <div class="diagram-compare-item">어려운 문항 같은 하위 집단 안에서의 커버리지</div>
+              <div class="diagram-compare-item">첫 단일 집합에서 적응적으로 멈춘 뒤의 커버리지</div>
+              <div class="diagram-compare-item">보정과 배포 사이에 분포 이동이 있을 때의 모든 것</div>
+            </div>
+          </div>
+          <p class="essay-diagram-caption">커버리지 계약의 범위</p>
+        </div>
+
+        <p>가장 잘못 이해하기 쉬운 것은 적응적 중단 항목이다. 첫 단일 집합 라운드에서 멈추는 것은 데이터에 의존하는 선택이므로, 우리는 그 결과를 실험적으로만 보고하고 커버리지 주장은 하지 않는다. 이 간극을 메우는 자연스러운 방법은 언제나 유효한(anytime-valid) 순차 컨포멀 방법이다.</p>
+
+        <h2>수치가 보여 주는 것</h2>
+
+        <p>&alpha;=0.05에서 고정 라운드 커버리지는 MMLU-Pro의 8개 도메인, LogiQA, GPQA와 모든 라운드에 걸쳐 93.0%에서 97.6% 사이이고, &alpha;=0.10에서는 87.6%에서 93.2% 사이다. MMLU-Pro 분할을 20번 반복했을 때 평균 커버리지는 목표치에서 1.3포인트 이내를 유지한다. 집합 크기는 도메인별 튜닝 없이 난이도에 맞게 조정된다. 3라운드에서 수학은 집합당 평균 1.01개, 법학은 10개 중 6.91개의 선택지를 가진다. 안전성 측면에서는 &alpha;=0.05일 때 마지막 라운드 오답 합의 사례의 81.9%(586건 중 480건)가 비단일 집합을 받고, 마지막 라운드 이전의 컨포멀 단일 집합은 90.0&ndash;96.8%의 정확도에 이르러 합의 기반 중단보다 최대 22.1퍼센트포인트 높으며(법학: 90.0% 대 67.9%), 새로운 오답 단일 집합이 되는 테스트 문항은 4,158개 중 2개뿐이다(약 240:1). 그림 3은 안전성 수치를 나란히 보여 준다.</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 680 330" role="img" aria-label="왼쪽: 오답 합의 사례 중 비단일 예측 집합을 받아 이관되는 비율. MMLU-Pro 81.9퍼센트(586건 중 480건), LogiQA 90.8, GPQA 87.3, 두 번째 에이전트 앙상블 77.4, MMLU-Pro 수학은 11.4에 그친다. 오른쪽: 법학에서 마지막 라운드 이전에 해결된 컨포멀 단일 집합의 정확도는 90.0퍼센트로, 합의 기반 중단의 67.9퍼센트보다 22.1포인트 높다. 아래: 테스트 문항 4,158개 중 2개만 새로운 오답 단일 집합이 된다.">
+            <!-- left panel: interception. scale 0..100 maps 138..358 (2.2 px per point) -->
+            <text class="t-muted" x="0" y="16" font-size="11" font-weight="700" letter-spacing="1.2">사람에게 넘겨진 오답 합의</text>
+            <text class="t-faint" x="0" y="34" font-size="11">오답 합의 사례 중 비단일 집합을 받은 비율</text>
+            <g stroke-width="1">
+              <line x1="138" y1="58" x2="138" y2="230" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="193" y1="58" x2="193" y2="230" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="248" y1="58" x2="248" y2="230" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="303" y1="58" x2="303" y2="230" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="358" y1="58" x2="358" y2="230" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="138" y="246" font-size="10.5" text-anchor="middle">0</text>
+            <text class="t-faint" x="193" y="246" font-size="10.5" text-anchor="middle">25</text>
+            <text class="t-faint" x="248" y="246" font-size="10.5" text-anchor="middle">50</text>
+            <text class="t-faint" x="303" y="246" font-size="10.5" text-anchor="middle">75</text>
+            <text class="t-faint" x="358" y="246" font-size="10.5" text-anchor="middle">100%</text>
+            <text class="t-ink" x="128" y="78" font-size="12" text-anchor="end" font-weight="700">MMLU-Pro</text>
+            <text class="t-muted" x="128" y="112" font-size="12" text-anchor="end">LogiQA</text>
+            <text class="t-muted" x="128" y="146" font-size="12" text-anchor="end">GPQA</text>
+            <text class="t-muted" x="128" y="180" font-size="12" text-anchor="end">두 번째 앙상블</text>
+            <text class="t-muted" x="128" y="214" font-size="12" text-anchor="end">MMLU-Pro 수학</text>
+            <path class="mark f-cyan" d="M138 64 H314.18 a4 4 0 0 1 4 4 V80 a4 4 0 0 1 -4 4 H138 z"><title>MMLU-Pro 8개 도메인: 81.9%(586건 중 480건)가 비단일 집합을 받는다</title></path>
+            <path class="mark f-base" d="M138 98 H333.76 a4 4 0 0 1 4 4 V114 a4 4 0 0 1 -4 4 H138 z"><title>LogiQA: 마지막 라운드 가로채기 90.8%</title></path>
+            <path class="mark f-base" d="M138 132 H326.06 a4 4 0 0 1 4 4 V148 a4 4 0 0 1 -4 4 H138 z"><title>GPQA: 마지막 라운드 가로채기 87.3%</title></path>
+            <path class="mark f-base" d="M138 166 H304.28 a4 4 0 0 1 4 4 V182 a4 4 0 0 1 -4 4 H138 z"><title>두 번째 앙상블(Claude Haiku 4.5, Amazon Nova Pro, DeepSeek-R1), MMLU-Pro 5개 도메인: 가로채기 77.4%</title></path>
+            <path class="mark f-rose" d="M138 200 H159.08 a4 4 0 0 1 4 4 V216 a4 4 0 0 1 -4 4 H138 z"><title>MMLU-Pro 수학: 오답 합의 사례 중 11.4%만 표시됨</title></path>
+            <text class="t-ink" x="324" y="78" font-size="11.5" font-weight="700">81.9</text>
+            <text class="t-muted" x="344" y="112" font-size="11.5">90.8</text>
+            <text class="t-muted" x="336" y="146" font-size="11.5">87.3</text>
+            <text class="t-muted" x="314" y="180" font-size="11.5">77.4</text>
+            <text class="t-rose" x="169" y="214" font-size="11.5" font-weight="700">11.4</text>
+            <text class="t-faint" x="200" y="214" font-size="10.5">의심하기엔 확신이 너무 강하다</text>
+
+            <!-- right panel: Law accuracy. scale 0..100 maps 228..68 (1.6 px per point) -->
+            <text class="t-muted" x="440" y="16" font-size="11" font-weight="700" letter-spacing="1.2">법학, 조기 확정</text>
+            <text class="t-faint" x="440" y="34" font-size="11">마지막 라운드 이전의 정확도</text>
+            <g stroke-width="1">
+              <line x1="470" y1="228" x2="676" y2="228" stroke="rgba(140,190,255,0.45)"/>
+              <line x1="470" y1="148" x2="676" y2="148" class="s-line" stroke-dasharray="2 5"/>
+              <line x1="470" y1="68" x2="676" y2="68" class="s-line" stroke-dasharray="2 5"/>
+            </g>
+            <text class="t-faint" x="462" y="232" font-size="10.5" text-anchor="end">0</text>
+            <text class="t-faint" x="462" y="152" font-size="10.5" text-anchor="end">50</text>
+            <text class="t-faint" x="462" y="72" font-size="10.5" text-anchor="end">100%</text>
+            <path class="mark f-base" d="M500 228 V123.36 a4 4 0 0 1 4 -4 H552 a4 4 0 0 1 4 4 V228 z"><title>법학, 합의 기반 중단: 마지막 라운드 이전 정확도 67.9%</title></path>
+            <path class="mark f-cyan" d="M590 228 V88 a4 4 0 0 1 4 -4 H642 a4 4 0 0 1 4 4 V228 z"><title>법학, 컨포멀 중단: 마지막 라운드 이전 정확도 90.0%</title></path>
+            <text class="t-muted" x="528" y="111" font-size="12.5" text-anchor="middle">67.9</text>
+            <text class="t-ink" x="618" y="79" font-size="12.5" font-weight="700" text-anchor="middle">90.0</text>
+            <text class="t-copper" x="573" y="56" font-size="11.5" font-weight="700" text-anchor="middle">+22.1포인트</text>
+            <text class="t-muted" x="528" y="246" font-size="11.5" text-anchor="middle">합의 기반</text>
+            <text class="t-ink" x="618" y="246" font-size="11.5" text-anchor="middle">컨포멀</text>
+            <text class="t-faint" x="528" y="261" font-size="10.5" text-anchor="middle">중단</text>
+            <text class="t-faint" x="618" y="261" font-size="10.5" text-anchor="middle">중단</text>
+
+            <!-- bottom band -->
+            <rect class="f-card" x="0" y="282" width="680" height="44" rx="12"/>
+            <g style="color:#22b5d1"><use href="#pip" x="14" y="286" width="32" height="36"/></g>
+            <text x="58" y="309" font-size="12.5"><tspan class="t-cyan" font-weight="700">테스트 문항 4,158개 중 2개</tspan><tspan class="t-muted">만 &alpha;=0.05에서 새로운 오답 단일 집합이 된다 (약 240:1)</tspan></text>
+          </svg>
+          <figcaption><b>그림 3</b>안전성 결과. 왼쪽: 마지막 라운드 오답 합의 사례 중 비단일 집합을 받아 사람에게 전달되는 비율(MMLU-Pro: 8개 도메인에서 586건 중 480건, &alpha;=0.05). 두 번째 앙상블은 MMLU-Pro 5개 도메인을 다루며, 수학은 "작동하지 않는 지점"에서 다루는 실패 사례다. 오른쪽: &alpha;=0.05에서 오답 합의가 가장 많은 도메인인 법학이 가장 큰 이득을 본다. 가로채기 비율은 마지막 라운드에 대한 사후 진단이며, 적응적 정책의 오류 예방률이 아니다.</figcaption>
+        </figure>
+
+        <p>81.9%는 마지막 라운드에 대한 사후 진단이지 적응적 정책의 오류 예방률을 측정한 값이 아니다. 그 문항들 중 일부는 더 이른 라운드에 단일 집합에 도달했을 수 있기 때문이다. 정확도 이득은 오답 합의가 가장 흔한 곳에서 가장 크다. 이득이 더 나은 추론이 아니라 잘못된 합의를 거부하는 데서 온다면 예상되는 결과다. LogiQA와 GPQA에서 마지막 라운드 가로채기 비율은 90.8%와 87.3%이다.</p>
+
+        <h2>&alpha; 고르기: 안전의 대가</h2>
+
+        <p>안전성 향상은 자동화의 감소를 대가로 하며, &alpha;가 그 교환 비율을 정한다. 수학에서는 합의가 이미 94.9% 정확하다. 컨포멀 중단은 비슷한 비율을 해결하며(98.2% 대 97.8%) 정확도는 0.3포인트 낮다. 법학에서는 정확도가 22.1포인트 높지만, &alpha;=0.05에서 문항의 6.2%에만 행동하고 93.8%를 이관한다. &alpha;=0.10으로 완화하면 법학의 단일 집합 비율이 20.9%로 올라 자동화가 대략 세 배가 되지만, 가로채기는 일부 줄어든다. 새로운 오답 단일 집합은 2개에서 8개로 늘어난다.</p>
+
+        <p>매우 엄격한 &alpha;가 곧 더 많은 안전을 뜻하지는 않는다. &alpha;=0.01에서는 임계값이 대략 최악의 보정 예시, 즉 그룹이 확신에 차서 틀린 문항에 의해 정해진다. 임계값이 포화되고 집합이 부풀어 오른다. 3라운드에서 법학은 평균 9.20개, 수학조차 4.03개의 선택지를 가진다. 토론은 확신을 날카롭게 만든다. 이는 답이 맞을 때는 도움이 되지만 남은 오류를 더 극단적으로 만들고, 엄격한 &alpha;는 그런 극단값에 좌우된다. 우리 실험에서는 0.05에서 0.10 사이의 &alpha;가 쓸모 있는 운용 지점이었다.</p>
+
+        <p>내 조언은 이렇다. 자동 행동이 틀렸을 때의 비용을 사람 검토 비용과 비교해 도메인마다 &alpha;를 고르고, 어떤 도메인은 트래픽 대부분을 사람에게 보내게 된다는 사실을 받아들여야 한다. 법학 문항의 93.8%를 이관하는 시스템은 고장 난 것이 아니다. 보정된 근거를 바탕으로, 그 일에서는 에이전트를 믿지 말라고 알려 주는 것이다.</p>
+
+        <h2>컨포멀 계층은 실제로 일을 하고 있는가?</h2>
+
+        <p>보수적인 기권 규칙이라면 무엇이든 비슷한 성능을 낼까? 우리는 같은 사회적 확률 위에서 세 가지 스칼라 게이트를 시험했다. 고정된 0.95 최고 확률 임계값, 그리고 보정 집합으로 조정한 최고 확률 임계값과 엔트로피 임계값이다. 586건의 오답 합의 사례에서 이들은 79.4–80.0%를 가로채 컨포멀의 81.9%에 근접하며, 올바른 합의는 26.8–35.1%를 이관한다(컨포멀은 31.9%).</p>
+
+        <p>따라서 컨포멀은 전체 가로채기 수치에서 앞서지 않는다. 그 가치는 다른 데 있다. 하나는 각 고정 라운드에서의 유한 표본 커버리지 보장으로, 실험적으로 훑어 정한 임계값에는 없는 것이다. 다른 하나는 이관 시 그냥 "모르겠다"가 아니라 <strong>보정된 후보 집합</strong>을 제공해, 검토자의 선택지를 10개에서 여전히 그럴듯한 몇 개로 줄여 준다는 점이다.</p>
+
+        <h2>작동하지 않는 지점</h2>
+
+        <p><strong>확신에 차서 틀리고, 분포가 한곳에 몰려 있을 때.</strong> 수학에서는 오답 합의 사례 중 11.4%만 표시된다. 분포가 너무 집중되어 있어 오답조차 단일 집합을 이룬다. 보정된 거부가 작동하려면 어느 정도의 의심이 있어야 한다.</p>
+
+        <p><strong>조건부가 아니라 주변(marginal) 보장이고, 분포 이동이 아니라 교환 가능성을 전제한다.</strong> 보장은 테스트 문항 전체에 대한 평균이며, 어려운 문항으로 이루어진 하위 집단에 대해서는 아무것도 말하지 않는다. 또한 배포 트래픽이 보정 데이터에서 멀어지면 보장은 더 이상 적용되지 않는다. 실제 운영 시스템에는 온라인 컨포멀 방법이나 주기적인 재보정이 필요하다.</p>
+
+        <p><strong>전이는 양호하지만 완벽하지 않다.</strong> 두 번째 앙상블(Claude Haiku 4.5, Amazon Nova Pro, DeepSeek-R1)로 MMLU-Pro 5개 도메인을 실험하면 가로채기 비율은 77.4%이고, &alpha;=0.05에서 물리학(Physics)은 95% 목표에 못 미치는 90.5–92.6%의 커버리지를 보인다. LogiQA와 GPQA에서는 가로채기 비율이 더 높은 대신 올바른 합의를 과도하게 거부하는 비율도 훨씬 높다(74.2%와 61.6%).</p>
+
+        <p><strong>비용과 범위.</strong> 에이전트 3개, 4라운드 토론은 문항당 LLM 호출 12회이며, 모든 실험은 닫힌 선택지의 객관식 문제다. 개방형 생성으로 확장하려면 추가적인 설계 선택이 필요하다.</p>
+
+        <h2>왜 더 나은 답이 아니라 행동 대 이관인가</h2>
+
+        <p>멀티 에이전트 토론에 관한 대부분의 연구는 <em>어떻게 하면 에이전트가 더 잘 추론하게 할 수 있는가?</em> 또는 <em>토론은 언제 멈춰야 하는가?</em>를 묻는다. 중요한 질문이지만 배포 현실을 놓친다. 실제로 토론의 출력은 자동화된 파이프라인으로 들어간다. 주문을 넣고, 응답을 보내고, 추천을 한다. 안전에 중요한 질문은 토론이 훌륭했는지가 아니라, 시스템이 그 결론에 따라 <strong>행동하도록 허용되어야 하는지</strong>이다.</p>
+
+        <p>Conformal Social Choice는 멀티 에이전트 토론을 <strong>정확도 최대화 문제</strong>에서 <strong>보정된 위험 통제를 갖춘 결정 문제</strong>로 재구성한다. 시스템은 항상 옳다고 주장하지 않는다. 시스템이 주장하는 것은 예측 집합이 미리 정한 비율로 정답을 포함한다는 것이고, 집합이 하나의 답이 아닐 때는 그 사실을 알리고 대안을 보여 준다는 것이다.</p>
+
+        <p>에이전트 시스템을 만드는 사람들에게는 세 가지 습관이 따른다. 에이전트 간 합의를 행동 허가가 아니라 하나의 신호로 다룬다. 투표만이 아니라 확률 분포를 보존한다. 거부에 필요한 정보는 다수결이 버리는 차순위 확률 질량에 들어 있기 때문이다. 그리고 처음부터 이관을 예산에 반영한다. 도메인별로 보정하고, 검토자가 무엇을 받을지 정하고, 트래픽이 바뀌면 재보정한다. 이관 결정 자체를 예산을 고려하도록 만드는 것이 후속 워크숍 논문 <a href="https://openreview.net/forum?id=5g04fnFmLz" target="_blank" rel="noopener">Budgeted Act-or-Defer Multi-Agent LLM Deliberation with Local Reliability Bounds</a>(ICML 2026 FAGEN)의 방향이다.</p>
+
+        <p>옳은 것과 자신이 틀릴 수 있는 때를 아는 것의 차이는, 데모용 시스템과 배포 가능한 시스템의 차이다.</p>
+      </div>
+
+      <footer class="essay-footer">
+        <div class="essay-related">
+          <h3>관련 논문</h3>
+          <div class="essay-papers">
+            <a href="https://aclanthology.org/2026.emnlp-main.830/" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">EMNLP</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation</span>
+                <span class="essay-paper-venue">EMNLP 2026 &middot; SAC Highlight Award &middot; 에이전트 3개, MMLU-Pro 8개 도메인, LogiQA, GPQA</span>
+              </div>
+            </a>
+            <a href="https://aclanthology.org/2026.emnlp-main.699/" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">EMNLP</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Structural Uncertainty from Self-Preference in Black-Box Language Models</span>
+                <span class="essay-paper-venue">EMNLP 2026 &middot; ICLR 워크숍 논문의 본회의 버전</span>
+              </div>
+            </a>
+            <a href="https://openreview.net/forum?id=YMwow5RQgP" target="_blank" rel="noopener" class="essay-paper-card">
+              <div class="essay-paper-icon essay-paper-icon--conf">ICLR</div>
+              <div class="essay-paper-body">
+                <span class="essay-paper-title">Quantifying Consistency in LLM Logical Reasoning via Structural Uncertainty</span>
+                <span class="essay-paper-venue">ICLR 2026 워크숍 &middot; Best Paper &middot; 상호 보완적인 일관성 신호</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-more">
+          <h3>다른 에세이</h3>
+          <div class="essay-more-grid">
+            <a href="knowing-when-to-ask.ko.html" class="essay-more-card">
+              <span class="essay-more-title">물어야 할 때를 아는 것: 언어 에이전트를 위한 자기 게이트(self-gated) 명확화 질문</span>
+              <span class="essay-more-desc">명확화 질문을 행동 공간 안에 넣기. "언제 행동하고 언제 미룰 것인가"의 에이전트 버전이다.</span>
+            </a>
+            <a href="reliable-reasoning-requires-more-than-accuracy.ko.html" class="essay-more-card">
+              <span class="essay-more-title">신뢰할 수 있는 추론에는 정확도 이상의 것이 필요하다</span>
+              <span class="essay-more-desc">자기 평가에 대한 확률적 VC 관점, 그리고 judge 기준과 비교한 범주별 감사가 알려 줄 수 있는 것과 없는 것.</span>
+            </a>
+            <a href="structural-uncertainty-in-llm-reasoning.ko.html" class="essay-more-card">
+              <span class="essay-more-title">LLM 추론의 구조적 불확실성</span>
+              <span class="essay-more-desc">답의 일치만으로는 놓치는 추론 불안정성을 자기 선호 순위가 어떻게 보여 주는가.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="essay-actions">
+          <a href="https://scholar.google.com/citations?user=HMLtAoMAAAAJ" target="_blank" rel="noopener" class="essay-action-btn">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/jae-oh-woo-45666829" target="_blank" rel="noopener" class="essay-action-btn">LinkedIn</a>
+          <a href="../#contact" class="essay-action-btn">연락하기</a>
+        </div>
+
+        <a href="../#essays" class="essay-back">&larr; 전체 에세이로 돌아가기</a>
+      </footer>
+    </div>
+  </article>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/network.js"></script>
+</body>
+</html>
